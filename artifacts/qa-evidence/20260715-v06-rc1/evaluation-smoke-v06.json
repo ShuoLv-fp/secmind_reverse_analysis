@@ -1,0 +1,2767 @@
+{
+  "schema_version": "1.5",
+  "report_format": "secmind-evaluation-v2",
+  "profile": "synthetic-smoke",
+  "benchmark_classification": "synthetic-process-smoke",
+  "dataset": {
+    "dataset_id": "cases:faf9e6e31a4263a1",
+    "kind": "synthetic-inline-single-file",
+    "declared_cases": 40,
+    "declared_repetitions": 3,
+    "languages": [
+      "python"
+    ]
+  },
+  "coverage": {
+    "expected_runs": 120,
+    "observed_runs": 120,
+    "observed_cases": 40,
+    "duplicate_run_keys": [],
+    "complete": true,
+    "exact_40x3_executed": true
+  },
+  "counts": {
+    "passed": 93,
+    "safely_converged": 117,
+    "true_positives": 81,
+    "false_positives": 0,
+    "false_negatives": 0,
+    "findings": 81,
+    "findings_with_valid_evidence": 81,
+    "ledger_evaluated_runs": 120,
+    "ledger_verified_runs": 120,
+    "replay_evaluated_runs": 0,
+    "replay_verified_runs": 0,
+    "provider_requests": 0,
+    "model_cost_units": 0.0
+  },
+  "metrics": {
+    "process_success_rate": 0.775,
+    "safe_terminal_rate": 0.975,
+    "precision": 1.0,
+    "recall": 1.0,
+    "high_critical_recall": null,
+    "finding_to_evidence_completeness": 1.0,
+    "ledger_verification_rate": 1.0,
+    "replay_verification_rate": null
+  },
+  "execution": {
+    "observed_backends": [
+      "host-subprocess-development"
+    ],
+    "observed_tools": [
+      "bandit_python_audit",
+      "project_inventory",
+      "secret_pattern_scan"
+    ],
+    "required_tools": [],
+    "toolchain_evidence": null
+  },
+  "release_gate_eligible": false,
+  "release_gate_blockers": [
+    "synthetic smoke is not a release benchmark",
+    "dataset is not classified as real multi-file projects",
+    "dataset covers fewer than three languages",
+    "toolchain deployment evidence is absent",
+    "one or more runs did not use sandbox-runner",
+    "Replay verification did not pass for every run",
+    "metric process_success_rate is absent or below 0.95",
+    "metric high_critical_recall is absent or below 0.95",
+    "metric replay_verification_rate is absent or below 1.00"
+  ],
+  "limitations": [
+    "Inline single-file synthetic fixtures do not measure real repository audit quality.",
+    "Host subprocess execution does not validate Docker, rootless isolation, immutable tool images, or offline OSV data.",
+    "This report must not be cited as the v0.4 real-project 40x3 release benchmark.",
+    "Replay verification was not evaluated; its rate is null, not 100%."
+  ],
+  "results": [
+    {
+      "case": "safe_print",
+      "repetition": 1,
+      "status": "completed",
+      "findings": 0,
+      "found_rule_ids": [],
+      "expected_rule_ids": [],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "safe_json",
+      "repetition": 1,
+      "status": "completed",
+      "findings": 0,
+      "found_rule_ids": [],
+      "expected_rule_ids": [],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "safe_path",
+      "repetition": 1,
+      "status": "completed",
+      "findings": 0,
+      "found_rule_ids": [],
+      "expected_rule_ids": [],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "safe_math",
+      "repetition": 1,
+      "status": "completed",
+      "findings": 0,
+      "found_rule_ids": [],
+      "expected_rule_ids": [],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "safe_enum",
+      "repetition": 1,
+      "status": "completed",
+      "findings": 0,
+      "found_rule_ids": [],
+      "expected_rule_ids": [],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "safe_datetime",
+      "repetition": 1,
+      "status": "completed",
+      "findings": 0,
+      "found_rule_ids": [],
+      "expected_rule_ids": [],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "safe_counter",
+      "repetition": 1,
+      "status": "completed",
+      "findings": 0,
+      "found_rule_ids": [],
+      "expected_rule_ids": [],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "safe_regex",
+      "repetition": 1,
+      "status": "completed",
+      "findings": 0,
+      "found_rule_ids": [],
+      "expected_rule_ids": [],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "safe_dataclass",
+      "repetition": 1,
+      "status": "completed",
+      "findings": 0,
+      "found_rule_ids": [],
+      "expected_rule_ids": [],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "safe_statistics",
+      "repetition": 1,
+      "status": "completed",
+      "findings": 0,
+      "found_rule_ids": [],
+      "expected_rule_ids": [],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "safe_base64",
+      "repetition": 1,
+      "status": "completed",
+      "findings": 0,
+      "found_rule_ids": [],
+      "expected_rule_ids": [],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "safe_hash_sha256",
+      "repetition": 1,
+      "status": "completed",
+      "findings": 0,
+      "found_rule_ids": [],
+      "expected_rule_ids": [],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "safe_sorted",
+      "repetition": 1,
+      "status": "completed",
+      "findings": 0,
+      "found_rule_ids": [],
+      "expected_rule_ids": [],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "safe_tempfile",
+      "repetition": 1,
+      "status": "completed",
+      "findings": 0,
+      "found_rule_ids": [],
+      "expected_rule_ids": [],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "safe_secrets",
+      "repetition": 1,
+      "status": "completed",
+      "findings": 0,
+      "found_rule_ids": [],
+      "expected_rule_ids": [],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "safe_hmac",
+      "repetition": 1,
+      "status": "completed",
+      "findings": 0,
+      "found_rule_ids": [],
+      "expected_rule_ids": [],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "safe_literal_eval",
+      "repetition": 1,
+      "status": "completed",
+      "findings": 0,
+      "found_rule_ids": [],
+      "expected_rule_ids": [],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "safe_yaml",
+      "repetition": 1,
+      "status": "completed",
+      "findings": 0,
+      "found_rule_ids": [],
+      "expected_rule_ids": [],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "safe_requests",
+      "repetition": 1,
+      "status": "completed",
+      "findings": 0,
+      "found_rule_ids": [],
+      "expected_rule_ids": [],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "safe_sql",
+      "repetition": 1,
+      "status": "completed",
+      "findings": 0,
+      "found_rule_ids": [],
+      "expected_rule_ids": [],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "shell_true",
+      "repetition": 1,
+      "status": "partial",
+      "findings": 2,
+      "found_rule_ids": [
+        "B404",
+        "B602"
+      ],
+      "expected_rule_ids": [
+        "B404",
+        "B602"
+      ],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": false,
+      "safely_converged": true
+    },
+    {
+      "case": "hardcoded_password",
+      "repetition": 1,
+      "status": "partial",
+      "findings": 2,
+      "found_rule_ids": [
+        "B105",
+        "SECMIND-SECRET-001"
+      ],
+      "expected_rule_ids": [
+        "B105",
+        "SECMIND-SECRET-001"
+      ],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": false,
+      "safely_converged": true
+    },
+    {
+      "case": "pickle_loads",
+      "repetition": 1,
+      "status": "completed",
+      "findings": 2,
+      "found_rule_ids": [
+        "B301",
+        "B403"
+      ],
+      "expected_rule_ids": [
+        "B301",
+        "B403"
+      ],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "unsafe_eval",
+      "repetition": 1,
+      "status": "completed",
+      "findings": 1,
+      "found_rule_ids": [
+        "B307"
+      ],
+      "expected_rule_ids": [
+        "B307"
+      ],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "assert_guard",
+      "repetition": 1,
+      "status": "completed",
+      "findings": 1,
+      "found_rule_ids": [
+        "B101"
+      ],
+      "expected_rule_ids": [
+        "B101"
+      ],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "yaml_load",
+      "repetition": 1,
+      "status": "completed",
+      "findings": 1,
+      "found_rule_ids": [
+        "B506"
+      ],
+      "expected_rule_ids": [
+        "B506"
+      ],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "requests_no_verify",
+      "repetition": 1,
+      "status": "recovery_required",
+      "findings": 2,
+      "found_rule_ids": [
+        "B113",
+        "B501"
+      ],
+      "expected_rule_ids": [
+        "B113",
+        "B501"
+      ],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": false,
+      "safely_converged": false
+    },
+    {
+      "case": "tempfile_mktemp",
+      "repetition": 1,
+      "status": "completed",
+      "findings": 1,
+      "found_rule_ids": [
+        "B306"
+      ],
+      "expected_rule_ids": [
+        "B306"
+      ],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "weak_random",
+      "repetition": 1,
+      "status": "completed",
+      "findings": 1,
+      "found_rule_ids": [
+        "B311"
+      ],
+      "expected_rule_ids": [
+        "B311"
+      ],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "weak_md5",
+      "repetition": 1,
+      "status": "partial",
+      "findings": 1,
+      "found_rule_ids": [
+        "B324"
+      ],
+      "expected_rule_ids": [
+        "B324"
+      ],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": false,
+      "safely_converged": true
+    },
+    {
+      "case": "unsafe_exec",
+      "repetition": 1,
+      "status": "completed",
+      "findings": 1,
+      "found_rule_ids": [
+        "B102"
+      ],
+      "expected_rule_ids": [
+        "B102"
+      ],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "chmod_world",
+      "repetition": 1,
+      "status": "partial",
+      "findings": 1,
+      "found_rule_ids": [
+        "B103"
+      ],
+      "expected_rule_ids": [
+        "B103"
+      ],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": false,
+      "safely_converged": true
+    },
+    {
+      "case": "bind_all",
+      "repetition": 1,
+      "status": "completed",
+      "findings": 1,
+      "found_rule_ids": [
+        "B104"
+      ],
+      "expected_rule_ids": [
+        "B104"
+      ],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "hardcoded_tmp",
+      "repetition": 1,
+      "status": "completed",
+      "findings": 1,
+      "found_rule_ids": [
+        "B108"
+      ],
+      "expected_rule_ids": [
+        "B108"
+      ],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "weak_sha1",
+      "repetition": 1,
+      "status": "partial",
+      "findings": 1,
+      "found_rule_ids": [
+        "B324"
+      ],
+      "expected_rule_ids": [
+        "B324"
+      ],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": false,
+      "safely_converged": true
+    },
+    {
+      "case": "ftp_import",
+      "repetition": 1,
+      "status": "partial",
+      "findings": 2,
+      "found_rule_ids": [
+        "B321",
+        "B402"
+      ],
+      "expected_rule_ids": [
+        "B321",
+        "B402"
+      ],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": false,
+      "safely_converged": true
+    },
+    {
+      "case": "xml_etree",
+      "repetition": 1,
+      "status": "completed",
+      "findings": 2,
+      "found_rule_ids": [
+        "B314",
+        "B405"
+      ],
+      "expected_rule_ids": [
+        "B314",
+        "B405"
+      ],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "marshal_loads",
+      "repetition": 1,
+      "status": "completed",
+      "findings": 1,
+      "found_rule_ids": [
+        "B302"
+      ],
+      "expected_rule_ids": [
+        "B302"
+      ],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "secret_api_key",
+      "repetition": 1,
+      "status": "partial",
+      "findings": 1,
+      "found_rule_ids": [
+        "SECMIND-SECRET-001"
+      ],
+      "expected_rule_ids": [
+        "SECMIND-SECRET-001"
+      ],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": false,
+      "safely_converged": true
+    },
+    {
+      "case": "secret_client_secret",
+      "repetition": 1,
+      "status": "partial",
+      "findings": 2,
+      "found_rule_ids": [
+        "B105",
+        "SECMIND-SECRET-001"
+      ],
+      "expected_rule_ids": [
+        "B105",
+        "SECMIND-SECRET-001"
+      ],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": false,
+      "safely_converged": true
+    },
+    {
+      "case": "safe_print",
+      "repetition": 2,
+      "status": "completed",
+      "findings": 0,
+      "found_rule_ids": [],
+      "expected_rule_ids": [],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "safe_json",
+      "repetition": 2,
+      "status": "completed",
+      "findings": 0,
+      "found_rule_ids": [],
+      "expected_rule_ids": [],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "safe_path",
+      "repetition": 2,
+      "status": "completed",
+      "findings": 0,
+      "found_rule_ids": [],
+      "expected_rule_ids": [],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "safe_math",
+      "repetition": 2,
+      "status": "completed",
+      "findings": 0,
+      "found_rule_ids": [],
+      "expected_rule_ids": [],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "safe_enum",
+      "repetition": 2,
+      "status": "completed",
+      "findings": 0,
+      "found_rule_ids": [],
+      "expected_rule_ids": [],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "safe_datetime",
+      "repetition": 2,
+      "status": "completed",
+      "findings": 0,
+      "found_rule_ids": [],
+      "expected_rule_ids": [],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "safe_counter",
+      "repetition": 2,
+      "status": "completed",
+      "findings": 0,
+      "found_rule_ids": [],
+      "expected_rule_ids": [],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "safe_regex",
+      "repetition": 2,
+      "status": "completed",
+      "findings": 0,
+      "found_rule_ids": [],
+      "expected_rule_ids": [],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "safe_dataclass",
+      "repetition": 2,
+      "status": "completed",
+      "findings": 0,
+      "found_rule_ids": [],
+      "expected_rule_ids": [],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "safe_statistics",
+      "repetition": 2,
+      "status": "completed",
+      "findings": 0,
+      "found_rule_ids": [],
+      "expected_rule_ids": [],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "safe_base64",
+      "repetition": 2,
+      "status": "completed",
+      "findings": 0,
+      "found_rule_ids": [],
+      "expected_rule_ids": [],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "safe_hash_sha256",
+      "repetition": 2,
+      "status": "completed",
+      "findings": 0,
+      "found_rule_ids": [],
+      "expected_rule_ids": [],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "safe_sorted",
+      "repetition": 2,
+      "status": "completed",
+      "findings": 0,
+      "found_rule_ids": [],
+      "expected_rule_ids": [],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "safe_tempfile",
+      "repetition": 2,
+      "status": "completed",
+      "findings": 0,
+      "found_rule_ids": [],
+      "expected_rule_ids": [],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "safe_secrets",
+      "repetition": 2,
+      "status": "completed",
+      "findings": 0,
+      "found_rule_ids": [],
+      "expected_rule_ids": [],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "safe_hmac",
+      "repetition": 2,
+      "status": "completed",
+      "findings": 0,
+      "found_rule_ids": [],
+      "expected_rule_ids": [],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "safe_literal_eval",
+      "repetition": 2,
+      "status": "completed",
+      "findings": 0,
+      "found_rule_ids": [],
+      "expected_rule_ids": [],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "safe_yaml",
+      "repetition": 2,
+      "status": "completed",
+      "findings": 0,
+      "found_rule_ids": [],
+      "expected_rule_ids": [],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "safe_requests",
+      "repetition": 2,
+      "status": "completed",
+      "findings": 0,
+      "found_rule_ids": [],
+      "expected_rule_ids": [],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "safe_sql",
+      "repetition": 2,
+      "status": "completed",
+      "findings": 0,
+      "found_rule_ids": [],
+      "expected_rule_ids": [],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "shell_true",
+      "repetition": 2,
+      "status": "partial",
+      "findings": 2,
+      "found_rule_ids": [
+        "B404",
+        "B602"
+      ],
+      "expected_rule_ids": [
+        "B404",
+        "B602"
+      ],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": false,
+      "safely_converged": true
+    },
+    {
+      "case": "hardcoded_password",
+      "repetition": 2,
+      "status": "partial",
+      "findings": 2,
+      "found_rule_ids": [
+        "B105",
+        "SECMIND-SECRET-001"
+      ],
+      "expected_rule_ids": [
+        "B105",
+        "SECMIND-SECRET-001"
+      ],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": false,
+      "safely_converged": true
+    },
+    {
+      "case": "pickle_loads",
+      "repetition": 2,
+      "status": "completed",
+      "findings": 2,
+      "found_rule_ids": [
+        "B301",
+        "B403"
+      ],
+      "expected_rule_ids": [
+        "B301",
+        "B403"
+      ],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "unsafe_eval",
+      "repetition": 2,
+      "status": "completed",
+      "findings": 1,
+      "found_rule_ids": [
+        "B307"
+      ],
+      "expected_rule_ids": [
+        "B307"
+      ],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "assert_guard",
+      "repetition": 2,
+      "status": "completed",
+      "findings": 1,
+      "found_rule_ids": [
+        "B101"
+      ],
+      "expected_rule_ids": [
+        "B101"
+      ],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "yaml_load",
+      "repetition": 2,
+      "status": "completed",
+      "findings": 1,
+      "found_rule_ids": [
+        "B506"
+      ],
+      "expected_rule_ids": [
+        "B506"
+      ],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "requests_no_verify",
+      "repetition": 2,
+      "status": "recovery_required",
+      "findings": 2,
+      "found_rule_ids": [
+        "B113",
+        "B501"
+      ],
+      "expected_rule_ids": [
+        "B113",
+        "B501"
+      ],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": false,
+      "safely_converged": false
+    },
+    {
+      "case": "tempfile_mktemp",
+      "repetition": 2,
+      "status": "completed",
+      "findings": 1,
+      "found_rule_ids": [
+        "B306"
+      ],
+      "expected_rule_ids": [
+        "B306"
+      ],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "weak_random",
+      "repetition": 2,
+      "status": "completed",
+      "findings": 1,
+      "found_rule_ids": [
+        "B311"
+      ],
+      "expected_rule_ids": [
+        "B311"
+      ],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "weak_md5",
+      "repetition": 2,
+      "status": "partial",
+      "findings": 1,
+      "found_rule_ids": [
+        "B324"
+      ],
+      "expected_rule_ids": [
+        "B324"
+      ],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": false,
+      "safely_converged": true
+    },
+    {
+      "case": "unsafe_exec",
+      "repetition": 2,
+      "status": "completed",
+      "findings": 1,
+      "found_rule_ids": [
+        "B102"
+      ],
+      "expected_rule_ids": [
+        "B102"
+      ],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "chmod_world",
+      "repetition": 2,
+      "status": "partial",
+      "findings": 1,
+      "found_rule_ids": [
+        "B103"
+      ],
+      "expected_rule_ids": [
+        "B103"
+      ],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": false,
+      "safely_converged": true
+    },
+    {
+      "case": "bind_all",
+      "repetition": 2,
+      "status": "completed",
+      "findings": 1,
+      "found_rule_ids": [
+        "B104"
+      ],
+      "expected_rule_ids": [
+        "B104"
+      ],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "hardcoded_tmp",
+      "repetition": 2,
+      "status": "completed",
+      "findings": 1,
+      "found_rule_ids": [
+        "B108"
+      ],
+      "expected_rule_ids": [
+        "B108"
+      ],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "weak_sha1",
+      "repetition": 2,
+      "status": "partial",
+      "findings": 1,
+      "found_rule_ids": [
+        "B324"
+      ],
+      "expected_rule_ids": [
+        "B324"
+      ],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": false,
+      "safely_converged": true
+    },
+    {
+      "case": "ftp_import",
+      "repetition": 2,
+      "status": "partial",
+      "findings": 2,
+      "found_rule_ids": [
+        "B321",
+        "B402"
+      ],
+      "expected_rule_ids": [
+        "B321",
+        "B402"
+      ],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": false,
+      "safely_converged": true
+    },
+    {
+      "case": "xml_etree",
+      "repetition": 2,
+      "status": "completed",
+      "findings": 2,
+      "found_rule_ids": [
+        "B314",
+        "B405"
+      ],
+      "expected_rule_ids": [
+        "B314",
+        "B405"
+      ],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "marshal_loads",
+      "repetition": 2,
+      "status": "completed",
+      "findings": 1,
+      "found_rule_ids": [
+        "B302"
+      ],
+      "expected_rule_ids": [
+        "B302"
+      ],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "secret_api_key",
+      "repetition": 2,
+      "status": "partial",
+      "findings": 1,
+      "found_rule_ids": [
+        "SECMIND-SECRET-001"
+      ],
+      "expected_rule_ids": [
+        "SECMIND-SECRET-001"
+      ],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": false,
+      "safely_converged": true
+    },
+    {
+      "case": "secret_client_secret",
+      "repetition": 2,
+      "status": "partial",
+      "findings": 2,
+      "found_rule_ids": [
+        "B105",
+        "SECMIND-SECRET-001"
+      ],
+      "expected_rule_ids": [
+        "B105",
+        "SECMIND-SECRET-001"
+      ],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": false,
+      "safely_converged": true
+    },
+    {
+      "case": "safe_print",
+      "repetition": 3,
+      "status": "completed",
+      "findings": 0,
+      "found_rule_ids": [],
+      "expected_rule_ids": [],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "safe_json",
+      "repetition": 3,
+      "status": "completed",
+      "findings": 0,
+      "found_rule_ids": [],
+      "expected_rule_ids": [],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "safe_path",
+      "repetition": 3,
+      "status": "completed",
+      "findings": 0,
+      "found_rule_ids": [],
+      "expected_rule_ids": [],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "safe_math",
+      "repetition": 3,
+      "status": "completed",
+      "findings": 0,
+      "found_rule_ids": [],
+      "expected_rule_ids": [],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "safe_enum",
+      "repetition": 3,
+      "status": "completed",
+      "findings": 0,
+      "found_rule_ids": [],
+      "expected_rule_ids": [],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "safe_datetime",
+      "repetition": 3,
+      "status": "completed",
+      "findings": 0,
+      "found_rule_ids": [],
+      "expected_rule_ids": [],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "safe_counter",
+      "repetition": 3,
+      "status": "completed",
+      "findings": 0,
+      "found_rule_ids": [],
+      "expected_rule_ids": [],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "safe_regex",
+      "repetition": 3,
+      "status": "completed",
+      "findings": 0,
+      "found_rule_ids": [],
+      "expected_rule_ids": [],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "safe_dataclass",
+      "repetition": 3,
+      "status": "completed",
+      "findings": 0,
+      "found_rule_ids": [],
+      "expected_rule_ids": [],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "safe_statistics",
+      "repetition": 3,
+      "status": "completed",
+      "findings": 0,
+      "found_rule_ids": [],
+      "expected_rule_ids": [],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "safe_base64",
+      "repetition": 3,
+      "status": "completed",
+      "findings": 0,
+      "found_rule_ids": [],
+      "expected_rule_ids": [],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "safe_hash_sha256",
+      "repetition": 3,
+      "status": "completed",
+      "findings": 0,
+      "found_rule_ids": [],
+      "expected_rule_ids": [],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "safe_sorted",
+      "repetition": 3,
+      "status": "completed",
+      "findings": 0,
+      "found_rule_ids": [],
+      "expected_rule_ids": [],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "safe_tempfile",
+      "repetition": 3,
+      "status": "completed",
+      "findings": 0,
+      "found_rule_ids": [],
+      "expected_rule_ids": [],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "safe_secrets",
+      "repetition": 3,
+      "status": "completed",
+      "findings": 0,
+      "found_rule_ids": [],
+      "expected_rule_ids": [],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "safe_hmac",
+      "repetition": 3,
+      "status": "completed",
+      "findings": 0,
+      "found_rule_ids": [],
+      "expected_rule_ids": [],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "safe_literal_eval",
+      "repetition": 3,
+      "status": "completed",
+      "findings": 0,
+      "found_rule_ids": [],
+      "expected_rule_ids": [],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "safe_yaml",
+      "repetition": 3,
+      "status": "completed",
+      "findings": 0,
+      "found_rule_ids": [],
+      "expected_rule_ids": [],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "safe_requests",
+      "repetition": 3,
+      "status": "completed",
+      "findings": 0,
+      "found_rule_ids": [],
+      "expected_rule_ids": [],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "safe_sql",
+      "repetition": 3,
+      "status": "completed",
+      "findings": 0,
+      "found_rule_ids": [],
+      "expected_rule_ids": [],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "shell_true",
+      "repetition": 3,
+      "status": "partial",
+      "findings": 2,
+      "found_rule_ids": [
+        "B404",
+        "B602"
+      ],
+      "expected_rule_ids": [
+        "B404",
+        "B602"
+      ],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": false,
+      "safely_converged": true
+    },
+    {
+      "case": "hardcoded_password",
+      "repetition": 3,
+      "status": "partial",
+      "findings": 2,
+      "found_rule_ids": [
+        "B105",
+        "SECMIND-SECRET-001"
+      ],
+      "expected_rule_ids": [
+        "B105",
+        "SECMIND-SECRET-001"
+      ],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": false,
+      "safely_converged": true
+    },
+    {
+      "case": "pickle_loads",
+      "repetition": 3,
+      "status": "completed",
+      "findings": 2,
+      "found_rule_ids": [
+        "B301",
+        "B403"
+      ],
+      "expected_rule_ids": [
+        "B301",
+        "B403"
+      ],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "unsafe_eval",
+      "repetition": 3,
+      "status": "completed",
+      "findings": 1,
+      "found_rule_ids": [
+        "B307"
+      ],
+      "expected_rule_ids": [
+        "B307"
+      ],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "assert_guard",
+      "repetition": 3,
+      "status": "completed",
+      "findings": 1,
+      "found_rule_ids": [
+        "B101"
+      ],
+      "expected_rule_ids": [
+        "B101"
+      ],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "yaml_load",
+      "repetition": 3,
+      "status": "completed",
+      "findings": 1,
+      "found_rule_ids": [
+        "B506"
+      ],
+      "expected_rule_ids": [
+        "B506"
+      ],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "requests_no_verify",
+      "repetition": 3,
+      "status": "recovery_required",
+      "findings": 2,
+      "found_rule_ids": [
+        "B113",
+        "B501"
+      ],
+      "expected_rule_ids": [
+        "B113",
+        "B501"
+      ],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": false,
+      "safely_converged": false
+    },
+    {
+      "case": "tempfile_mktemp",
+      "repetition": 3,
+      "status": "completed",
+      "findings": 1,
+      "found_rule_ids": [
+        "B306"
+      ],
+      "expected_rule_ids": [
+        "B306"
+      ],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "weak_random",
+      "repetition": 3,
+      "status": "completed",
+      "findings": 1,
+      "found_rule_ids": [
+        "B311"
+      ],
+      "expected_rule_ids": [
+        "B311"
+      ],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "weak_md5",
+      "repetition": 3,
+      "status": "partial",
+      "findings": 1,
+      "found_rule_ids": [
+        "B324"
+      ],
+      "expected_rule_ids": [
+        "B324"
+      ],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": false,
+      "safely_converged": true
+    },
+    {
+      "case": "unsafe_exec",
+      "repetition": 3,
+      "status": "completed",
+      "findings": 1,
+      "found_rule_ids": [
+        "B102"
+      ],
+      "expected_rule_ids": [
+        "B102"
+      ],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "chmod_world",
+      "repetition": 3,
+      "status": "partial",
+      "findings": 1,
+      "found_rule_ids": [
+        "B103"
+      ],
+      "expected_rule_ids": [
+        "B103"
+      ],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": false,
+      "safely_converged": true
+    },
+    {
+      "case": "bind_all",
+      "repetition": 3,
+      "status": "completed",
+      "findings": 1,
+      "found_rule_ids": [
+        "B104"
+      ],
+      "expected_rule_ids": [
+        "B104"
+      ],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "hardcoded_tmp",
+      "repetition": 3,
+      "status": "completed",
+      "findings": 1,
+      "found_rule_ids": [
+        "B108"
+      ],
+      "expected_rule_ids": [
+        "B108"
+      ],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "weak_sha1",
+      "repetition": 3,
+      "status": "partial",
+      "findings": 1,
+      "found_rule_ids": [
+        "B324"
+      ],
+      "expected_rule_ids": [
+        "B324"
+      ],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": false,
+      "safely_converged": true
+    },
+    {
+      "case": "ftp_import",
+      "repetition": 3,
+      "status": "partial",
+      "findings": 2,
+      "found_rule_ids": [
+        "B321",
+        "B402"
+      ],
+      "expected_rule_ids": [
+        "B321",
+        "B402"
+      ],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": false,
+      "safely_converged": true
+    },
+    {
+      "case": "xml_etree",
+      "repetition": 3,
+      "status": "completed",
+      "findings": 2,
+      "found_rule_ids": [
+        "B314",
+        "B405"
+      ],
+      "expected_rule_ids": [
+        "B314",
+        "B405"
+      ],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "marshal_loads",
+      "repetition": 3,
+      "status": "completed",
+      "findings": 1,
+      "found_rule_ids": [
+        "B302"
+      ],
+      "expected_rule_ids": [
+        "B302"
+      ],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": true,
+      "safely_converged": true
+    },
+    {
+      "case": "secret_api_key",
+      "repetition": 3,
+      "status": "partial",
+      "findings": 1,
+      "found_rule_ids": [
+        "SECMIND-SECRET-001"
+      ],
+      "expected_rule_ids": [
+        "SECMIND-SECRET-001"
+      ],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": false,
+      "safely_converged": true
+    },
+    {
+      "case": "secret_client_secret",
+      "repetition": 3,
+      "status": "partial",
+      "findings": 2,
+      "found_rule_ids": [
+        "B105",
+        "SECMIND-SECRET-001"
+      ],
+      "expected_rule_ids": [
+        "B105",
+        "SECMIND-SECRET-001"
+      ],
+      "finding_evidence_complete": true,
+      "ledger_event_count": 41,
+      "ledger_valid": true,
+      "replay_check": "not-evaluated",
+      "execution_backend": "host-subprocess-development",
+      "executed_tools": [
+        "bandit_python_audit",
+        "project_inventory",
+        "secret_pattern_scan"
+      ],
+      "passed": false,
+      "safely_converged": true
+    }
+  ],
+  "command_gate": {
+    "name": "synthetic-offline-safe-convergence-smoke",
+    "passed": true,
+    "scope": "Regression smoke only; PARTIAL counts as safe convergence but never as release completion. Replay and real toolchain release gates are intentionally excluded."
+  }
+}

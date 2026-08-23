@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.7",
+  "openapi_sha256": "c15439fe841c47eb2535fb537c1ccfda6fece7da5689172852140db66a3a27d4",
+  "public_models_sha256": "85f649315407a2a4b7a90d9ae7910cc39d662b46b45199cdb1c94f29711d900f",
+  "tool_manifest_sha256": "d68d08b552ce260fcc5eb18ea9dc6c34fbc50c2de1174ebfba36f769071c87f1",
+  "ledger_event_sha256": "d3a54a262614dd5f3671d84b96d1f87e351006fcb70da7f27ba3fd9bdd2803e6",
+  "prompt_manifest_sha256": "660b2ad839444c4d1404fda3754c820f2b8cb1caa065ac7db3e97685012e876a",
+  "adaptive_prompt_catalog_sha256": "851d6dd8ce4dadfb39d89d2c84ac3550835f989bf326f7c85cb8bd01565fb7a5",
+  "migration_heads": [
+    "0021_outbox_quarantine_proj"
+  ]
+}

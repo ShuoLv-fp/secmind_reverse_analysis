@@ -1,0 +1,13 @@
+kind,order,key,implementation,model,authority,deliverable,gate
+role,1,Planner,Deterministic PlanCompiler,0,0 次模型；只编译 unit 与 ticket,,
+role,2,Recon,Snapshot + Index + Context,0,0 次模型；只描述输入,,
+role,3,Vuln,Primary + optional Specialist,Primary 1；Specialist 可选,Primary 1 次；Specialist 只提 patch,,
+role,4,Critic,Verifier + Admission,默认 0,默认 0 次；唯一准入校验,,
+role,5,Reporter,Pure projection,0,0 次模型；只渲染 sealed snapshot,,
+work_package,1,WP27,,,,实验真源、Baseline/Admission/Reporter 保真,53 个冻结 Agent 回执零 Primary 丢失
+work_package,2,WP28,,,,PromptArtifact 接入真实 Primary 热路径,等价模式请求 hash 100% 相同
+work_package,3,WP29,,,,单一 Snapshot、AuditUnit、Context,unit coverage 100%；额外 tree walk 为 0
+work_package,4,WP30,,,,单一 Admission 与纯报告,重放/排列/崩溃后 semantic digest 相同
+work_package,5,WP31,,,,一个 released、两个 shadow 上限的 gap Worker,非激活零调用；每个变化唯一归因
+work_package,6,WP32,,,,七宏节点、lazy catalog、单次源码 I/O,恢复等价；DB/I/O/Token/p95 实测下降
+work_package,7,WP33,,,,clean 40×3、独立确认集、回滚演练,总分与 exact-CWE F1 同时优于 clean v0.7.1

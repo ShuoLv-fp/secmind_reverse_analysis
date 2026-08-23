@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "evidence_pack_id": "20260715-v06-rc1",
+  "product_version": "0.6.0-rc.1",
+  "public_schema_version": "1.5",
+  "alembic_head": "0011_v06_usage_execution",
+  "branch": "codex/v0.6-evidence-driven-agent-team",
+  "baseline_commit": "b978982971b4ca5993ccc2d9f2b2a2878ae6c0c9",
+  "capture_date": "2026-07-15",
+  "model_policy": {
+    "mode": "offline",
+    "maximum_tier": "5.4",
+    "provider_requests": 0,
+    "cost_units": 0.0
+  },
+  "quality": {
+    "non_integration": {
+      "collected": 757,
+      "passed": 755,
+      "skipped": 2,
+      "deselected_integration": 2
+    },
+    "combined_coverage_percent": 90.55118110236221,
+    "statement_coverage_percent": 93.02311831135813,
+    "branch_coverage_percent": 81.84845961698585,
+    "ruff": "passed",
+    "mypy_source_files": 72,
+    "mypy": "passed",
+    "bandit_issues": 0,
+    "build": "passed",
+    "sqlite_migration_fresh_and_repeat": "passed"
+  },
+  "synthetic_smoke": {
+    "cases": 40,
+    "repetitions": 3,
+    "completed": 93,
+    "partial": 27,
+    "process_success_rate": 0.775,
+    "safe_terminal_rate": 0.975,
+    "precision": 1.0,
+    "recall": 1.0,
+    "finding_to_evidence_completeness": 1.0,
+    "ledger_verification_rate": 1.0,
+    "safe_convergence_gate_passed": true,
+    "release_gate_passed": false,
+    "interpretation": "PARTIAL is a fail-closed result when high-impact claims lack independent evidence; this synthetic smoke is not a release benchmark."
+  },
+  "files": {
+    "README.md": "sha256:56b04bda08195fba44e292a077f0755c4f83c283f637da5847b3a36c4287bbc5",
+    "coverage-v06.json": "sha256:5d909424dbe1d628a40340028d241e62cd0d6ca05eb49138122cf34be86fb23e",
+    "evaluation-smoke-v06.json": "sha256:b81f31b916e96a5620515f4ce0c4d9e9d956c6165181ed999728f09950a95d70"
+  },
+  "not_locally_proven": [
+    "Linux independent rootless runner isolation",
+    "PostgreSQL cross-process crash and recovery matrix",
+    "real pinned multi-tool images",
+    "ground-truth multi-language release benchmark"
+  ],
+  "classification": "release-candidate-local-evidence-not-formal-release"
+}

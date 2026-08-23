@@ -1,0 +1,68 @@
+{
+  "schema_version": "secmind-live-ab-result-v0.8.2",
+  "evaluated_at": "2026-08-10T04:46:45+08:00",
+  "baseline": {
+    "version": "0.8.1",
+    "run_id": "safe-20260810T043132-secmind-v0.8.1-full-deepseek-v4-flash-6db973b6",
+    "round_capability": [53.9773, 57.3106],
+    "capability_mean": 55.6439,
+    "task_score_mean": 51.2917,
+    "correct_over_44": 25,
+    "provider_requests": 103,
+    "model_tokens": 236371,
+    "tool_calls": 41,
+    "located_evidence_rows": 16,
+    "three_request_zero_token_failures": 17,
+    "summed_task_wall_seconds": 4704.6585
+  },
+  "candidate": {
+    "version": "0.8.2",
+    "run_id": "safe-20260810T042322-secmind-v0.8.2-deepseek-v4-flash-d9b829f7",
+    "round_capability": [86.8466, 74.4508],
+    "capability_mean": 80.6487,
+    "task_score_mean": 73.2950,
+    "correct_over_44": 38,
+    "provider_requests": 75,
+    "model_tokens": 212280,
+    "tool_calls": 20,
+    "located_evidence_rows": 29,
+    "three_request_zero_token_failures": 0,
+    "summed_task_wall_seconds": 2484.6792
+  },
+  "paired_selected_22x2": {
+    "absolute_capability_gain": 25.0047,
+    "relative_capability_gain_percent": 44.9370,
+    "wins": 19,
+    "ties": 17,
+    "losses": 8
+  },
+  "official_suite_comparison": {
+    "macro_delta": 4.8407,
+    "code_audit_domain_delta": 16.1358,
+    "bootstrap_95ci": [1.5432, 8.4494],
+    "mcnemar_candidate_only_success": 8,
+    "mcnemar_baseline_only_success": 1,
+    "mcnemar_exact_p": 0.0390625,
+    "decision": "QUALITY_IMPROVEMENT_WITH_UNKNOWN_COST",
+    "architecture_gain_claim_allowed": false,
+    "claim_status": "NOT_A_DIRECT_BASELINE"
+  },
+  "controls": {
+    "model": "deepseek-v4-flash",
+    "bridge_version": "1.2.0",
+    "workers": 6,
+    "seed": 8202,
+    "rounds": 2,
+    "selected_task_count": 22,
+    "dataset_version": "3.0.0-2026.07",
+    "scoring_revision": "3.3.0",
+    "control_mismatches": [],
+    "input_mismatch_count": 0
+  },
+  "limitations": [
+    "Only two rounds were executed; both arms triggered the preregistered third-round stability rule.",
+    "The baseline is v0.8.1 rather than the direct-model control, so this result does not isolate architecture-only gain.",
+    "Provider cost is unavailable and therefore the official efficiency gate remains UNKNOWN.",
+    "The live run verifies the integrated treatment, not the causal contribution of each individual repair."
+  ]
+}

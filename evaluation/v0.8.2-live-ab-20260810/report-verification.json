@@ -1,0 +1,20 @@
+{
+  "schema_version": "secmind-report-verification-v1",
+  "artifact_validation": "passed",
+  "portable_build": "passed",
+  "browser_verification": "blocked_by_shared_renderer",
+  "browser": "chromium-headless-shell-1223",
+  "viewport": {"width": 1440, "height": 1000},
+  "failure_code": "horizontal_overflow",
+  "document_client_width": 1425,
+  "document_scroll_width": 1433,
+  "offending_element": {
+    "selector": ".analytics-top-bar",
+    "left": -7.5,
+    "right": 1432.5,
+    "width": 1440
+  },
+  "interpretation": "The shared portable reader sizes its top bar to 100vw. On Windows, a classic vertical scrollbar reduces document.clientWidth while 100vw remains the full viewport, creating an 8px horizontal overflow. Report content, charts, source controls and artifact payload rendered successfully.",
+  "project_data_or_chart_defect": false,
+  "workaround_applied": false
+}

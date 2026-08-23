@@ -1,0 +1,180 @@
+{
+  "surface": "report",
+  "manifest": {
+    "version": 1,
+    "surface": "report",
+    "title": "SecMind v0.8.2 DeepSeek V4 Flash 实测报告",
+    "description": "v0.8.2 与 v0.8.1 满血版在固定 22 个代码审计任务上的配对评测。",
+    "generatedAt": "2026-08-10T04:46:45+08:00",
+    "sources": [
+      {
+        "id": "live-ab",
+        "label": "SecMind Test3.0 paired live run",
+        "path": "results.json",
+        "query": {
+          "sql": "SELECT\n  baseline.capability_mean AS baseline_capability,\n  candidate.capability_mean AS candidate_capability,\n  paired_selected_22x2.absolute_capability_gain AS absolute_gain\nFROM read_json_auto('results.json')",
+          "description": "Extract the frozen headline metrics from the paired live-run result.",
+          "engine": "DuckDB",
+          "language": "SQL",
+          "tables_used": ["results.json"],
+          "filters": ["selected task count = 22", "rounds = 2"],
+          "metric_definitions": ["Capability mean is the arithmetic mean of outcome_score over selected tasks."]
+        }
+      },
+      {
+        "id": "sealed-run",
+        "label": "SecMind v0.8.2 sealed E253 replay proof",
+        "path": "verification.json"
+      }
+    ],
+    "cards": [
+      {
+        "id": "candidate-capability",
+        "description": "v0.8.2 在 44 个题次上的 outcome_score 均值。",
+        "dataset": "headline",
+        "sourceId": "live-ab",
+        "metrics": [{"label": "v0.8.2 capability", "field": "candidate_capability", "format": "number"}]
+      },
+      {
+        "id": "absolute-gain",
+        "description": "候选版相对 v0.8.1 的 capability 绝对分差。",
+        "dataset": "headline",
+        "sourceId": "live-ab",
+        "metrics": [{"label": "绝对提升", "field": "absolute_gain", "format": "number", "signed": true}]
+      },
+      {
+        "id": "reliability-failures",
+        "description": "候选版出现三次请求但没有任何 Token 的题次数。",
+        "dataset": "headline",
+        "sourceId": "live-ab",
+        "metrics": [{"label": "v0.8.2 零 Token 失败", "field": "candidate_zero_token_failures", "format": "number"}]
+      }
+    ],
+    "charts": [
+      {
+        "id": "round-capability",
+        "title": "两轮 capability 对比",
+        "subtitle": "相同 22 个任务；单位为 outcome_score 分",
+        "type": "bar",
+        "intent": "comparison",
+        "question": "v0.8.2 在两轮中是否都高于 v0.8.1？",
+        "rationale": "两轮是离散的配对版本比较，分组柱状图比趋势线更诚实。",
+        "dataset": "round_scores_long",
+        "sourceId": "live-ab",
+        "encodings": {
+          "x": {"field": "version", "type": "nominal", "label": "版本"},
+          "y": {"field": "capability", "type": "quantitative", "format": "number", "label": "Capability"},
+          "color": {"field": "round", "type": "nominal", "label": "轮次"}
+        },
+        "xAxisTitle": "版本",
+        "yAxisTitle": "Capability",
+        "valueFormat": "number",
+        "layout": "half",
+        "maxRows": 4
+      }
+    ],
+    "blocks": [
+      {"id": "title", "type": "markdown", "body": "# SecMind v0.8.2 DeepSeek V4 Flash 实测报告", "layout": "full"},
+      {
+        "id": "technical-summary",
+        "type": "markdown",
+        "sourceId": "live-ab",
+        "body": "## v0.8.2 在本次配对实测中提升 25.00 分\n\n在 Bridge 1.2.0、DeepSeek V4 Flash、6 workers、seed 8202、相同 22 个代码审计任务和两轮运行条件下，v0.8.2 capability 均分为 **80.6487**，v0.8.1 为 **55.6439**，绝对提升 **25.0047 分**（相对 +44.94%）。候选版把 `3 requests + 0 tokens` 从 17/44 降到 0/44。这个结果证明集成版本端到端改善，但基线不是 Direct 模型，不能据此宣称架构本身优于 Direct。",
+        "layout": "full"
+      },
+      {"id": "headline-metrics", "type": "metric-strip", "cardIds": ["candidate-capability", "absolute-gain", "reliability-failures"], "layout": "full"},
+      {
+        "id": "round-finding",
+        "type": "markdown",
+        "sourceId": "live-ab",
+        "body": "## 两轮都高于基线，但波动仍要求第三轮\n\n第一轮提升 32.8693 分，第二轮提升 17.1402 分。方向一致，但候选版两轮相差 12.40 分，而且两边均触发预注册的第三轮稳定性规则。因此当前结论是显著的版本增益证据，不是最终长期均值。",
+        "layout": "full"
+      },
+      {"id": "round-chart", "type": "chart", "chartId": "round-capability", "layout": "half"},
+      {
+        "id": "reliability-finding",
+        "type": "markdown",
+        "sourceId": "live-ab",
+        "body": "## 主要可观测改善是调用可靠性和证据可定位性\n\n候选版 Provider 请求从 103 降到 75，Model Tokens 从 236,371 降到 212,280，具有有效 path+hash 的题次从 16 增至 29。与此同时，17 个三请求零 Token 故障全部消失。它与分阶段超时、单次强请求加异构 fallback 的修复方向一致，但整包 A/B 不能把全部分差归因于这一项。",
+        "layout": "full"
+      },
+      {
+        "id": "scope-method",
+        "type": "markdown",
+        "sourceId": "live-ab",
+        "body": "## 口径与实验设计\n\nCapability 是 22 个已选代码审计任务的 scorer `outcome_score` 均值，分母为每轮 22 题、共 44 题次；不是将未运行领域计零后的 60 题 engineering suite score。两版使用相同 Bridge、模型、workers、seed、数据集和评分器，比较器记录 0 个 control、harness 或 input mismatch。每题在独立进程执行，不共享会话。",
+        "layout": "full"
+      },
+      {
+        "id": "sealed-proof",
+        "type": "markdown",
+        "sourceId": "sealed-run",
+        "body": "## 真实报告已完成可重放封存\n\nE253 的实际 Bridge 报告已封存为 `seal-644af730…`。验证结果为有效，Finding 1/1、Evidence 1/1，路径与文件 SHA 均与 InputManifest 一致。运行身份同时冻结 Agent Git SHA、Bridge/Adapter SHA 与版本、Python、依赖锁、有效环境、模型参数、Prompt、Schema、规则和输入摘要。",
+        "layout": "full"
+      },
+      {
+        "id": "limitations",
+        "type": "markdown",
+        "body": "## 不能从当前结果推出的结论\n\n- 只有两轮，尚未完成稳定性规则要求的第三轮。\n- 基线不是 Direct 模型，不能证明 Agent 架构优于 Direct。\n- Provider 费用不可验证，官方 cost/time gate 为 `UNKNOWN`。\n- 这是整包 A/B，不是 29 个修复的逐项消融。\n- 第二轮仍有两个 100→0 的任务级回归，需要只读取证，不能按题临时调参。",
+        "layout": "full"
+      },
+      {
+        "id": "next-steps",
+        "type": "markdown",
+        "body": "## 下一步应优先补稳定性与 Direct 控制组\n\n1. 按预注册规则追加第三轮并随机化 arm 顺序。\n2. 增加完全同 payload、参数、预算和超时的 Direct arm。\n3. 对两个第二轮退化任务导出脱敏 failure capsule。\n4. 单独统计 Critic 触发、授权、拒绝及相对 Anchor 的净 delta。",
+        "layout": "full"
+      },
+      {
+        "id": "further-questions",
+        "type": "markdown",
+        "body": "## 仍需回答的问题\n\n第三轮是否维持 20 分以上增益？Direct 等价控制下，增强链相对 Anchor 的净收益是多少？Critic 与工具救援在哪些 CWE/语言上贡献正增益，哪些只增加成本？这些问题必须由预注册消融回答，不能从当前总分倒推。",
+        "layout": "full"
+      }
+    ]
+  },
+  "snapshot": {
+    "version": 1,
+    "generatedAt": "2026-08-10T04:46:45+08:00",
+    "status": "ready",
+    "datasets": {
+      "headline": [
+        {"candidate_capability": 80.6487, "absolute_gain": 25.0047, "candidate_zero_token_failures": 0}
+      ],
+      "round_scores": [
+        {"round": "第1轮", "baseline": 53.9773, "candidate": 86.8466, "task_count": 22, "seed": 8202},
+        {"round": "第2轮", "baseline": 57.3106, "candidate": 74.4508, "task_count": 22, "seed": 8202}
+      ],
+      "round_scores_long": [
+        {"round": "第1轮", "version": "v0.8.1", "capability": 53.9773, "task_count": 22, "seed": 8202},
+        {"round": "第1轮", "version": "v0.8.2", "capability": 86.8466, "task_count": 22, "seed": 8202},
+        {"round": "第2轮", "version": "v0.8.1", "capability": 57.3106, "task_count": 22, "seed": 8202},
+        {"round": "第2轮", "version": "v0.8.2", "capability": 74.4508, "task_count": 22, "seed": 8202}
+      ],
+      "aggregate": [
+        {"version": "v0.8.2", "capability_mean": 80.6487, "correct": 38, "provider_requests": 75, "model_tokens": 212280, "located_evidence_rows": 29, "zero_token_failures": 0},
+        {"version": "v0.8.1", "capability_mean": 55.6439, "correct": 25, "provider_requests": 103, "model_tokens": 236371, "located_evidence_rows": 16, "zero_token_failures": 17}
+      ]
+    }
+  },
+  "sources": [
+    {
+      "id": "live-ab",
+      "label": "SecMind Test3.0 paired live run",
+      "path": "results.json",
+      "query": {
+        "sql": "SELECT\n  baseline.capability_mean AS baseline_capability,\n  candidate.capability_mean AS candidate_capability,\n  paired_selected_22x2.absolute_capability_gain AS absolute_gain\nFROM read_json_auto('results.json')",
+        "description": "Extract the frozen headline metrics from the paired live-run result.",
+        "engine": "DuckDB",
+        "language": "SQL",
+        "tables_used": ["results.json"],
+        "filters": ["selected task count = 22", "rounds = 2"],
+        "metric_definitions": ["Capability mean is the arithmetic mean of outcome_score over selected tasks."]
+      }
+    },
+    {
+      "id": "sealed-run",
+      "label": "SecMind v0.8.2 sealed E253 replay proof",
+      "path": "verification.json"
+    }
+  ]
+}

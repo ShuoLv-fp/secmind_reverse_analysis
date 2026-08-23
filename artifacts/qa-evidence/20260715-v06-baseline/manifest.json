@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "evidence_pack_id": "20260715-v06-baseline",
+  "work_package": "WP30 baseline and provenance boundary",
+  "created_date": "2026-07-15",
+  "repository": {
+    "branch_at_capture": "codex/v0.6-evidence-driven-agent-team",
+    "baseline_commit": "b978982971b4ca5993ccc2d9f2b2a2878ae6c0c9",
+    "baseline_commit_short": "b978982",
+    "baseline_subject": "slim v0.5 runtime and hot paths"
+  },
+  "product_baseline": {
+    "python_package_version": "0.5.0b1",
+    "public_version": "0.5.0-beta.1",
+    "public_schema_version": "1.4",
+    "alembic_head": "0006_v05_governed_scenarios"
+  },
+  "validation_summary": {
+    "local_baseline_checks": "green",
+    "ci_baseline_checks": "green",
+    "branch_coverage_percent": 91,
+    "real_model_provider_requests": 0,
+    "real_model_cost": 0,
+    "model_mode": "offline",
+    "max_model_tier": "5.4",
+    "docker_cli_available_on_local_windows_host": false,
+    "rootless_release_evidence": false
+  },
+  "provenance_boundary": {
+    "omo_usage_class": "design_inspiration_only",
+    "omo_git_provenance_verified": false,
+    "omo_sul_copied_files": []
+  },
+  "excluded_existing_assets": [
+    {
+      "path": "docs/external-project-deep-integration-report.md",
+      "tracked_at_capture": false,
+      "reason": "pre-existing user/other-agent document; ownership not established; excluded from WP30 edits and evidence assertions"
+    }
+  ],
+  "evidence_files": [
+    "manifest.json",
+    "what-was-tested.md",
+    "what-was-observed.md",
+    "why-it-is-enough.md",
+    "omitted-and-redacted.md",
+    "commands.txt"
+  ],
+  "release_classification": "baseline-only-not-release-eligible"
+}

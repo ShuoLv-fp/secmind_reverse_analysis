@@ -1,0 +1,35 @@
+{
+  "task_id": "reverse-v087-001",
+  "status": "insufficient_evidence",
+  "values": null,
+  "items": [],
+  "mapping": {},
+  "derivation": "The input is a binary Windows PE executable (reverse_demo.exe) with SHA256 d981de3e38023dd5c8570d9b1de854b2c296c94b589ca7fa3a05030fc693042e. The provided content is a truncated, base64-decoded string representation of the raw binary bytes (as 'binary_strings' view), containing PE headers, section names, import table fragments (e.g., 'KERNEL32.dll', 'msvcrt.dll'), strings (e.g., 'usage: %s <training-token>', 'safe reverse training sample', 'network access: disabled'), compiler metadata ('GCC: (GNU) 11.2.0'), and large amounts of non-printable or corrupted Unicode-like sequences. No structured API surface (e.g., OpenAPI, Swagger), network endpoints, authentication schemes, or explicit resource definitions are present in the supplied bytes. The task requires extraction of an API graph, but the input contains no parsable API description format; it is a compiled binary, not source or specification. Therefore, the required 'api_graph' field cannot be constructed from the evidence.",
+  "executive_summary": "Insufficient evidence to construct an API graph. The input is a Windows PE binary file with embedded strings and metadata, but no machine-readable API specification (e.g., OpenAPI, RAML) or declarative interface definition is present in the supplied bytes.",
+  "source_offsets": [
+    {
+      "artifact_sha256": "d981de3e38023dd5c8570d9b1de854b2c296c94b589ca7fa3a05030fc693042e",
+      "byte_offset": 0,
+      "byte_length": 40448,
+      "locator_scope": "whole_file",
+      "source_ref": "reverse_demo.exe",
+      "segment_id": "binary_strings"
+    }
+  ],
+  "validation": {
+    "input_is_pe_binary": true,
+    "input_has_no_api_spec": true,
+    "api_graph_field_unconstructible": true
+  },
+  "limitations": [
+    "Input is a compiled binary, not source code or API specification; static analysis cannot recover high-level API structure without symbolic debug info or embedded spec.",
+    "The 'binary_strings' view is a lossy representation; original PE structure (e.g., export table, TLS callbacks) is not recoverable from this view alone.",
+    "No API description format (e.g., OpenAPI, Swagger JSON/YAML) was found in the binary's string sections or resources."
+  ],
+  "unknowns": [
+    "CPU architecture (x86/x64/ARM) — not determinable from the given string dump.",
+    "Exact entry point or exported functions — not extractable from the provided view.",
+    "Whether the binary implements a network service or exposes HTTP endpoints — no server-related strings or library imports (e.g., 'listen', 'bind', 'WSAStartup') are unambiguously evidenced."
+  ],
+  "api_graph": null
+}

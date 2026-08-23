@@ -1,0 +1,42 @@
+{
+  "task_id": "reverse-94fe8b94-c465-4506-b570-14879caa2c56",
+  "status": "insufficient_evidence",
+  "executive_summary": "The input is a Windows PE executable (reverse_demo.exe) containing embedded strings and metadata, but no structured API surface (e.g., OpenAPI, Swagger, HTTP routes, auth schemes, or RESTful operations) is present in the supplied binary content. The evidence consists solely of raw PE section data, compiler artifacts (GCC 11.2.0), runtime imports (KERNEL32.dll, msvcrt.dll), error messages, usage strings, and obfuscated/unicode garbage — none of which constitute an analyzable API graph. Therefore, construction of an ApiGraph is not possible from this input.",
+  "values": null,
+  "items": [],
+  "mapping": {},
+  "derivation": [
+    "Input is a binary PE file (application/x-msdownload), not source code or API definition.",
+    "No JSON/YAML/OpenAPI/Swagger content found; no HTTP method/path/auth/resource patterns detected.",
+    "Embedded strings include usage hints ('usage: %s <training-token>'), domain references ('reserved test domain: %s'), and runtime diagnostics, but no declarative API contract.",
+    "PE section headers (.text, .data, .rdata, etc.) and import table (KERNEL32.dll, msvcrt.dll) confirm native Windows executable, not web API.",
+    "All advisory context cards refer to SBOM, secret scanning, and SAST — irrelevant to API graph extraction from a compiled binary."
+  ],
+  "source_offsets": [
+    {
+      "artifact_sha256": "efb6050e10a8d548ae454034120a233283b33d5d679e6fc06147549441f82c38",
+      "byte_offset": 0,
+      "byte_length": 40448,
+      "locator_scope": "whole_file",
+      "source_ref": "reverse_demo.exe",
+      "segment_id": "binary_content"
+    }
+  ],
+  "validation": {
+    "api_graph_constructed": false,
+    "reason": "No API-relevant structure (e.g., HTTP routes, OpenAPI spec, auth declarations) found in binary content."
+  },
+  "api_graph": null,
+  "limitations": [
+    "Binary-only input prevents static analysis of API contracts, which require declarative interface definitions (e.g., OpenAPI, RAML, or annotated source).",
+    "No source code, configuration files, or documentation was provided — only the compiled executable.",
+    "Strings like 'usage: %s <training-token>' suggest CLI behavior, not HTTP API surface.",
+    "Import table confirms native Windows runtime dependencies, not web framework abstractions (e.g., no libcurl, OpenSSL, or web server libraries)."
+  ],
+  "unknowns": [
+    "Exact CPU architecture (x86/x64/ARM) cannot be determined without PE header parsing — no 'CPU' field extracted.",
+    "No evidence of network access logic (e.g., WinHttp, WinInet calls) was parsed from raw bytes — only string 'network access: disabled' found.",
+    "No authentication scheme (e.g., JWT, API key, OAuth) is declared or referenced in a machine-readable way.",
+    "No resources, operations, or relations can be inferred without symbolic or semantic API metadata."
+  ]
+}

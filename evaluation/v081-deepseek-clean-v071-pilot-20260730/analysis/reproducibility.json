@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "product": {
+    "version": "0.7.1",
+    "commit": "86bea9ff4548456275409170aac8ec1705b0c05b",
+    "source_tree_oid": "ab7c5e857dd1e130066cbf39371029eed30ea61f"
+  },
+  "provider": {
+    "model": "deepseek-v4-flash",
+    "base_url": "https://api.deepseek.com",
+    "credential_recorded": false
+  },
+  "dataset": {
+    "version": "2026.07-comprehensive-2",
+    "public_package_sha256": "4a10c6700bcc1ace739682a57f902a668cc56cce138afc146a6bb2ef52cd0a83"
+  },
+  "current_analysis_code": {
+    "evaluator_sha256": "cb3b21a402ff0da826a5d3fa6426a037fb5a3157dab4b823a7af1d72dba58480",
+    "scorer_sha256": "2db5058b95a2de9ac17d2d7cdc110af1359a09ca700f114a7b3a9f76bbe0041b",
+    "analyzer_sha256": "e11e446e86a73282ac92a7f697ad1f3f5aeb40404cd0b014bae1087df2743e82"
+  },
+  "prediction_commitments": {
+    "codeaudit15/direct": "91f51e6839f268ab5d96bb5b16cfd875742ad6dfb16eda5c853c3e5e4e2bd065",
+    "codeaudit15/v071": "28fed66eaebb7a80196f02efaec78b91db0b648f319e693ded1d7e9fcb92a630",
+    "evtx3x3/v071": "040ba0defba652489a1a76ce63002bdf48e51ee538310a4c9ff7c3acc2d5f580",
+    "smoke/direct": "deee5ddebe90b6ceadb3f2025e429f426f1a37ab39f4dd2484fe5203b76be841",
+    "smoke/v071": "edf848e39dd71b6f7749d3b5740fded86c7dc31fab298e85740894edcaeb7d99",
+    "stratified21/direct": "45915b2af86c6ad7904224801b3042f510415cfae464f6581f3dad4ea44b0849",
+    "stratified21/v071": "4c27454f88a85cd19d17a71c0c29560b83b18b2c08acc7dbe955bf2814109a72",
+    "stratified7/direct": "5198bdd978cdea5f8eb9d6acd650ed5cf9717c79a0bd035bee322c908a512453",
+    "stratified7/v071": "310b957cde95237461cb9d227ef9affc665a952fc0a6e5eee34d5635e4543ad5"
+  },
+  "known_limitations": [
+    "The evaluator version that generated the pilot was untracked and its full SHA-256 was not sealed.",
+    "Historical agent seals use the legacy arm label v07; commit 86bea9f and the source tree OID are the authoritative v0.7.1 product identity.",
+    "Direct and v0.7.1 are independent stochastic samples and are not a causal comparison.",
+    "The post-hoc canonical counterfactual is reconstructed from mutable final state rather than a separately sealed raw Primary snapshot.",
+    "The diagnostic scorer selects the best finding on positive security cases and is not the release exact-CWE scorer.",
+    "The suites overlap and the initial 44 task slots contain only 33 unique tasks."
+  ]
+}

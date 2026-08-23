@@ -1,0 +1,941 @@
+﻿{
+    "schema_version":  "1.7",
+    "run_id":  "996f328c-0589-50ec-83b5-b937640bfda9",
+    "status":  "partial",
+    "executive_summary":  "The input is a Windows PE executable (reverse_demo.exe) with no human-readable source code, debug symbols, or embedded metadata that reveals its architecture, CPU target, or security properties. Binary strings contain only machine code, resource data, and compiler artifacts (e.g., \u0027GCC: (GNU) 11.2.0\u0027). No evidence of CPU architecture (x86/x64/ARM), security mitigations (ASLR/DEP/CFG), or runtime behavior (network, file, crypto) is present in the supplied bytes. Static analysis of raw binary strings cannot determine these properties without disassembly, section header parsing, or PE structure inspection â none of which is supported by the current view strategy (\u0027binary_strings\u0027).",
+    "answer_type":  "exact",
+    "answer_payload":  {
+                           "answer_kind":  "exact",
+                           "task_id":  "reverse-v087-002",
+                           "execution_status":  "partial",
+                           "epistemic_status":  "unknown",
+                           "executive_summary":  "The input is a Windows PE executable (reverse_demo.exe) with no human-readable source code, debug symbols, or embedded metadata that reveals its architecture, CPU target, or security properties. Binary strings contain only machine code, resource data, and compiler artifacts (e.g., \u0027GCC: (GNU) 11.2.0\u0027). No evidence of CPU architecture (x86/x64/ARM), security mitigations (ASLR/DEP/CFG), or runtime behavior (network, file, crypto) is present in the supplied bytes. Static analysis of raw binary strings cannot determine these properties without disassembly, section header parsing, or PE structure inspection â none of which is supported by the current view strategy (\u0027binary_strings\u0027).",
+                           "limitations":  [
+                                               "View strategy \u0027binary_strings\u0027 destroys PE structural information needed to determine CPU architecture (x86/x64/ARM), subsystem, or security features.",
+                                               "No disassembly, section header parsing, or import table analysis is possible from string extractions.",
+                                               "Strings like \u0027GCC: (GNU) 11.2.0\u0027 do not encode target triplet or compilation flags (e.g., -march, -m64, -Wl,--dynamicbase).",
+                                               "Behavioral claims (e.g., \u0027network access: disabled\u0027) are unverifiable without dynamic analysis or symbolicated code."
+                                           ],
+                           "unknowns":  [
+                                            "[REDACTED]",
+                                            "[REDACTED]",
+                                            "[REDACTED]",
+                                            "[REDACTED]",
+                                            "[REDACTED]"
+                                        ],
+                           "semantic_output":  null,
+                           "semantic_delta":  null,
+                           "extensions":  {
+                                              "unknown_fields":  [
+                                                                     "[REDACTED]",
+                                                                     "[REDACTED]",
+                                                                     "[REDACTED]",
+                                                                     "[REDACTED]",
+                                                                     "[REDACTED]"
+                                                                 ]
+                                          },
+                           "values":  null,
+                           "items":  [
+
+                                     ],
+                           "mapping":  {
+
+                                       },
+                           "derivation":  [
+                                              "Input is a single binary_strings view of \u0027reverse_demo.exe\u0027 (sha256: efb6050e10a8d548ae454034120a233283b33d5d679e6fc06147549441f82c38).",
+                                              "View strategy \u0027binary_strings\u0027 emits only printable ASCII/UTF-16 substrings extracted from raw bytes; it discards all structural, positional, and semantic context required for PE analysis.",
+                                              "No PE headers (DOS header, NT headers, optional header), section table, import/export tables, or relocation data are recoverable from string extractions.",
+                                              "Compiler string \u0027GCC: (GNU) 11.2.0\u0027 appears 48 times but does not specify target architecture (e.g., x86_64-w64-mingw32 vs i686-w64-mingw32) or security flags.",
+                                              "Strings like \u0027usage: %s \u003ctraining-token\u003e\u0027, \u0027safe reverse training sample\u0027, \u0027network access: disabled\u0027 suggest intended behavior but are not executable evidence â they may be dead code, stubs, or obfuscated.",
+                                              "No API imports (e.g., \u0027VirtualProtect\u0027, \u0027CreateProcess\u0027) or network-related strings (e.g., \u0027WSAStartup\u0027, \u0027connect\u0027) are found in the extracted strings, preventing inference of runtime capabilities.",
+                                              "All advisory context (SBOM, secret scanning, SAST) is irrelevant: no SBOM, source, or config files are provided."
+                                          ],
+                           "source_offsets":  [
+                                                  {
+                                                      "artifact_sha256":  "efb6050e10a8d548ae454034120a233283b33d5d679e6fc06147549441f82c38",
+                                                      "byte_offset":  0,
+                                                      "byte_length":  40448,
+                                                      "locator_scope":  "whole_file",
+                                                      "source_ref":  "reverse_demo.exe",
+                                                      "segment_id":  "binary_strings"
+                                                  }
+                                              ],
+                           "validation":  {
+                                              "input_completeness":  "The input is a complete file (size_bytes=40448 matches manifest), but the \u0027binary_strings\u0027 view strategy is inherently lossy and insufficient for PE analysis.",
+                                              "analysis_feasibility":  "PE architecture, CPU target, and security properties require parsing structured binary formats (headers, sections, imports), which is impossible from string extractions alone.",
+                                              "evidence_sufficiency":  "No byte sequences corresponding to PE signature (\u0027PE\\0\\0\u0027), machine type (0x014c/0x8664), or mitigation flags (IMAGE_DLLCHARACTERISTICS_DYNAMIC_BASE) are present in the string dump."
+                                          },
+                           "api_graph":  null
+                       },
+    "findings":  [
+
+                 ],
+    "decisions":  [
+                      {
+                          "decision":  "unattended_universal_fallback",
+                          "rationale_summary":  "The automatic run preserved scenario uncertainty and selected the universal read-only primary instead of waiting for an operator who is not part of the execution contract.",
+                          "evidence_ids":  [
+
+                                           ],
+                          "policy_ids":  [
+                                             "UNATTENDED-NO-INTERRUPT-V2",
+                                             "UNKNOWN-IS-NOT-STOP-V1"
+                                         ],
+                          "model_id":  "deterministic-task-router",
+                          "prompt_version":  null,
+                          "confidence":  1.0
+                      },
+                      {
+                          "decision":  "scenario=unknown",
+                          "rationale_summary":  "Scenario selected from an immutable, provenance-bearing TaskSpec revision.",
+                          "evidence_ids":  [
+
+                                           ],
+                          "policy_ids":  [
+                                             "TASKSPEC-ROUTE-1.6"
+                                         ],
+                          "model_id":  "deterministic-taskspec-router",
+                          "prompt_version":  "taskspec-1.6",
+                          "confidence":  0.25
+                      },
+                      {
+                          "decision":  "knowledge_context_empty",
+                          "rationale_summary":  "No matching offline knowledge was available.",
+                          "evidence_ids":  [
+
+                                           ],
+                          "policy_ids":  [
+                                             "RAG-CITATION-V1"
+                                         ],
+                          "model_id":  "deterministic-retriever",
+                          "prompt_version":  null,
+                          "confidence":  1.0
+                      },
+                      {
+                          "decision":  "external_skill_catalog_selected",
+                          "rationale_summary":  "Pinned external method cards were selected as L5 advisory data; only signed L4 skills and approved ToolBroker manifests may authorize execution.",
+                          "evidence_ids":  [
+
+                                           ],
+                          "policy_ids":  [
+                                             "[REDACTED]",
+                                             "[REDACTED]"
+                                         ],
+                          "model_id":  "deterministic-skill-runtime",
+                          "prompt_version":  null,
+                          "confidence":  1.0
+                      },
+                      {
+                          "decision":  "canonical_primary_completed",
+                          "rationale_summary":  "The input is a Windows PE executable (reverse_demo.exe) with no human-readable source code, debug symbols, or embedded metadata that reveals its architecture, CPU target, or security properties. Binary strings contain only machine code, resource data, and compiler artifacts (e.g., \u0027GCC: (GNU) 11.2.0\u0027). No evidence of CPU architecture (x86/x64/ARM), security mitigations (ASLR/DEP/CFG), or runtime behavior (network, file, crypto) is present in the supplied bytes. Static analysis of raw binary strings cannot determine these properties without disassembly, section header parsing, or PE structure inspection â none of which is supported by the current view strategy (\u0027binary_strings\u0027).",
+                          "evidence_ids":  [
+                                               "canonical-domain-evidence-9ab1d3b6838cf13e785dd22820711f5a"
+                                           ],
+                          "policy_ids":  [
+                                             "CANONICAL-TASK-CONTRACT-V1",
+                                             "BASELINE-PRESERVING-V1"
+                                         ],
+                          "model_id":  "qwen-plus",
+                          "prompt_version":  "secmind-canonical-primary-v8-v084-recall-balanced",
+                          "confidence":  1.0
+                      }
+                  ],
+    "evidence":  [
+                     {
+                         "evidence_id":  "canonical-domain-evidence-9ab1d3b6838cf13e785dd22820711f5a",
+                         "source":  "secmind:canonical-primary:qwen-plus",
+                         "summary":  "{\"artifact_sha256\":\"efb6050e10a8d548ae454034120a233283b33d5d679e6fc06147549441f82c38\",\"byte_length\":40448,\"byte_offset\":0,\"locator_scope\":\"whole_file\",\"segment_id\":\"binary_strings\",\"source_ref\":\"reverse_demo.exe\"}",
+                         "artifact_ref":  "efb6050e10a8d548ae454034120a233283b33d5d679e6fc06147549441f82c38",
+                         "sha256":  "efb6050e10a8d548ae454034120a233283b33d5d679e6fc06147549441f82c38",
+                         "metadata":  {
+                                          "evidence_type":  "canonical_primary_domain_reference",
+                                          "assurance_level":  "model_proposed",
+                                          "path":  "reverse_demo.exe",
+                                          "file_sha256":  "efb6050e10a8d548ae454034120a233283b33d5d679e6fc06147549441f82c38",
+                                          "source_artifact_sha256":  "efb6050e10a8d548ae454034120a233283b33d5d679e6fc06147549441f82c38",
+                                          "line":  null,
+                                          "answer_collection":  "source_offsets",
+                                          "answer_row_index":  0,
+                                          "provider_evidence_ids":  [
+
+                                                                    ],
+                                          "provider_reference":  "reverse_demo.exe",
+                                          "response_sha256":  "1aa3194b6619a3b1a4b873a082b57306b3573ca9d3e1b95ce0a6099dc005e752",
+                                          "context_sha256":  "ff4ca1d9277c3627dc2a29e8a7dcd584fe123b2d59ce67e1cb0808de83464700",
+                                          "source_locator":  {
+                                                                 "source_ref":  "reverse_demo.exe",
+                                                                 "segment_id":  "binary_strings",
+                                                                 "record_number":  0,
+                                                                 "line_number":  0,
+                                                                 "byte_offset":  0,
+                                                                 "byte_length":  40448,
+                                                                 "locator_scope":  "whole_file",
+                                                                 "artifact_sha256":  "efb6050e10a8d548ae454034120a233283b33d5d679e6fc06147549441f82c38"
+                                                             },
+                                          "record_number":  0,
+                                          "byte_offset":  0,
+                                          "byte_length":  40448,
+                                          "segment_id":  "binary_strings",
+                                          "verification_status":  "verified_support",
+                                          "claim_refs":  [
+                                                             "611e1f46-6f26-5f0b-8f91-ce2e3538a8fc"
+                                                         ],
+                                          "claim_id":  "611e1f46-6f26-5f0b-8f91-ce2e3538a8fc",
+                                          "run_id":  "996f328c-0589-50ec-83b5-b937640bfda9",
+                                          "input_manifest_digest":  "1fc6e1072b473bb5f4b9b3b8b1d53447f8424d54b52ecef91e1bc0eb98716730"
+                                      }
+                     }
+                 ],
+    "limitations":  [
+                        "Answer obligation aggregate is partial: critical obligations are unresolved: obl-1-5bb624316bc3b678c8d888da.",
+                        "Behavioral claims (e.g., \u0027network access: disabled\u0027) are unverifiable without dynamic analysis or symbolicated code.",
+                        "Critical answer obligations remain unresolved: obl-1-5bb624316bc3b678c8d888da.",
+                        "No disassembly, section header parsing, or import table analysis is possible from string extractions.",
+                        "Strings like \u0027GCC: (GNU) 11.2.0\u0027 do not encode target triplet or compilation flags (e.g., -march, -m64, -Wl,--dynamicbase).",
+                        "View strategy \u0027binary_strings\u0027 destroys PE structural information needed to determine CPU architecture (x86/x64/ARM), subsystem, or security features.",
+                        "supplement budget or an approved independent source is unavailable"
+                    ],
+    "coverage":  {
+                     "accepted_delta_count":  0,
+                     "accepted_delta_ids":  [
+
+                                            ],
+                     "admission_authority":  "unified-direct-delta",
+                     "admission_cas_rehash":  {
+                                                  "failures":  {
+
+                                                               },
+                                                  "source":  "independent_cas_read",
+                                                  "stage":  "before_candidate_admission",
+                                                  "verified_evidence_ids":  [
+                                                                                "canonical-domain-evidence-9ab1d3b6838cf13e785dd22820711f5a"
+                                                                            ]
+                                              },
+                     "admission_snapshot_id":  "[REDACTED]",
+                     "admission_store_status":  {
+                                                    "artifact_store":  "ContentAddressedArtifactStore",
+                                                    "capsule_store":  "FailureCapsuleStore",
+                                                    "status":  "verified"
+                                                },
+                     "admitted_finding_count":  0,
+                     "admitted_new_finding_count":  0,
+                     "analysis_profile":  "exact_answer",
+                     "anchor_claim_count":  0,
+                     "anchor_evidence_count":  1,
+                     "anchor_report":  {
+                                           "projection":  "summary",
+                                           "reason":  "omitted_from_public_projection",
+                                           "sha256":  "615024d93824dc3413f82b70b4f3289bac38229df3cd389b31bac553f1ff8771",
+                                           "item_count":  16,
+                                           "run_id":  "996f328c-0589-50ec-83b5-b937640bfda9",
+                                           "sealed":  true,
+                                           "semantic_digest":  "3f63f5893951a1725402849aab237e95168ee0632f5c9f9f25b57a649363b0de",
+                                           "finding_count":  0,
+                                           "evidence_count":  1
+                                       },
+                     "anchor_report_artifact_id":  "615024d93824dc3413f82b70b4f3289bac38229df3cd389b31bac553f1ff8771",
+                     "anchor_report_digest":  "a1ae49b1ca72201b91428c18cdc6a17030ce46083d9d068f00a8631a66be028e",
+                     "anchor_semantic_digest":  "3f63f5893951a1725402849aab237e95168ee0632f5c9f9f25b57a649363b0de",
+                     "answer_schema_digest":  "c952f5f93b2a5a3ddf8d28a688f6865aa2061ea3ea722c3597e05737c43c6370",
+                     "augmentation_status":  "not_applicable",
+                     "baseline_admission_id":  "[REDACTED]",
+                     "baseline_projection_id":  "[REDACTED]",
+                     "canonical_primary_attempt_summary":  {
+                                                               "attempt_count":  1,
+                                                               "attempts":  [
+                                                                                {
+                                                                                    "budget_dimension":  null,
+                                                                                    "conservative_reserved_usage":  {
+                                                                                                                        "cache_hit_input_tokens":  0,
+                                                                                                                        "cache_miss_input_tokens":  0,
+                                                                                                                        "cost_units":  0.0,
+                                                                                                                        "input_tokens":  0,
+                                                                                                                        "output_tokens":  0,
+                                                                                                                        "provider_requests":  0
+                                                                                                                    },
+                                                                                    "deadline_ms":  300000,
+                                                                                    "duration_ms":  25578,
+                                                                                    "error_type":  null,
+                                                                                    "lineage_stage":  "primary",
+                                                                                    "logical_call_id":  "f8c11bd0-11fa-544b-aa45-49ae767a7388",
+                                                                                    "model_id":  "qwen-plus",
+                                                                                    "ordinal":  1,
+                                                                                    "parent_logical_call_id":  "f8c11bd0-11fa-544b-aa45-49ae767a7388",
+                                                                                    "prompt_artifact_id":  "9cee709172d95b2e5765d53e4062aec8ff2f15c8bdac3a26f82385da9cf5c14c",
+                                                                                    "prompt_lineage_reason":  "fixed_mode",
+                                                                                    "prompt_optimizer_attempt_id":  null,
+                                                                                    "prompt_selection_digest":  "c7b775fc926fdbf6967b1b392b69e46d0e7483b362933a21db627b302166c3fd",
+                                                                                    "prompt_version":  "secmind-canonical-primary-v8-v084-recall-balanced",
+                                                                                    "provider_reported_usage":  {
+                                                                                                                    "cache_hit_input_tokens":  0,
+                                                                                                                    "cache_miss_input_tokens":  0,
+                                                                                                                    "cost_units":  0.100372,
+                                                                                                                    "input_tokens":  24041,
+                                                                                                                    "output_tokens":  1052,
+                                                                                                                    "provider_requests":  1
+                                                                                                                },
+                                                                                    "provider_request_id":  "1006860c-16da-4579-98c8-2521432ab8dc",
+                                                                                    "recovery_independence":  "not_applicable",
+                                                                                    "recovery_kind":  "primary",
+                                                                                    "remaining_budget_ms":  274421,
+                                                                                    "request_digest":  "6faf8e1088131760df3401ad097edc8e7d279204da99cd02674a2f5d52266254",
+                                                                                    "response_digest":  "1aa3194b6619a3b1a4b873a082b57306b3573ca9d3e1b95ce0a6099dc005e752",
+                                                                                    "retry_after_ms":  null,
+                                                                                    "retry_after_source":  null,
+                                                                                    "retryable":  false,
+                                                                                    "route":  "primary_review:reasoning",
+                                                                                    "route_profile":  "primary-strong",
+                                                                                    "stage":  "provider_response",
+                                                                                    "status_code":  200,
+                                                                                    "unknown_usage":  false
+                                                                                }
+                                                                            ],
+                                                               "completed":  true,
+                                                               "fallback_used":  false,
+                                                               "logical_call_id":  "f8c11bd0-11fa-544b-aa45-49ae767a7388",
+                                                               "provider_requests":  1,
+                                                               "receipt_digest":  "4000074098aec8569129278fd27e741fc064cc69b42035db87d5bef8a9e4c875",
+                                                               "schema_version":  "secmind-model-attempt-summary-v1",
+                                                               "source":  "provider"
+                                                           },
+                     "canonical_primary_attempted":  true,
+                     "canonical_primary_completed":  true,
+                     "canonical_primary_policy":  "required",
+                     "canonical_primary_policy_receipt":  {
+                                                              "input_manifest_digest":  "1fc6e1072b473bb5f4b9b3b8b1d53447f8424d54b52ecef91e1bc0eb98716730",
+                                                              "network_enabled":  true,
+                                                              "policy":  "required",
+                                                              "policy_version":  "canonical-primary-policy-v0.8.6",
+                                                              "receipt_digest":  "ac0dc954ff810a3447284f19f0c9c0ccffe84fa90d6961ca1121ca419350aa9b",
+                                                              "resolved_contract_digest":  "9ee6e1183cec1e0f21f47199df74b4b6789cfc3b03ff2198216f269b87507c4f",
+                                                              "resolved_contract_id":  "rtc-0ea27579-a288-565c-855c-62bcfa4c24d0-1",
+                                                              "run_id":  "996f328c-0589-50ec-83b5-b937640bfda9"
+                                                          },
+                     "canonical_primary_status":  "completed",
+                     "cognitive_gap_plan":  {
+                                                "actions":  [
+                                                                {
+                                                                    "action_id":  "gap-action-57b722de9ba535e3b5f45489",
+                                                                    "budget":  {
+                                                                                   "idempotent":  true,
+                                                                                   "max_model_calls":  0,
+                                                                                   "max_runtime_ms":  5000,
+                                                                                   "max_tool_calls":  0,
+                                                                                   "recovery_reserve_ms":  1000,
+                                                                                   "risk_level":  0
+                                                                               },
+                                                                    "capability":  "evidence_compilation",
+                                                                    "covered_domains":  [
+                                                                                            "evidence_gap"
+                                                                                        ],
+                                                                    "depends_on":  [
+
+                                                                                   ],
+                                                                    "domain":  "evidence_gap",
+                                                                    "input_refs":  [
+                                                                                       "run:996f328c-0589-50ec-83b5-b937640bfda9:immutable-input"
+                                                                                   ],
+                                                                    "kind":  "retrieve_context",
+                                                                    "max_tool_calls":  0,
+                                                                    "obligation_ids":  [
+                                                                                           "obl-1-5bb624316bc3b678c8d888da"
+                                                                                       ],
+                                                                    "observation_refs":  [
+
+                                                                                         ],
+                                                                    "output_refs":  [
+                                                                                        "evidence-receipt:[REDACTED]"
+                                                                                    ],
+                                                                    "result_digest":  "0eb7c0c41d8399b411c833bfb28605f80b695bcc8027e5b37c798141b4cf426d",
+                                                                    "revision_proposal_ids":  [
+
+                                                                                              ],
+                                                                    "status":  "completed",
+                                                                    "stop_condition":  "the immutable evidence compiler receipt was observed",
+                                                                    "tool_name":  null
+                                                                },
+                                                                {
+                                                                    "action_id":  "gap-action-4bb72d4c27bc4ef1d3881057",
+                                                                    "budget":  {
+                                                                                   "idempotent":  true,
+                                                                                   "max_model_calls":  0,
+                                                                                   "max_runtime_ms":  10000,
+                                                                                   "max_tool_calls":  0,
+                                                                                   "recovery_reserve_ms":  1000,
+                                                                                   "risk_level":  0
+                                                                               },
+                                                                    "capability":  "evidence_verification",
+                                                                    "covered_domains":  [
+                                                                                            "evidence_gap"
+                                                                                        ],
+                                                                    "depends_on":  [
+                                                                                       "gap-action-57b722de9ba535e3b5f45489"
+                                                                                   ],
+                                                                    "domain":  "evidence_gap",
+                                                                    "input_refs":  [
+                                                                                       "evidence-receipt:[REDACTED]"
+                                                                                   ],
+                                                                    "kind":  "verify_evidence",
+                                                                    "max_tool_calls":  0,
+                                                                    "obligation_ids":  [
+                                                                                           "obl-1-5bb624316bc3b678c8d888da"
+                                                                                       ],
+                                                                    "observation_refs":  [
+                                                                                             "canonical-domain-evidence-9ab1d3b6838cf13e785dd22820711f5a"
+                                                                                         ],
+                                                                    "output_refs":  [
+                                                                                        "canonical-domain-evidence-9ab1d3b6838cf13e785dd22820711f5a"
+                                                                                    ],
+                                                                    "result_digest":  "38ad21eddd42917ad36ed0a21e505e4b62ca9401847197c12a057f8e8e6a2be8",
+                                                                    "revision_proposal_ids":  [
+
+                                                                                              ],
+                                                                    "status":  "completed",
+                                                                    "stop_condition":  "all candidate evidence has a CAS and semantic verdict",
+                                                                    "tool_name":  null
+                                                                },
+                                                                {
+                                                                    "action_id":  "gap-action-f0c18e89c06cb3ce032fb580",
+                                                                    "budget":  {
+                                                                                   "idempotent":  true,
+                                                                                   "max_model_calls":  1,
+                                                                                   "max_runtime_ms":  30000,
+                                                                                   "max_tool_calls":  0,
+                                                                                   "recovery_reserve_ms":  5000,
+                                                                                   "risk_level":  0
+                                                                               },
+                                                                    "capability":  "typed_answer_revision",
+                                                                    "covered_domains":  [
+                                                                                            "evidence_gap"
+                                                                                        ],
+                                                                    "depends_on":  [
+                                                                                       "gap-action-4bb72d4c27bc4ef1d3881057"
+                                                                                   ],
+                                                                    "domain":  "evidence_gap",
+                                                                    "input_refs":  [
+                                                                                       "canonical-domain-evidence-9ab1d3b6838cf13e785dd22820711f5a"
+                                                                                   ],
+                                                                    "kind":  "resynthesize",
+                                                                    "max_tool_calls":  0,
+                                                                    "obligation_ids":  [
+                                                                                           "obl-1-5bb624316bc3b678c8d888da"
+                                                                                       ],
+                                                                    "observation_refs":  [
+                                                                                             "[REDACTED]"
+                                                                                         ],
+                                                                    "output_refs":  [
+                                                                                        "revision:[REDACTED]"
+                                                                                    ],
+                                                                    "result_digest":  "7993085e62c90673902fb7112dd3cd1478a3e7fefc053fbbef21dc81fb134d58",
+                                                                    "revision_proposal_ids":  [
+                                                                                                  "[REDACTED]"
+                                                                                              ],
+                                                                    "status":  "completed",
+                                                                    "stop_condition":  "one typed revision pass completed or belief stagnated",
+                                                                    "tool_name":  null
+                                                                }
+                                                            ],
+                                                "belief_digest":  "ec25533120a0ad0a63d7f7e170ae7edf4f5f958fad9fb680a42dffdd8ca1fe33",
+                                                "contract_digest":  "9ee6e1183cec1e0f21f47199df74b4b6789cfc3b03ff2198216f269b87507c4f",
+                                                "max_actions":  3,
+                                                "max_tool_calls":  0,
+                                                "plan_digest":  "e9177b94f32333403d794cb64e75bf887307487bdabe718d0a7db0924b70c49a",
+                                                "plan_id":  "gap-plan-4c0374bdf19263a814bce0ef",
+                                                "revision_proposals":  [
+                                                                           {
+                                                                               "action":  "supplement",
+                                                                               "base_answer_digest":  "c8a46cb6835cb7a76cc0398adedd8caeab58ccdd2a30d6f67af6215910fa09a2",
+                                                                               "evidence_ids":  [
+                                                                                                    "canonical-domain-evidence-9ab1d3b6838cf13e785dd22820711f5a"
+                                                                                                ],
+                                                                               "expected_old_digest":  null,
+                                                                               "field_impacts":  [
+                                                                                                     {
+                                                                                                         "after_digest":  null,
+                                                                                                         "before_digest":  null,
+                                                                                                         "domain":  "evidence_gap",
+                                                                                                         "evidence_ids":  [
+                                                                                                                              "canonical-domain-evidence-9ab1d3b6838cf13e785dd22820711f5a"
+                                                                                                                          ],
+                                                                                                         "field_path":  "/evidence_gap",
+                                                                                                         "impact_kind":  "supplement",
+                                                                                                         "obligation_ids":  [
+                                                                                                                                "obl-1-5bb624316bc3b678c8d888da"
+                                                                                                                            ],
+                                                                                                         "observation_refs":  [
+                                                                                                                                  "canonical-domain-evidence-9ab1d3b6838cf13e785dd22820711f5a"
+                                                                                                                              ],
+                                                                                                         "rationale":  "verified gap evidence may revise the typed answer"
+                                                                                                     }
+                                                                                                 ],
+                                                                               "obligation_ids":  [
+                                                                                                      "obl-1-5bb624316bc3b678c8d888da"
+                                                                                                  ],
+                                                                               "observation_refs":  [
+                                                                                                        "canonical-domain-evidence-9ab1d3b6838cf13e785dd22820711f5a"
+                                                                                                    ],
+                                                                               "proposal_digest":  "7993085e62c90673902fb7112dd3cd1478a3e7fefc053fbbef21dc81fb134d58",
+                                                                               "proposal_id":  "[REDACTED]",
+                                                                               "reason_code":  "bounded_cross_domain_observation",
+                                                                               "run_id":  "996f328c-0589-50ec-83b5-b937640bfda9",
+                                                                               "status":  "proposed",
+                                                                               "target_path":  "/evidence_gap",
+                                                                               "value":  {
+                                                                                             "observation_refs":  [
+                                                                                                                      "canonical-domain-evidence-9ab1d3b6838cf13e785dd22820711f5a"
+                                                                                                                  ],
+                                                                                             "status":  "proposed"
+                                                                                         }
+                                                                           }
+                                                                       ],
+                                                "run_id":  "996f328c-0589-50ec-83b5-b937640bfda9",
+                                                "stop_reasons":  [
+                                                                     "obligations_satisfied",
+                                                                     "two_rounds_without_new_verified_evidence",
+                                                                     "repeated_action_digest",
+                                                                     "budget_or_recovery_reserve_reached",
+                                                                     "non_idempotent_action_single_call_limit",
+                                                                     "no_legal_evidence_path"
+                                                                 ],
+                                                "supported_domains":  [
+                                                                          "code",
+                                                                          "log",
+                                                                          "api",
+                                                                          "exact",
+                                                                          "evidence_gap",
+                                                                          "forensics",
+                                                                          "firmware",
+                                                                          "patch",
+                                                                          "ir"
+                                                                      ],
+                                                "version":  "obligation-gap-plan-1.2"
+                                            },
+                     "cognitive_projection":  {
+                                                  "fields":  {
+                                                                 "contradictions":  {
+                                                                                        "dropped":  0,
+                                                                                        "dropped_set_digest":  null,
+                                                                                        "full_set_digest":  "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                                                                                        "limit":  2000,
+                                                                                        "retained":  0,
+                                                                                        "total":  0,
+                                                                                        "truncated":  false
+                                                                                    },
+                                                                 "known_facts":  {
+                                                                                     "dropped":  0,
+                                                                                     "dropped_set_digest":  null,
+                                                                                     "full_set_digest":  "f684fcf42b1f3a3dea068cd6742c0b25f71627c4cdfd534464a792d4fb511ed9",
+                                                                                     "limit":  2000,
+                                                                                     "retained":  1,
+                                                                                     "total":  1,
+                                                                                     "truncated":  false
+                                                                                 },
+                                                                 "open_obligation_ids":  {
+                                                                                             "dropped":  0,
+                                                                                             "dropped_set_digest":  null,
+                                                                                             "full_set_digest":  "5f819ec944f3c1603711c28e1ebff61195d19c40aff3746f68f32ebb84137454",
+                                                                                             "limit":  1000,
+                                                                                             "retained":  1,
+                                                                                             "total":  1,
+                                                                                             "truncated":  false
+                                                                                         },
+                                                                 "refute_evidence_ids":  {
+                                                                                             "dropped":  0,
+                                                                                             "dropped_set_digest":  null,
+                                                                                             "full_set_digest":  "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                                                                                             "limit":  10000,
+                                                                                             "retained":  0,
+                                                                                             "total":  0,
+                                                                                             "truncated":  false
+                                                                                         },
+                                                                 "support_evidence_ids":  {
+                                                                                              "dropped":  0,
+                                                                                              "dropped_set_digest":  null,
+                                                                                              "full_set_digest":  "38ad21eddd42917ad36ed0a21e505e4b62ca9401847197c12a057f8e8e6a2be8",
+                                                                                              "limit":  10000,
+                                                                                              "retained":  1,
+                                                                                              "total":  1,
+                                                                                              "truncated":  false
+                                                                                          },
+                                                                 "unknowns":  {
+                                                                                  "dropped":  0,
+                                                                                  "dropped_set_digest":  null,
+                                                                                  "full_set_digest":  "5f819ec944f3c1603711c28e1ebff61195d19c40aff3746f68f32ebb84137454",
+                                                                                  "limit":  2000,
+                                                                                  "retained":  1,
+                                                                                  "total":  1,
+                                                                                  "truncated":  false
+                                                                              }
+                                                             },
+                                                  "overflow":  false,
+                                                  "schema_version":  "cognitive-projection-bounds-v1"
+                                              },
+                     "completion_obligation_set":  {
+                                                       "composite_status":  "partial",
+                                                       "obligations":  [
+                                                                           {
+                                                                               "acceptance_rule":  "any_nonempty",
+                                                                               "critical":  true,
+                                                                               "evidence_ids":  [
+                                                                                                    "canonical-domain-evidence-9ab1d3b6838cf13e785dd22820711f5a"
+                                                                                                ],
+                                                                               "kind":  "core_answer",
+                                                                               "obligation_id":  "[REDACTED]",
+                                                                               "reason":  "[REDACTED]",
+                                                                               "stage":  "primary",
+                                                                               "status":  "unverified",
+                                                                               "target_fields":  [
+                                                                                                     "values",
+                                                                                                     "items",
+                                                                                                     "mapping"
+                                                                                                 ]
+                                                                           },
+                                                                           {
+                                                                               "acceptance_rule":  "any_nonempty",
+                                                                               "critical":  true,
+                                                                               "evidence_ids":  [
+                                                                                                    "canonical-domain-evidence-9ab1d3b6838cf13e785dd22820711f5a"
+                                                                                                ],
+                                                                               "kind":  "evidence_coverage",
+                                                                               "obligation_id":  "[REDACTED]",
+                                                                               "reason":  "[REDACTED]",
+                                                                               "stage":  "evidence",
+                                                                               "status":  "satisfied",
+                                                                               "target_fields":  [
+                                                                                                     "source_offsets",
+                                                                                                     "validation",
+                                                                                                     "limitations"
+                                                                                                 ]
+                                                                           },
+                                                                           {
+                                                                               "acceptance_rule":  "evidence_bound",
+                                                                               "critical":  true,
+                                                                               "evidence_ids":  [
+                                                                                                    "canonical-primary-baseline-e5a6f871ea4288c4e58d1c1ae8e45465"
+                                                                                                ],
+                                                                               "kind":  "core_answer",
+                                                                               "obligation_id":  "b0dd9e2f-5a1b-522a-9e97-81ecc53204e2",
+                                                                               "reason":  "The admitted Primary response, canonical context, and complete immutable input manifest remain cryptographically bound. This obligation proves integrity and coverage, not finding semantics.",
+                                                                               "stage":  "primary",
+                                                                               "status":  "satisfied",
+                                                                               "target_fields":  [
+                                                                                                     "[REDACTED]"
+                                                                                                 ]
+                                                                           }
+                                                                       ],
+                                                       "reason":  "critical obligations are unresolved: obl-1-5bb624316bc3b678c8d888da",
+                                                       "scoring_mode":  "exact_answer_with_evidence",
+                                                       "set_digest":  "6308cbab53054ed727ad5956eb7b809451bf89fbf54a3414d4a66f4ff98f1a64",
+                                                       "stage_statuses":  {
+                                                                              "enhancement":  "partial",
+                                                                              "evidence":  "completed",
+                                                                              "primary":  "partial",
+                                                                              "scenario":  "partial"
+                                                                          }
+                                                   },
+                     "completion_proof":  {
+                                              "projection":  "summary",
+                                              "reason":  "omitted_from_public_projection",
+                                              "sha256":  "e266df9575404e4ef0bc0d28401be1f8efb13ac31186caf3810491ebaa7e372e",
+                                              "item_count":  2
+                                          },
+                     "context_sha256":  "ff4ca1d9277c3627dc2a29e8a7dcd584fe123b2d59ce67e1cb0808de83464700",
+                     "cross_domain_capability_pipeline":  {
+                                                              "admitted_count":  0,
+                                                              "candidate_count":  0,
+                                                              "correlated_count":  0,
+                                                              "counting_scope":  "domain_lanes",
+                                                              "domains":  {
+                                                                              "evidence_gap":  {
+                                                                                                   "admitted_count":  0,
+                                                                                                   "candidate_count":  0,
+                                                                                                   "capability":  "evidence_context_retrieval",
+                                                                                                   "correlated_count":  0,
+                                                                                                   "evidence_ids":  [
+
+                                                                                                                    ],
+                                                                                                   "execution_mode":  "controlled_retrieval",
+                                                                                                   "observation_count":  1,
+                                                                                                   "status":  "no_candidate",
+                                                                                                   "verified_count":  0
+                                                                                               },
+                                                                              "exact":  {
+                                                                                            "admitted_count":  0,
+                                                                                            "candidate_count":  0,
+                                                                                            "capability":  "exact_value_retrieval",
+                                                                                            "correlated_count":  0,
+                                                                                            "evidence_ids":  [
+
+                                                                                                             ],
+                                                                                            "execution_mode":  "controlled_retrieval",
+                                                                                            "observation_count":  1,
+                                                                                            "status":  "no_candidate",
+                                                                                            "verified_count":  0
+                                                                                        }
+                                                                          },
+                                                              "dynamic_or_attack_execution":  false,
+                                                              "pipeline_digest":  "7d70ca19182fdb3a325c81f406cec0128578842b96b25d879780fb063a3da3e9",
+                                                              "verified_count":  0,
+                                                              "version":  "cross-domain-capability-pipeline-1"
+                                                          },
+                     "deterministic_primary_skip_diagnostics":  {
+                                                                    "check_count":  8,
+                                                                    "checks":  {
+                                                                                   "common.contract_present":  true,
+                                                                                   "common.delta_mapping":  false,
+                                                                                   "common.delta_valid":  false,
+                                                                                   "common.eligible_scope":  false,
+                                                                                   "common.obligation_authority_present":  false,
+                                                                                   "common.published_delta_valid":  false,
+                                                                                   "common.receipt_mapping":  false,
+                                                                                   "common.report_present":  false
+                                                                               },
+                                                                    "eligible":  false,
+                                                                    "failed_count":  7,
+                                                                    "passed_count":  1,
+                                                                    "reason_codes":  [
+                                                                                         "common.delta_mapping",
+                                                                                         "common.delta_valid",
+                                                                                         "common.eligible_scope",
+                                                                                         "common.obligation_authority_present",
+                                                                                         "common.published_delta_valid",
+                                                                                         "common.receipt_mapping",
+                                                                                         "common.report_present"
+                                                                                     ],
+                                                                    "schema_version":  "deterministic-primary-skip-diagnostics-v1",
+                                                                    "scope":  "not_applicable"
+                                                                },
+                     "direct_anchor_pipeline":  true,
+                     "direct_anchor_pipeline_version":  "secmind-direct-anchor-gain-v1",
+                     "direct_anchor_strict":  true,
+                     "domain_reference_evidence_count":  1,
+                     "domain_reference_evidence_truncated":  false,
+                     "eirs_runtime":  {
+                                          "projection":  "summary",
+                                          "reason":  "deterministic_only",
+                                          "sha256":  "d4c1039dde57b3bcc534f444080d7fbaf59b042f13e151a9c369d8123c31d2ce",
+                                          "item_count":  11,
+                                          "status":  "blocked",
+                                          "plan_id":  "gap-plan-0a7f55fac3553e1af9b9ce17",
+                                          "action_count":  4,
+                                          "observation_count":  4
+                                      },
+                     "enhanced_report":  {
+                                             "projection":  "summary",
+                                             "reason":  "omitted_from_public_projection",
+                                             "sha256":  "a4620f3052d44254810a0234a42ec4ca32d83a5560792c215751f516dff1c412",
+                                             "item_count":  14,
+                                             "schema_version":  "secmind-enhanced-report-summary-v1",
+                                             "publishable":  true,
+                                             "precision_gate_met":  true,
+                                             "anchor_preserved":  true,
+                                             "anchor_report_digest":  "a1ae49b1ca72201b91428c18cdc6a17030ce46083d9d068f00a8631a66be028e",
+                                             "artifact_id":  "69f536880d3b0dcae3b600c718e4e73020ec8722b938ba3ecdc8f1962fb78e05"
+                                         },
+                     "enhanced_report_artifact_id":  "69f536880d3b0dcae3b600c718e4e73020ec8722b938ba3ecdc8f1962fb78e05",
+                     "enhanced_report_digest":  "69f536880d3b0dcae3b600c718e4e73020ec8722b938ba3ecdc8f1962fb78e05",
+                     "evidence_compiler":  {
+                                               "fact_count":  0,
+                                               "output_digest":  "0eb7c0c41d8399b411c833bfb28605f80b695bcc8027e5b37c798141b4cf426d",
+                                               "pre_primary":  true,
+                                               "unavailable_count":  0,
+                                               "version":  "1.0"
+                                           },
+                     "evidence_gap_compiler":  {
+                                                   "authoritative_workers":  0,
+                                                   "gap_codes":  [
+                                                                     "empty_or_inconclusive_primary"
+                                                                 ],
+                                                   "scout_required":  true,
+                                                   "shadow_workers":  0,
+                                                   "ticket_ids":  [
+
+                                                                  ]
+                                               },
+                     "final_semantic_digest":  "8d1d530de107c7fdbac40b07940c9a7f6a47388a8b601e683bf7171900a93245",
+                     "final_validation_required":  true,
+                     "input_count":  1,
+                     "input_manifest_digest":  "de20e081de4ffd7bb1742f8eb734c54252b0830859460f5a44ae1e1672024160",
+                     "investigation_unsatisfied_obligation_ids":  [
+                                                                      "42763dea-8b02-520b-a213-5603ab615cc8"
+                                                                  ],
+                     "negative_coverage_complete":  false,
+                     "omitted_count":  0,
+                     "optional_high_risk_assurance":  {
+                                                          "affects_terminal_status":  false,
+                                                          "finding_ids":  [
+
+                                                                          ],
+                                                          "satisfied_obligation_ids":  [
+
+                                                                                       ],
+                                                          "unsatisfied_obligation_ids":  [
+
+                                                                                         ]
+                                                      },
+                     "optional_outcome_contracts":  {
+                                                        "affects_terminal_status":  false,
+                                                        "satisfied_contract_ids":  [
+
+                                                                                   ],
+                                                        "unsatisfied_contract_ids":  [
+
+                                                                                     ]
+                                                    },
+                     "primary_advisory_context":  {
+                                                      "authorization_effect":  "[REDACTED]",
+                                                      "bytes":  3575,
+                                                      "context_ids":  [
+                                                                          "[REDACTED]",
+                                                                          "e71f5411-11d9-57c6-a0d8-e5a707f386d0",
+                                                                          "9c134ec8-6366-5a9e-b737-2a3a580bc43c",
+                                                                          "25eb0f35-5d57-5c99-9662-952207f97867"
+                                                                      ],
+                                                      "count":  4
+                                                  },
+                     "primary_answer_status":  "insufficient_evidence",
+                     "primary_claim_precision_gate":  null,
+                     "primary_evidence_ids":  [
+                                                  "canonical-domain-evidence-9ab1d3b6838cf13e785dd22820711f5a"
+                                              ],
+                     "primary_finding_ids":  [
+
+                                             ],
+                     "primary_integrity_digest":  "1b029dec2b9313c788e9293185e9db399a9ca6517ef47855a82933eac247b35e",
+                     "primary_preserved":  true,
+                     "primary_receipt_id":  "[REDACTED]",
+                     "primary_route":  {
+                                           "lane":  "reasoning",
+                                           "model_id":  "qwen-plus",
+                                           "profile":  "primary-strong",
+                                           "provider":  "dashscope",
+                                           "router_version":  "secmind-model-router-1.1",
+                                           "task_kind":  "primary_review"
+                                       },
+                     "primary_semantic_digest":  "f48cb3ad5d1ef57d4890d04c060a774a8ac305ae48ffd8fcc7984b3b6b66f27f",
+                     "primary_static_signals":  [
+
+                                                ],
+                     "prompt_selection_digest":  null,
+                     "provider_requests":  1,
+                     "published_primary_finding_count":  0,
+                     "raw_primary_finding_count":  0,
+                     "rejected_delta_count":  0,
+                     "rejected_finding_count":  0,
+                     "release_identity":  {
+                                              "bridge_digest":  "UNKNOWN",
+                                              "config_digest":  "e83e85f34698b05b9e2fba9e1880906093541c959168ab31df4872cd4bfdc97f",
+                                              "dirty":  true,
+                                              "git_commit":  "[REDACTED]",
+                                              "git_tree":  "[REDACTED]",
+                                              "identity_digest":  "ee035ca46c81e5a182aeba001ac77002486d48a4f20a12a6349ac2da66f2cc6a",
+                                              "prompt_digest":  "851d6dd8ce4dadfb39d89d2c84ac3550835f989bf326f7c85cb8bd01565fb7a5",
+                                              "rule_digest":  "23f2c27e5aad4c92d90ccaaa71e5711b8d015d1c9caa8564cd5de9babf6a6924",
+                                              "schema_version":  "1.0",
+                                              "version":  "0.8.7"
+                                          },
+                     "resolved_task_contract_digest":  "9ee6e1183cec1e0f21f47199df74b4b6789cfc3b03ff2198216f269b87507c4f",
+                     "runtime_profile":  {
+                                             "digest":  "e281252eb39e5758ae8ae62b972e1b35ff1414da7ba651be8d79de9b92c8b185",
+                                             "disabled_reasons":  {
+                                                                      "audit.critic":  "[REDACTED]",
+                                                                      "binary_log_parsers":  "[REDACTED]",
+                                                                      "domain.api_dynamic_probes":  "[REDACTED]",
+                                                                      "domain.incident_dry_run":  "[REDACTED]",
+                                                                      "incident_dry_run":  "[REDACTED]",
+                                                                      "model.offline_or_mock":  "[REDACTED]",
+                                                                      "prompt.catalog":  "[REDACTED]",
+                                                                      "prompt.optimizer":  "[REDACTED]",
+                                                                      "prompt.optimizer_authoritative":  "positive_paired_gain_receipt_unavailable",
+                                                                      "prompt.reviewed_catalog_authoritative":  "[REDACTED]",
+                                                                      "tools.binary_log_parsers":  "[REDACTED]",
+                                                                      "tools.hybrid_knowledge":  "[REDACTED]",
+                                                                      "tools.sandbox_runner":  "[REDACTED]",
+                                                                      "tools.semgrep_candidate_rules":  "[REDACTED]"
+                                                                  },
+                                             "name":  "local-full",
+                                             "version":  "runtime-profile-1.2"
+                                         },
+                     "typed_answer_runtime":  {
+                                                  "projection":  "summary",
+                                                  "reason":  "omitted_from_public_projection",
+                                                  "sha256":  "9155ce7f0e6d5c97d7d8aa3635550a38603c760ba9d50788aba0f6b96fc9311e",
+                                                  "item_count":  7,
+                                                  "schema_version":  null,
+                                                  "runtime_id":  null,
+                                                  "status":  null,
+                                                  "revision_count":  0,
+                                                  "published_revision_id":  null
+                                              },
+                     "typed_answer_runtime_status":  "published",
+                     "typed_delta_count":  0,
+                     "viewed_count":  1,
+                     "final_validation_receipt_digest":  "64d2b34597fa914ea1e708507b8613d1198d1b90a27bc3fd25b386b81fb604dd",
+                     "final_validation_validator_id":  "secmind-deterministic-contract-evidence-verifier"
+                 },
+    "unscanned_scope":  [
+
+                        ],
+    "tool_failures":  [
+
+                      ],
+    "verification_summary":  {
+                                 "schema_version":  "secmind-final-validation-v1",
+                                 "validator_id":  "secmind-deterministic-contract-evidence-verifier",
+                                 "validator_kind":  "deterministic_contract_and_evidence",
+                                 "applied":  true,
+                                 "status":  "partial",
+                                 "model_independent":  true,
+                                 "semantic_model_independence":  false,
+                                 "semantic_scope":  "contract, provenance, reference closure and verifier-owned evidence links",
+                                 "checks":  {
+                                                "resolved_task_contract_bound":  true,
+                                                "typed_answer_present":  true,
+                                                "evidence_reference_closure":  true,
+                                                "required_evidence_verified":  true,
+                                                "verified_support_chain_present":  true,
+                                                "completion_proof_valid":  false,
+                                                "critical_obligations_complete":  false,
+                                                "terminal_status_completed":  false,
+                                                "completion_contracts_parse":  true,
+                                                "completion_run_and_id_binding":  true,
+                                                "completion_digests_valid":  true,
+                                                "completion_snapshot_quiet":  true,
+                                                "completion_integrity_valid":  true,
+                                                "completion_decision_complete":  false,
+                                                "completion_obligations_bound":  false
+                                            },
+                                 "answer_type":  "exact",
+                                 "input_manifest_digest":  "1fc6e1072b473bb5f4b9b3b8b1d53447f8424d54b52ecef91e1bc0eb98716730",
+                                 "required_evidence_ids":  [
+
+                                                           ],
+                                 "missing_evidence_ids":  [
+
+                                                          ],
+                                 "verified_evidence_ids":  [
+                                                               "canonical-domain-evidence-9ab1d3b6838cf13e785dd22820711f5a"
+                                                           ],
+                                 "verified_claim_ids":  [
+                                                            "611e1f46-6f26-5f0b-8f91-ce2e3538a8fc"
+                                                        ],
+                                 "required_evidence_projection_overflow":  false,
+                                 "completion_snapshot_id":  "a4c51e51-62ef-5093-8e26-e9df8bcd79a2",
+                                 "completion_receipt_id":  "d42a7a2a-5710-5113-a0b3-89f329a2bd95",
+                                 "obligation_set_digest":  "6308cbab53054ed727ad5956eb7b809451bf89fbf54a3414d4a66f4ff98f1a64",
+                                 "obligation_status":  "partial",
+                                 "limitations":  [
+                                                     "The deterministic verifier does not independently establish the semantic truth of model claims.",
+                                                     "The digest-sealed completion snapshot and receipt did not validate as a quiet COMPLETE decision."
+                                                 ],
+                                 "validation_digest":  "64d2b34597fa914ea1e708507b8613d1198d1b90a27bc3fd25b386b81fb604dd"
+                             },
+    "audit_kernel":  "canonical-primary-v1",
+    "audit_units":  [
+
+                    ],
+    "claim_ids":  [
+                      "611e1f46-6f26-5f0b-8f91-ce2e3538a8fc"
+                  ],
+    "generated_at":  "2026-08-20T04:42:57.603165Z"
+}

@@ -1,0 +1,4 @@
+- secmind_RA/reverse_evaluation 这里面是测试的结果，用 json 格式存储。
+- secmind_RA/reverse_evaluation/README.md 这个是 secmind_RA 相较于上一个版本（my-competition-secmind）修改的地方和实现的功能。
+- secmind_RA/reverse_functional_report.md 是目前这边的测试结果。
+- secmind_RA/reverse_analysis_process_status_table.md 是还需要完善的内容。现在就是静态分析基本实现，需要再加点测试样例；然后就是完善动态分析。

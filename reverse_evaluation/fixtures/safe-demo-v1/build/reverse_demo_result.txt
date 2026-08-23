@@ -1,0 +1,3 @@
+safe reverse training sample
+reserved test domain: training.example.invalid
+network access: disabled
