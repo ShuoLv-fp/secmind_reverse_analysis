@@ -1,0 +1,1077 @@
+{
+  "artifacts": {
+    "created_files": [
+      "reverse_demo_result.txt"
+    ],
+    "exit_code": 0,
+    "file_open_attempts": [
+      "reverse_demo_result.txt"
+    ]
+  },
+  "coverage": {
+    "architecture": "x64",
+    "events_retained": 120,
+    "events_total": 120,
+    "host_pe_executions": 0,
+    "real_network_requests": 0,
+    "runtime_calls_observed": true,
+    "truncated": false
+  },
+  "error": null,
+  "events": [
+    {
+      "api_name": "kernel32.InitializeCriticalSection",
+      "args": [
+        "0x14000c120"
+      ],
+      "event": "api",
+      "ret_val": null
+    },
+    {
+      "api_name": "msvcrt._initterm",
+      "args": [
+        "0x14000e018",
+        "0x14000e030"
+      ],
+      "event": "api",
+      "ret_val": "0x0"
+    },
+    {
+      "api_name": "msvcrt._initterm",
+      "args": [
+        "0x14000e000",
+        "0x14000e010"
+      ],
+      "event": "api",
+      "ret_val": "0x0"
+    },
+    {
+      "api_name": "kernel32.SetUnhandledExceptionFilter",
+      "args": [
+        "0x140001d10"
+      ],
+      "event": "api",
+      "ret_val": "0x0"
+    },
+    {
+      "api_name": "msvcrt.malloc",
+      "args": [
+        "0x18"
+      ],
+      "event": "api",
+      "ret_val": "0x8a60"
+    },
+    {
+      "api_name": "msvcrt.strlen",
+      "args": [
+        "reverse_demo.exe"
+      ],
+      "event": "api",
+      "ret_val": "0x10"
+    },
+    {
+      "api_name": "msvcrt.malloc",
+      "args": [
+        "0x11"
+      ],
+      "event": "api",
+      "ret_val": "0x8a80"
+    },
+    {
+      "api_name": "msvcrt.memcpy",
+      "args": [
+        "0x8a80",
+        "0x1068",
+        "0x11"
+      ],
+      "event": "api",
+      "ret_val": "0x8a80"
+    },
+    {
+      "api_name": "msvcrt.strlen",
+      "args": [
+        "SECMIND-REVERSE-OK"
+      ],
+      "event": "api",
+      "ret_val": "0x12"
+    },
+    {
+      "api_name": "msvcrt.malloc",
+      "args": [
+        "0x13"
+      ],
+      "event": "api",
+      "ret_val": "0x8aa0"
+    },
+    {
+      "api_name": "msvcrt.memcpy",
+      "args": [
+        "0x8aa0",
+        "0x1079",
+        "0x13"
+      ],
+      "event": "api",
+      "ret_val": "0x8aa0"
+    },
+    {
+      "api_name": "msvcrt._onexit",
+      "args": [
+        "0x140001530"
+      ],
+      "event": "api",
+      "ret_val": "0x140001530"
+    },
+    {
+      "api_name": "msvcrt._onexit",
+      "args": [
+        "0x140001570"
+      ],
+      "event": "api",
+      "ret_val": "0x140001570"
+    },
+    {
+      "api_name": "msvcrt.strcmp",
+      "args": [
+        "SECMIND-REVERSE-OK",
+        "SECMIND-REVERSE-OK"
+      ],
+      "event": "api",
+      "ret_val": "0x0"
+    },
+    {
+      "api_name": "msvcrt.fopen",
+      "args": [
+        "reverse_demo_result.txt",
+        "w"
+      ],
+      "event": "api",
+      "ret_val": "0x8ac0"
+    },
+    {
+      "api_name": "msvcrt.__iob_func",
+      "args": [],
+      "event": "api",
+      "ret_val": "0x8ad0"
+    },
+    {
+      "api_name": "kernel32.EnterCriticalSection",
+      "args": [
+        "0x8af0"
+      ],
+      "event": "api",
+      "ret_val": null
+    },
+    {
+      "api_name": "msvcrt._errno",
+      "args": [],
+      "event": "api",
+      "ret_val": "0x8b70"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x73",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x73"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x61",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x61"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x66",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x66"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x65",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x65"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x20",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x20"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x72",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x72"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x76",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x76"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x65",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x65"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x73",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x73"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x20",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x20"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x74",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x74"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x72",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x72"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x61",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x61"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x69",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x69"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x6e",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x6e"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x67",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x67"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x20",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x20"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x73",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x73"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x61",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x61"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x6d",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x6d"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x70",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x70"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x6c",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x6c"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x65",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x65"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0xa",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0xa"
+    },
+    {
+      "api_name": "msvcrt.__iob_func",
+      "args": [],
+      "event": "api",
+      "ret_val": "0x8ad0"
+    },
+    {
+      "api_name": "kernel32.LeaveCriticalSection",
+      "args": [
+        "0x8af0"
+      ],
+      "event": "api",
+      "ret_val": null
+    },
+    {
+      "api_name": "kernel32.EnterCriticalSection",
+      "args": [
+        "0x8af0"
+      ],
+      "event": "api",
+      "ret_val": null
+    },
+    {
+      "api_name": "msvcrt._errno",
+      "args": [],
+      "event": "api",
+      "ret_val": "0x8b70"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x72",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x72"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x65",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x65"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x73",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x73"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x76",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x76"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x64",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x64"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x20",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x20"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x74",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x74"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x65",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x65"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x73",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x73"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x20",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x20"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x64",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x64"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x6f",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x6f"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x6d",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x6d"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x61",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x61"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x69",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x69"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x6e",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x6e"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x3a",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x3a"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x20",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x20"
+    },
+    {
+      "api_name": "msvcrt.strlen",
+      "args": [
+        "training.example.invalid"
+      ],
+      "event": "api",
+      "ret_val": "0x18"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x74",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x74"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x72",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x72"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x61",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x61"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x69",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x69"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x6e",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x6e"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x67",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x67"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x2e",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x2e"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x65",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x65"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x78",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x78"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x61",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x61"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x6d",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x6d"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x70",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x70"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x6c",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x6c"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x65",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x65"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x2e",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x2e"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x69",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x69"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x6e",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x6e"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x76",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x76"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x61",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x61"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x6c",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x6c"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x69",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x69"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x64",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x64"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0xa",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0xa"
+    },
+    {
+      "api_name": "msvcrt.__iob_func",
+      "args": [],
+      "event": "api",
+      "ret_val": "0x8ad0"
+    },
+    {
+      "api_name": "kernel32.LeaveCriticalSection",
+      "args": [
+        "0x8af0"
+      ],
+      "event": "api",
+      "ret_val": null
+    },
+    {
+      "api_name": "kernel32.EnterCriticalSection",
+      "args": [
+        "0x8af0"
+      ],
+      "event": "api",
+      "ret_val": null
+    },
+    {
+      "api_name": "msvcrt._errno",
+      "args": [],
+      "event": "api",
+      "ret_val": "0x8b70"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x6e",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x6e"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x65",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x65"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x74",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x74"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x77",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x77"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x6f",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x6f"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x72",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x72"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x6b",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x6b"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x20",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x20"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x61",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x61"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x63",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x63"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x65",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x65"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x73",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x73"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x3a",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x3a"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x20",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x20"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x64",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x64"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x69",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x69"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x73",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x73"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x61",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x61"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x62",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x62"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x6c",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x6c"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x65",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x65"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0x64",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x64"
+    },
+    {
+      "api_name": "msvcrt.fputc",
+      "args": [
+        "0xa",
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0xa"
+    },
+    {
+      "api_name": "msvcrt.__iob_func",
+      "args": [],
+      "event": "api",
+      "ret_val": "0x8ad0"
+    },
+    {
+      "api_name": "kernel32.LeaveCriticalSection",
+      "args": [
+        "0x8af0"
+      ],
+      "event": "api",
+      "ret_val": null
+    },
+    {
+      "api_name": "msvcrt.fclose",
+      "args": [
+        "0x8ac0"
+      ],
+      "event": "api",
+      "ret_val": "0x0"
+    },
+    {
+      "api_name": "msvcrt.puts",
+      "args": [
+        "token accepted; local report created"
+      ],
+      "event": "api",
+      "ret_val": "0x24"
+    },
+    {
+      "api_name": "msvcrt.exit",
+      "args": [
+        "0x0"
+      ],
+      "event": "api",
+      "ret_val": null
+    }
+  ],
+  "evidence_refs": [
+    "evidence-f442826ed31767c24a9b5aea"
+  ],
+  "profile_id": "correct_token",
+  "sample_sha256": "efb6050e10a8d548ae454034120a233283b33d5d679e6fc06147549441f82c38",
+  "source": "speakeasy",
+  "status": "completed",
+  "tool_identity": {
+    "commit": "b364d53ce9364e1f8aa898b9ed53597be39b23cb",
+    "name": "speakeasy",
+    "version": "2.0.0b6"
+  }
+}

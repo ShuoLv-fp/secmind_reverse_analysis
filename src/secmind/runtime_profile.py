@@ -136,6 +136,7 @@ PROFILE_SETTING_FIELDS = frozenset(
         "prompt_artifact_cache_enabled",
         "source_triage_mode",
         "binary_log_parsers_enabled",
+        "reverse_dynamic_mode",
         "hybrid_knowledge_enabled",
         "hybrid_knowledge_offline_fallback_enabled",
         "semgrep_candidate_rules_enabled",
@@ -359,7 +360,7 @@ def resolve_runtime_profile(settings: Any) -> ResolvedRuntimeProfile:
     provider = str(value("model_base_url_provider", "auto"))
     provider_secret = {
         "dashscope": secret_bindings.get("qwen_api_key", False),
-        "deepseek": secret_bindings.get("deepseek_api_key", False) or secret_bindings.get("qwen_api_key", False),
+        "deepseek": secret_bindings.get("deepseek_api_key", False),
         "openai-compatible": secret_bindings.get("openai_api_key", False),
     }.get(provider, False)
     live_unavailable = None

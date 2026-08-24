@@ -32,7 +32,7 @@ def _settings(**updates: object) -> Settings:
         "operator_token": "",
     }
     values.update(updates)
-    return Settings(**values)
+    return Settings(_env_file=None, **values)
 
 
 def test_profile_inventory_is_exhaustive_against_settings_model() -> None:

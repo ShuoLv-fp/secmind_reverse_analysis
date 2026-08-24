@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Any
 
 ASCII_RE = re.compile(rb"[ -~]{6,}")
-DOMAIN_RE = re.compile(r"(?:[A-Za-z0-9-]+\.)+[A-Za-z]{2,}")
+DOMAIN_RE = re.compile(r"(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+[A-Za-z]{2,63}")
 URL_RE = re.compile(r"https?://[^\s'\"<>]+")
 TOKEN_RE = re.compile(r"[A-Z0-9]{4,}(?:-[A-Z0-9]{2,})+")
 
@@ -139,6 +139,27 @@ def score_candidate(value: str, source: str) -> int:
     if source == "xor":
         score += 6
     return score
+
+
+def _candidate_confidence(value: str) -> str:
+    if value.endswith((".invalid", ".example", ".test", ".localhost")):
+        return "high"
+    if TOKEN_RE.fullmatch(value):
+        return "high"
+    if DOMAIN_RE.fullmatch(value) or URL_RE.fullmatch(value):
+        return "medium"
+    return "low"
+
+
+def _visible_segments(value: str) -> list[str]:
+    """Split decoded padding runs before applying semantic extractors.
+
+    Zero-filled PE padding becomes a long run of the XOR key byte.  Treating
+    that run as text causes a real token/domain to absorb hundreds of padding
+    characters and outrank the true value.
+    """
+
+    return [segment for segment in re.split(r"(.)\1{3,}", value)[::2] if len(segment) >= 6]
 
 
 def is_useful_candidate(value: str) -> bool:
@@ -419,7 +440,7 @@ def classify_import_hints(imports: list[dict[str, Any]]) -> list[dict[str, str]]
             for needle, label in hints:
                 if name == needle and name not in seen:
                     seen.add(name)
-                    found.append({"api": name, "hint": label})
+                    found.append({"api": name, "hint": label, "observation": "static_presence"})
     return found
 
 
@@ -433,10 +454,13 @@ def extract_xor_candidates(sections: list[SectionInfo]) -> list[CandidateString]
             decoded = bytes(byte ^ key for byte in raw)
             visible = [match.group().decode("ascii", "ignore") for match in ASCII_RE.finditer(decoded)]
             for value in visible:
+                if len(value) > 4096:
+                    value = value[:4096]
                 extracted_items: list[str] = []
-                extracted_items.extend(DOMAIN_RE.findall(value))
-                extracted_items.extend(URL_RE.findall(value))
-                extracted_items.extend(TOKEN_RE.findall(value))
+                for segment in _visible_segments(value):
+                    extracted_items.extend(DOMAIN_RE.findall(segment))
+                    extracted_items.extend(URL_RE.findall(segment))
+                    extracted_items.extend(TOKEN_RE.findall(segment))
                 for extracted in extracted_items:
                     if len(extracted) < 6 or not any(ch.isalpha() for ch in extracted):
                         continue
@@ -455,14 +479,22 @@ def extract_xor_candidates(sections: list[SectionInfo]) -> list[CandidateString]
                             source="xor",
                             score=score,
                         )
-    ranked = sorted(candidates.values(), key=lambda item: (-item.score, item.section, item.value))
+    ranked = sorted(
+        candidates.values(),
+        key=lambda item: (
+            {"high": 0, "medium": 1, "low": 2}[_candidate_confidence(item.value)],
+            -item.score,
+            item.section,
+            item.value,
+        ),
+    )
     return ranked[:20]
 
 
 def build_report(input_path: Path) -> dict[str, Any]:
     raw = input_path.read_bytes()
     parsed = parse_pe(raw)
-    raw_strings = dedupe_keep_order(s for s in extract_ascii_strings(raw, min_len=6) if any(ch.isalpha() for ch in s))
+    raw_strings = dedupe_keep_order([s for s in extract_ascii_strings(raw, min_len=6) if any(ch.isalpha() for ch in s)])
     decoded_candidates = extract_xor_candidates(parsed.sections)
     sections = [
         {
@@ -483,6 +515,7 @@ def build_report(input_path: Path) -> dict[str, Any]:
             "section": item.section,
             "xor_key": f"0x{item.xor_key:02x}" if item.xor_key is not None else None,
             "source": item.source,
+            "confidence": _candidate_confidence(item.value),
         }
         for item in decoded_candidates
     ]
@@ -501,6 +534,8 @@ def build_report(input_path: Path) -> dict[str, Any]:
         "sections": sections,
         "imports": parsed.imports,
         "import_hints": classify_import_hints(parsed.imports),
+        "import_semantics": "static_presence",
+        "runtime_calls_observed": False,
         "raw_strings": raw_strings[:200],
         "xor_decode_candidates": decoded_compact,
         "limitations": [

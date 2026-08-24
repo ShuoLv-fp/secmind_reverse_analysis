@@ -4,7 +4,7 @@
   "format": "PE",
   "architecture": "x86-64（使用本机 gcc 编译时）",
   "source": "reverse_demo.c",
-  "sha256": "d981de3e38023dd5c8570d9b1de854b2c296c94b589ca7fa3a05030fc693042e",
+  "sha256": "efb6050e10a8d548ae454034120a233283b33d5d679e6fc06147549441f82c38",
   "encoded_strings": {
     "xor_key": "0x5A",
     "decoded_token": "SECMIND-REVERSE-OK",

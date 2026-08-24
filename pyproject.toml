@@ -113,6 +113,7 @@ ignore = ["S101"]
 "scripts/evaluate.py" = ["ASYNC240"]
 "src/secmind/api.py" = ["S104"]
 "src/secmind/prompting/lifecycle_library.py" = ["E501"]
+"src/secmind/reverse_report.py" = ["E501"]
 
 [tool.coverage.run]
 source = ["secmind"]

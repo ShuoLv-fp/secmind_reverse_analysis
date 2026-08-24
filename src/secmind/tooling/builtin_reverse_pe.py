@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import hashlib
 import time
 from pathlib import Path
@@ -23,7 +24,7 @@ class ReversePeAnalysisTool(BaseTool):
             "Static Windows PE reverse analysis for uploaded executables; reads headers, sections, imports, "
             "and heuristic string candidates without execution."
         ),
-        scenarios=[Scenario.CODE_AUDIT],
+        scenarios=[Scenario.REVERSE_TRIAGE],
         input_schema={
             "type": "object",
             "properties": {"target": {"type": "string"}},
@@ -67,7 +68,8 @@ class ReversePeAnalysisTool(BaseTool):
                 error_message=str(exc),
             )
 
-        digest = hashlib.sha256(Path(path).read_bytes()).hexdigest()
+        raw = await asyncio.to_thread(Path(path).read_bytes)
+        digest = hashlib.sha256(raw).hexdigest()
         evidence_summary = (
             f"Static PE analysis completed for {path.name}: "
             f"{report['file']['architecture']}, {report['pe']['section_count']} section(s), "

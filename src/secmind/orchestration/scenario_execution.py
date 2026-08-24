@@ -1518,6 +1518,7 @@ class ScenarioExecutor:
     task_specs: TaskSpecRepository
     binary_log_parsers_enabled: bool = False
     broker: ToolBroker | None = None
+    reverse_dynamic_enabled: bool = False
 
     def execute_log_analysis(self, state: AgentState) -> None:
         """Analyze supported logs and publish only integrity-verified claims."""
@@ -1836,6 +1837,7 @@ class ScenarioExecutor:
         sources: list[ReverseTriageSource] = []
         total_bytes = 0
         pe_tool_result: ToolResult | None = None
+        dynamic_observations: list[dict[str, Any]] = []
         pe_artifact = self._reverse_pe_candidate(artifacts)
         if self.broker is not None and pe_artifact is not None:
             try:
@@ -1846,8 +1848,10 @@ class ScenarioExecutor:
                 pe_tool_result = tool_result
                 state.observations.append(tool_result)
                 pe_data = tool_result.data if isinstance(tool_result.data, dict) else {}
-                pe_file = pe_data.get("file") if isinstance(pe_data.get("file"), dict) else {}
-                pe_info = pe_data.get("pe") if isinstance(pe_data.get("pe"), dict) else {}
+                pe_file_value = pe_data.get("file")
+                pe_file: dict[str, Any] = pe_file_value if isinstance(pe_file_value, dict) else {}
+                pe_info_value = pe_data.get("pe")
+                pe_info: dict[str, Any] = pe_info_value if isinstance(pe_info_value, dict) else {}
                 state.audit_coverage["reverse_pe_tool"] = {
                     "tool_name": "pe_reverse_analysis",
                     "status": tool_result.status.value,
@@ -1874,6 +1878,68 @@ class ScenarioExecutor:
                         confidence=1.0 if tool_result.status == ToolStatus.SUCCESS else 0.0,
                     )
                 )
+        if self.reverse_dynamic_enabled and self.broker is not None and pe_artifact is not None:
+            from secmind.reverse_analysis_observation import ReverseAnalysisObservation
+
+            for profile_id in ("wrong_token", "correct_token"):
+                try:
+                    dynamic_result = self._invoke_reverse_dynamic_tool(state, pe_artifact, profile_id)
+                except Exception as exc:  # noqa: BLE001 - dynamic failure must preserve static results
+                    dynamic_result = ToolResult(
+                        status=ToolStatus.ERROR,
+                        error_code="SPEAKEASY_INVOCATION_FAILED",
+                        error_message=type(exc).__name__,
+                    )
+                state.observations.append(dynamic_result)
+                if dynamic_result.status == ToolStatus.SUCCESS and isinstance(dynamic_result.data, dict):
+                    try:
+                        observation = ReverseAnalysisObservation.model_validate(dynamic_result.data)
+                    except ValueError:
+                        observation = None
+                    if observation is not None:
+                        if observation.sample_sha256 != pe_artifact.sha256.lower():
+                            dynamic_observations.append(
+                                ReverseAnalysisObservation(
+                                    source="speakeasy",
+                                    status="unavailable",
+                                    sample_sha256=pe_artifact.sha256.lower(),
+                                    tool_identity={"name": "speakeasy_dynamic_analysis", "version": "1"},
+                                    profile_id=profile_id,
+                                    coverage={"real_network_requests": 0, "host_pe_executions": 0},
+                                    error={"code": "SPEAKEASY_SAMPLE_HASH_MISMATCH"},
+                                ).model_dump(mode="json")
+                            )
+                            limitations.append(f"speakeasy {profile_id} sample hash did not match the input artifact")
+                            continue
+                        for item in dynamic_result.evidence:
+                            if all(existing.evidence_id != item.evidence_id for existing in state.evidence):
+                                state.evidence.append(item)
+                        dynamic_observations.append(observation.model_dump(mode="json"))
+                        if observation.status != "completed":
+                            limitations.append(f"speakeasy {profile_id} profile returned {observation.status}")
+                        continue
+                dynamic_observations.append(
+                    ReverseAnalysisObservation(
+                        source="speakeasy",
+                        status="unavailable",
+                        sample_sha256=pe_artifact.sha256.lower(),
+                        tool_identity={"name": "speakeasy_dynamic_analysis", "version": "1"},
+                        profile_id=profile_id,
+                        coverage={"real_network_requests": 0, "host_pe_executions": 0},
+                        error={
+                            "code": dynamic_result.error_code or "DYNAMIC_UNAVAILABLE",
+                            "message": dynamic_result.error_message or "Dynamic emulation was unavailable.",
+                        },
+                    ).model_dump(mode="json")
+                )
+                limitations.append(f"speakeasy {profile_id} profile unavailable")
+            state.audit_coverage["reverse_dynamic_tool"] = {
+                "tool_name": "speakeasy_dynamic_analysis",
+                "profiles": [item.get("profile_id") for item in dynamic_observations],
+                "statuses": [item.get("status") for item in dynamic_observations],
+                "real_network_requests": 0,
+                "host_pe_executions": 0,
+            }
         if len(artifacts) > limits.max_artifacts:
             limitations.append(
                 f"{len(artifacts) - limits.max_artifacts} reverse source(s) omitted by the artifact bound"
@@ -1976,6 +2042,43 @@ class ScenarioExecutor:
                 f"behavior chain(s) across {len(result.checked_paths)} source file(s)."
             )
         )
+        reverse_analysis: dict[str, Any] = {"observations": [], "fused_facts": {}}
+        static_fact_candidates: dict[str, dict[str, Any]] = {}
+        if pe_tool_completed and pe_tool_result is not None and isinstance(pe_tool_result.data, dict):
+            from secmind.reverse_analysis_observation import static_pe_observation
+
+            observation = static_pe_observation(
+                pe_tool_result.data,
+                [item.evidence_id for item in pe_tool_result.evidence],
+            )
+            static_fact_candidates = {
+                "format": {
+                    "value": pe_tool_result.data.get("file", {}).get("format"),
+                    "evidence_refs": list(observation.evidence_refs),
+                }
+            }
+            reverse_analysis["observations"] = [observation.model_dump(mode="json")]
+        reverse_analysis["observations"].extend(dynamic_observations)
+        dynamic_fact_candidates: dict[str, dict[str, Any]] = {}
+        for dynamic_observation in dynamic_observations:
+            profile_id = str(dynamic_observation.get("profile_id") or "")
+            artifacts_value = dynamic_observation.get("artifacts")
+            artifacts_payload: dict[str, Any] = artifacts_value if isinstance(artifacts_value, dict) else {}
+            created_files_value = artifacts_payload.get("created_files")
+            created_files = list(created_files_value) if isinstance(created_files_value, list) else []
+            evidence_refs_value = dynamic_observation.get("evidence_refs")
+            evidence_refs = list(evidence_refs_value) if isinstance(evidence_refs_value, list) else []
+            if profile_id and dynamic_observation.get("status") == "completed":
+                dynamic_fact_candidates[f"profile:{profile_id}"] = {
+                    "value": {
+                        "exit_code": artifacts_payload.get("exit_code"),
+                        "created_files": created_files,
+                    },
+                    "evidence_refs": evidence_refs,
+                }
+        from secmind.reverse_analysis_observation import fuse_reverse_facts
+
+        reverse_analysis["fused_facts"] = fuse_reverse_facts(static_fact_candidates, dynamic_fact_candidates)
         answer = ReverseBehaviorAnswer.model_validate(
             {
                 "task_id": _answer_task_id(state),
@@ -2003,8 +2106,10 @@ class ScenarioExecutor:
                     ),
                     "network_requests": 0,
                     "execution_performed": False,
+                    "emulation_performed": any(item.get("status") == "completed" for item in dynamic_observations),
                     "model_calls": 0,
                     "primary_is_supplemental": True,
+                    "reverse_analysis": reverse_analysis,
                 },
             }
         )
@@ -2087,6 +2192,43 @@ class ScenarioExecutor:
             self.broker.execute(
                 "pe_reverse_analysis",
                 {"target": artifact.relative_path},
+                context,
+                autonomy_policy="automatic",
+            )
+        )
+
+    def _invoke_reverse_dynamic_tool(
+        self,
+        state: AgentState,
+        artifact: InputArtifact,
+        profile_id: str,
+    ) -> ToolResult:
+        if self.broker is None:
+            raise RuntimeError("reverse dynamic tool invocation requires a tool broker")
+        invocation_id = str(
+            uuid5(NAMESPACE_URL, f"secmind:reverse-dynamic:{state.run_id}:{artifact.artifact_id}:{profile_id}")
+        )
+        context = ToolContext(
+            run_id=state.run_id,
+            step_id=f"reverse-dynamic-{profile_id}",
+            workspace=state.workspace,
+            allowed_paths=[state.workspace],
+            invocation_id=invocation_id,
+            idempotency_key=f"{state.run_id}:reverse-dynamic:{artifact.artifact_id}:{profile_id}",
+            attempt=1,
+            lease_fence=state.lease.fence,
+            lease_owner_id=state.lease.owner_id or "reverse-triage",
+        )
+        return asyncio.run(
+            self.broker.execute(
+                "speakeasy_dynamic_analysis",
+                {
+                    "target": artifact.relative_path,
+                    "profile_id": profile_id,
+                    "timeout_seconds": 15,
+                    "max_instructions": 1_000_000,
+                    "max_api_count": 2_000,
+                },
                 context,
                 autonomy_policy="automatic",
             )

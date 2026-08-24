@@ -140,6 +140,7 @@ class SecMindOrchestrator:
             self.task_spec_repository,
             binary_log_parsers_enabled=settings.binary_log_parsers_enabled,
             broker=self.broker,
+            reverse_dynamic_enabled=settings.reverse_dynamic_mode == "speakeasy",
         )
         self.context_item_store = ContextItemStore(self.artifact_store)
         self.context_manager = ContextManager(self.context_item_store)

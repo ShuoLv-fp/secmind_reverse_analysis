@@ -1,0 +1,869 @@
+{
+  "file": {
+    "architecture": "x86-64",
+    "file_alignment": 512,
+    "format": "PE",
+    "imagebase": "0x140000000",
+    "machine": "AMD64",
+    "name": "reverse_demo.exe",
+    "path": "/Users/shuolv/Desktop/Code/secmind_RA/reverse_evaluation/fixtures/safe-demo-v1/build/reverse_demo.exe",
+    "section_alignment": 4096,
+    "sha256": "efb6050e10a8d548ae454034120a233283b33d5d679e6fc06147549441f82c38",
+    "size_bytes": 40448,
+    "size_of_image": 69632,
+    "subsystem": "WINDOWS_CUI"
+  },
+  "import_hints": [
+    {
+      "api": "GetLastError",
+      "hint": "error handling",
+      "observation": "static_presence"
+    },
+    {
+      "api": "SetUnhandledExceptionFilter",
+      "hint": "exception handling",
+      "observation": "static_presence"
+    },
+    {
+      "api": "Sleep",
+      "hint": "delay / pacing",
+      "observation": "static_presence"
+    },
+    {
+      "api": "VirtualProtect",
+      "hint": "memory protection change",
+      "observation": "static_presence"
+    },
+    {
+      "api": "VirtualQuery",
+      "hint": "memory query",
+      "observation": "static_presence"
+    },
+    {
+      "api": "fclose",
+      "hint": "file close",
+      "observation": "static_presence"
+    },
+    {
+      "api": "fopen",
+      "hint": "file open / file I/O",
+      "observation": "static_presence"
+    },
+    {
+      "api": "fprintf",
+      "hint": "formatted file output",
+      "observation": "static_presence"
+    },
+    {
+      "api": "fputc",
+      "hint": "character output",
+      "observation": "static_presence"
+    },
+    {
+      "api": "fwrite",
+      "hint": "binary or file output",
+      "observation": "static_presence"
+    },
+    {
+      "api": "memcpy",
+      "hint": "memory copy",
+      "observation": "static_presence"
+    },
+    {
+      "api": "memset",
+      "hint": "memory initialization",
+      "observation": "static_presence"
+    },
+    {
+      "api": "puts",
+      "hint": "console output",
+      "observation": "static_presence"
+    },
+    {
+      "api": "strcmp",
+      "hint": "string comparison",
+      "observation": "static_presence"
+    },
+    {
+      "api": "strlen",
+      "hint": "string length",
+      "observation": "static_presence"
+    },
+    {
+      "api": "strncmp",
+      "hint": "bounded string comparison",
+      "observation": "static_presence"
+    }
+  ],
+  "import_semantics": "static_presence",
+  "imports": [
+    {
+      "count": 14,
+      "entries": [
+        {
+          "hint": 283,
+          "iat_address": "0xd03c",
+          "is_ordinal": false,
+          "name": "DeleteCriticalSection"
+        },
+        {
+          "hint": 319,
+          "iat_address": "0xd044",
+          "is_ordinal": false,
+          "name": "EnterCriticalSection"
+        },
+        {
+          "hint": 630,
+          "iat_address": "0xd04c",
+          "is_ordinal": false,
+          "name": "GetLastError"
+        },
+        {
+          "hint": 743,
+          "iat_address": "0xd054",
+          "is_ordinal": false,
+          "name": "GetStartupInfoA"
+        },
+        {
+          "hint": 892,
+          "iat_address": "0xd05c",
+          "is_ordinal": false,
+          "name": "InitializeCriticalSection"
+        },
+        {
+          "hint": 919,
+          "iat_address": "0xd064",
+          "is_ordinal": false,
+          "name": "IsDBCSLeadByteEx"
+        },
+        {
+          "hint": 984,
+          "iat_address": "0xd06c",
+          "is_ordinal": false,
+          "name": "LeaveCriticalSection"
+        },
+        {
+          "hint": 1036,
+          "iat_address": "0xd074",
+          "is_ordinal": false,
+          "name": "MultiByteToWideChar"
+        },
+        {
+          "hint": 1394,
+          "iat_address": "0xd07c",
+          "is_ordinal": false,
+          "name": "SetUnhandledExceptionFilter"
+        },
+        {
+          "hint": 1410,
+          "iat_address": "0xd084",
+          "is_ordinal": false,
+          "name": "Sleep"
+        },
+        {
+          "hint": 1445,
+          "iat_address": "0xd08c",
+          "is_ordinal": false,
+          "name": "TlsGetValue"
+        },
+        {
+          "hint": 1492,
+          "iat_address": "0xd094",
+          "is_ordinal": false,
+          "name": "VirtualProtect"
+        },
+        {
+          "hint": 1494,
+          "iat_address": "0xd09c",
+          "is_ordinal": false,
+          "name": "VirtualQuery"
+        },
+        {
+          "hint": 1547,
+          "iat_address": "0xd0a4",
+          "is_ordinal": false,
+          "name": "WideCharToMultiByte"
+        }
+      ],
+      "library": "KERNEL32.dll"
+    },
+    {
+      "count": 40,
+      "entries": [
+        {
+          "hint": 56,
+          "iat_address": "0xd0b4",
+          "is_ordinal": false,
+          "name": "__C_specific_handler"
+        },
+        {
+          "hint": 64,
+          "iat_address": "0xd0bc",
+          "is_ordinal": false,
+          "name": "___lc_codepage_func"
+        },
+        {
+          "hint": 67,
+          "iat_address": "0xd0c4",
+          "is_ordinal": false,
+          "name": "___mb_cur_max_func"
+        },
+        {
+          "hint": 82,
+          "iat_address": "0xd0cc",
+          "is_ordinal": false,
+          "name": "__getmainargs"
+        },
+        {
+          "hint": 83,
+          "iat_address": "0xd0d4",
+          "is_ordinal": false,
+          "name": "__initenv"
+        },
+        {
+          "hint": 84,
+          "iat_address": "0xd0dc",
+          "is_ordinal": false,
+          "name": "__iob_func"
+        },
+        {
+          "hint": 92,
+          "iat_address": "0xd0e4",
+          "is_ordinal": false,
+          "name": "__lconv_init"
+        },
+        {
+          "hint": 98,
+          "iat_address": "0xd0ec",
+          "is_ordinal": false,
+          "name": "__set_app_type"
+        },
+        {
+          "hint": 100,
+          "iat_address": "0xd0f4",
+          "is_ordinal": false,
+          "name": "__setusermatherr"
+        },
+        {
+          "hint": 116,
+          "iat_address": "0xd0fc",
+          "is_ordinal": false,
+          "name": "_acmdln"
+        },
+        {
+          "hint": 124,
+          "iat_address": "0xd104",
+          "is_ordinal": false,
+          "name": "_amsg_exit"
+        },
+        {
+          "hint": 142,
+          "iat_address": "0xd10c",
+          "is_ordinal": false,
+          "name": "_cexit"
+        },
+        {
+          "hint": 158,
+          "iat_address": "0xd114",
+          "is_ordinal": false,
+          "name": "_commode"
+        },
+        {
+          "hint": 203,
+          "iat_address": "0xd11c",
+          "is_ordinal": false,
+          "name": "_errno"
+        },
+        {
+          "hint": 255,
+          "iat_address": "0xd124",
+          "is_ordinal": false,
+          "name": "_fmode"
+        },
+        {
+          "hint": 331,
+          "iat_address": "0xd12c",
+          "is_ordinal": false,
+          "name": "_initterm"
+        },
+        {
+          "hint": 443,
+          "iat_address": "0xd134",
+          "is_ordinal": false,
+          "name": "_lock"
+        },
+        {
+          "hint": 615,
+          "iat_address": "0xd13c",
+          "is_ordinal": false,
+          "name": "_onexit"
+        },
+        {
+          "hint": 820,
+          "iat_address": "0xd144",
+          "is_ordinal": false,
+          "name": "_unlock"
+        },
+        {
+          "hint": 1055,
+          "iat_address": "0xd14c",
+          "is_ordinal": false,
+          "name": "abort"
+        },
+        {
+          "hint": 1057,
+          "iat_address": "0xd154",
+          "is_ordinal": false,
+          "name": "calloc"
+        },
+        {
+          "hint": 1070,
+          "iat_address": "0xd15c",
+          "is_ordinal": false,
+          "name": "exit"
+        },
+        {
+          "hint": 1074,
+          "iat_address": "0xd164",
+          "is_ordinal": false,
+          "name": "fclose"
+        },
+        {
+          "hint": 1088,
+          "iat_address": "0xd16c",
+          "is_ordinal": false,
+          "name": "fopen"
+        },
+        {
+          "hint": 1090,
+          "iat_address": "0xd174",
+          "is_ordinal": false,
+          "name": "fprintf"
+        },
+        {
+          "hint": 1092,
+          "iat_address": "0xd17c",
+          "is_ordinal": false,
+          "name": "fputc"
+        },
+        {
+          "hint": 1097,
+          "iat_address": "0xd184",
+          "is_ordinal": false,
+          "name": "free"
+        },
+        {
+          "hint": 1110,
+          "iat_address": "0xd18c",
+          "is_ordinal": false,
+          "name": "fwrite"
+        },
+        {
+          "hint": 1151,
+          "iat_address": "0xd194",
+          "is_ordinal": false,
+          "name": "localeconv"
+        },
+        {
+          "hint": 1158,
+          "iat_address": "0xd19c",
+          "is_ordinal": false,
+          "name": "malloc"
+        },
+        {
+          "hint": 1166,
+          "iat_address": "0xd1a4",
+          "is_ordinal": false,
+          "name": "memcpy"
+        },
+        {
+          "hint": 1168,
+          "iat_address": "0xd1ac",
+          "is_ordinal": false,
+          "name": "memset"
+        },
+        {
+          "hint": 1180,
+          "iat_address": "0xd1b4",
+          "is_ordinal": false,
+          "name": "puts"
+        },
+        {
+          "hint": 1198,
+          "iat_address": "0xd1bc",
+          "is_ordinal": false,
+          "name": "signal"
+        },
+        {
+          "hint": 1214,
+          "iat_address": "0xd1c4",
+          "is_ordinal": false,
+          "name": "strcmp"
+        },
+        {
+          "hint": 1219,
+          "iat_address": "0xd1cc",
+          "is_ordinal": false,
+          "name": "strerror"
+        },
+        {
+          "hint": 1221,
+          "iat_address": "0xd1d4",
+          "is_ordinal": false,
+          "name": "strlen"
+        },
+        {
+          "hint": 1224,
+          "iat_address": "0xd1dc",
+          "is_ordinal": false,
+          "name": "strncmp"
+        },
+        {
+          "hint": 1260,
+          "iat_address": "0xd1e4",
+          "is_ordinal": false,
+          "name": "vfprintf"
+        },
+        {
+          "hint": 1285,
+          "iat_address": "0xd1ec",
+          "is_ordinal": false,
+          "name": "wcslen"
+        }
+      ],
+      "library": "msvcrt.dll"
+    }
+  ],
+  "limitations": [
+    "No dynamic execution was performed.",
+    "No full disassembly engine is bundled in this helper.",
+    "XOR decoding is heuristic and may include false positives."
+  ],
+  "pe": {
+    "dll_characteristics": [
+      "HIGH_ENTROPY_VA",
+      "DYNAMIC_BASE",
+      "NX_COMPAT"
+    ],
+    "entrypoint_bytes_hex": "48 83 ec 28 48 8b 05 45 84 00 00 c7 00 00 00 00 00 e8 9a fc ff ff 90 90 48 83 c4 28 c3 0f 1f 00 48 83 ec 28 e8 ef 5e 00 00 48 83 f8 01 19 c0 48 83 c4 28 c3 90 90 90 90 90 90 90 90 90 90 90 90",
+    "entrypoint_offset": 2272,
+    "entrypoint_rva": "0x14e0",
+    "entrypoint_va": "0x1400014e0",
+    "export_count": 0,
+    "file_alignment": 512,
+    "imagebase": "0x140000000",
+    "import_library_count": 2,
+    "section_count": 10
+  },
+  "raw_strings": [
+    "!This program cannot be run in DOS mode.",
+    "`.data",
+    ".rdata",
+    "@.pdata",
+    "@.xdata",
+    ".idata",
+    ".reloc",
+    "AUATUWVSH",
+    "[^_]A\\A]",
+    "UAWAVAUATWVSH",
+    "[^_A\\A]A^A_]",
+    "AUATWVSH",
+    " [^_A\\A]H",
+    "ATWVSH",
+    "([^_A\\",
+    ":MZuWHcB<H",
+    "AUATSH",
+    "0[A\\A]",
+    "C$9C(~",
+    " u HcC$A",
+    "AVAUATUWVSH",
+    "@[^_]A\\A]A^",
+    "S$9S(~",
+    "UATWVSH",
+    "IcD$$A",
+    "D$$A9D$(~",
+    "[^_A\\]",
+    "=UUUUw",
+    " [A\\A]",
+    "X[^_]A\\A]",
+    "AWAVAUATUWVSH",
+    "[^_]A\\A]A^A_",
+    "8[^_]A\\A]A^A_",
+    "D$P)D$`",
+    "HcD$pH",
+    "l$`+l$L",
+    "ATUWVSHcY",
+    "[^_]A\\",
+    "AUATVSH",
+    "([^A\\A]",
+    "([^_]A\\A]A^A_",
+    "([^_]A\\A]",
+    " [^_]A\\A]A^",
+    "ATUWVSH",
+    " [^_]A\\",
+    "@[^_A\\A]",
+    "H[^_A\\",
+    "0[^_]A\\A]A^",
+    "`[^_A\\A]",
+    "usage: %s <training-token>",
+    "reverse_demo_result.txt",
+    "token rejected; no file was created",
+    "safe reverse training sample",
+    "reserved test domain: %s",
+    "network access: disabled",
+    "token accepted; local report created",
+    "could not write the local report",
+    ".(;3434=t?\";7*6?t34,;63>",
+    "Argument domain error (DOMAIN)",
+    "Argument singularity (SIGN)",
+    "Overflow range error (OVERFLOW)",
+    "Partial loss of significance (PLOSS)",
+    "Total loss of significance (TLOSS)",
+    "The result is too small to be represented (UNDERFLOW)",
+    "Unknown error",
+    "_matherr(): %s in %s(%g, %g)  (retval=%g)",
+    "Mingw-w64 runtime failure:",
+    "Address %p has no image-section",
+    "  VirtualQuery failed for %d bytes at address %p",
+    "  VirtualProtect failed with code 0x%x",
+    "  Unknown pseudo relocation protocol version %d.",
+    "  Unknown pseudo relocation bit size %d.",
+    "(null)",
+    "Infinity",
+    "GCC: (GNU) 11.2.0",
+    "DeleteCriticalSection",
+    "EnterCriticalSection",
+    "GetLastError",
+    "GetStartupInfoA",
+    "InitializeCriticalSection",
+    "IsDBCSLeadByteEx",
+    "LeaveCriticalSection",
+    "MultiByteToWideChar",
+    "SetUnhandledExceptionFilter",
+    "TlsGetValue",
+    "VirtualProtect",
+    "VirtualQuery",
+    "WideCharToMultiByte",
+    "__C_specific_handler",
+    "___lc_codepage_func",
+    "___mb_cur_max_func",
+    "__getmainargs",
+    "__initenv",
+    "__iob_func",
+    "__lconv_init",
+    "__set_app_type",
+    "__setusermatherr",
+    "_acmdln",
+    "_amsg_exit",
+    "_cexit",
+    "_commode",
+    "_errno",
+    "_fmode",
+    "_initterm",
+    "_onexit",
+    "_unlock",
+    "calloc",
+    "fclose",
+    "fprintf",
+    "fwrite",
+    "localeconv",
+    "malloc",
+    "memcpy",
+    "memset",
+    "signal",
+    "strcmp",
+    "strerror",
+    "strlen",
+    "strncmp",
+    "vfprintf",
+    "wcslen",
+    "KERNEL32.dll",
+    "msvcrt.dll"
+  ],
+  "runtime_calls_observed": false,
+  "schema_version": "1.0",
+  "sections": [
+    {
+      "characteristics": [
+        "CNT_CODE",
+        "CNT_INITIALIZED_DATA",
+        "MEM_EXECUTE",
+        "MEM_READ"
+      ],
+      "entropy": 6.2762,
+      "name": ".text",
+      "offset": 1024,
+      "raw_size": 28160,
+      "sample_hex": "c3 66 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 40 00 48 83 ec 28 48 8b 05 35 89 00 00 31 c9 c7 00 01",
+      "virtual_address": "0x1000",
+      "virtual_size": 27944
+    },
+    {
+      "characteristics": [
+        "CNT_INITIALIZED_DATA",
+        "MEM_READ",
+        "MEM_WRITE"
+      ],
+      "entropy": 1.0068,
+      "name": ".data",
+      "offset": 29184,
+      "raw_size": 512,
+      "sample_hex": "0a 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 20 7d 00 40 01 00 00 00 00 00 00 00 00 00 00 00",
+      "virtual_address": "0x8000",
+      "virtual_size": 256
+    },
+    {
+      "characteristics": [
+        "CNT_INITIALIZED_DATA",
+        "MEM_READ"
+      ],
+      "entropy": 4.3953,
+      "name": ".rdata",
+      "offset": 29696,
+      "raw_size": 4096,
+      "sample_hex": "75 73 61 67 65 3a 20 25 73 20 3c 74 72 61 69 6e 69 6e 67 2d 74 6f 6b 65 6e 3e 0a 00 77 00 72 65",
+      "virtual_address": "0x9000",
+      "virtual_size": 3776
+    },
+    {
+      "characteristics": [
+        "CNT_INITIALIZED_DATA",
+        "MEM_READ"
+      ],
+      "entropy": 3.391,
+      "name": ".pdata",
+      "offset": 33792,
+      "raw_size": 1536,
+      "sample_hex": "00 10 00 00 01 10 00 00 00 b0 00 00 10 10 00 00 3e 11 00 00 04 b0 00 00 40 11 00 00 89 11 00 00",
+      "virtual_address": "0xa000",
+      "virtual_size": 1152
+    },
+    {
+      "characteristics": [
+        "CNT_INITIALIZED_DATA",
+        "MEM_READ"
+      ],
+      "entropy": 3.5096,
+      "name": ".xdata",
+      "offset": 35328,
+      "raw_size": 1536,
+      "sample_hex": "01 00 00 00 01 04 01 00 04 42 00 00 01 04 01 00 04 62 00 00 01 0f 08 00 0f 01 13 00 08 30 07 60",
+      "virtual_address": "0xb000",
+      "virtual_size": 1076
+    },
+    {
+      "characteristics": [
+        "CNT_UNINITIALIZED_DATA",
+        "MEM_READ",
+        "MEM_WRITE"
+      ],
+      "entropy": 0.0,
+      "name": ".bss",
+      "offset": 0,
+      "raw_size": 0,
+      "sample_hex": "",
+      "virtual_address": "0xc000",
+      "virtual_size": 2976
+    },
+    {
+      "characteristics": [
+        "CNT_INITIALIZED_DATA",
+        "MEM_READ",
+        "MEM_WRITE"
+      ],
+      "entropy": 3.8065,
+      "name": ".idata",
+      "offset": 36864,
+      "raw_size": 2048,
+      "sample_hex": "3c d0 00 00 00 00 00 00 00 00 00 00 ec d6 00 00 fc d1 00 00 b4 d0 00 00 00 00 00 00 00 00 00 00",
+      "virtual_address": "0xd000",
+      "virtual_size": 1960
+    },
+    {
+      "characteristics": [
+        "CNT_INITIALIZED_DATA",
+        "MEM_READ",
+        "MEM_WRITE"
+      ],
+      "entropy": 0.3326,
+      "name": ".CRT",
+      "offset": 38912,
+      "raw_size": 512,
+      "sample_hex": "00 00 00 00 00 00 00 00 40 11 00 40 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+      "virtual_address": "0xe000",
+      "virtual_size": 104
+    },
+    {
+      "characteristics": [
+        "CNT_INITIALIZED_DATA",
+        "MEM_READ",
+        "MEM_WRITE"
+      ],
+      "entropy": 0.0,
+      "name": ".tls",
+      "offset": 39424,
+      "raw_size": 512,
+      "sample_hex": "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+      "virtual_address": "0xf000",
+      "virtual_size": 16
+    },
+    {
+      "characteristics": [
+        "CNT_INITIALIZED_DATA",
+        "MEM_DISCARDABLE",
+        "MEM_READ"
+      ],
+      "entropy": 1.6545,
+      "name": ".reloc",
+      "offset": 39936,
+      "raw_size": 512,
+      "sample_hex": "00 70 00 00 0c 00 00 00 08 ad 00 00 00 80 00 00 1c 00 00 00 10 a0 90 a0 a0 a0 b0 a0 b8 a0 c0 a0",
+      "virtual_address": "0x10000",
+      "virtual_size": 140
+    }
+  ],
+  "status": "completed",
+  "title": "Enhanced static reverse analysis",
+  "xor_decode_candidates": [
+    {
+      "confidence": "high",
+      "section": ".rdata",
+      "source": "xor",
+      "value": "training.example.invalid",
+      "xor_key": "0x5a"
+    },
+    {
+      "confidence": "high",
+      "section": ".xdata",
+      "source": "xor",
+      "value": "OONOOONOOONKNOK-OONDIOD",
+      "xor_key": "0x4f"
+    },
+    {
+      "confidence": "high",
+      "section": ".rdata",
+      "source": "xor",
+      "value": "SECMIND-REVERSE-OK",
+      "xor_key": "0x5a"
+    },
+    {
+      "confidence": "high",
+      "section": ".xdata",
+      "source": "xor",
+      "value": "OONKNOK-OONZE",
+      "xor_key": "0x4f"
+    },
+    {
+      "confidence": "high",
+      "section": ".xdata",
+      "source": "xor",
+      "value": "OONKNOK-OON",
+      "xor_key": "0x4f"
+    },
+    {
+      "confidence": "high",
+      "section": ".rdata",
+      "source": "xor",
+      "value": "1444-444I",
+      "xor_key": "0x34"
+    },
+    {
+      "confidence": "high",
+      "section": ".rdata",
+      "source": "xor",
+      "value": "SYYY-62",
+      "xor_key": "0x59"
+    },
+    {
+      "confidence": "medium",
+      "section": ".rdata",
+      "source": "xor",
+      "value": "1aaf0aaf0aaf0aaf0aaf0aaf0aaf0aaf0aat.aaf",
+      "xor_key": "0x9e"
+    },
+    {
+      "confidence": "medium",
+      "section": ".xdata",
+      "source": "xor",
+      "value": "llmlllmlllmlllmhmlh.llmjolj",
+      "xor_key": "0x6c"
+    },
+    {
+      "confidence": "medium",
+      "section": ".xdata",
+      "source": "xor",
+      "value": "xllmhmlh.llmlllmlllmhmlh",
+      "xor_key": "0x6c"
+    },
+    {
+      "confidence": "medium",
+      "section": ".rdata",
+      "source": "xor",
+      "value": "azkmz.hogbkj.ygzf.majk",
+      "xor_key": "0x0e"
+    },
+    {
+      "confidence": "medium",
+      "section": ".xdata",
+      "source": "xor",
+      "value": "mlllmhmlh.llmhmlh",
+      "xor_key": "0x6c"
+    },
+    {
+      "confidence": "medium",
+      "section": ".rdata",
+      "source": "xor",
+      "value": "wqbjmjmd.wlhfm",
+      "xor_key": "0x03"
+    },
+    {
+      "confidence": "medium",
+      "section": ".rdata",
+      "source": "xor",
+      "value": "gzk.zfk.bamob",
+      "xor_key": "0x0e"
+    },
+    {
+      "confidence": "medium",
+      "section": ".xdata",
+      "source": "xor",
+      "value": "mhmlh.llmjolj",
+      "xor_key": "0x6c"
+    },
+    {
+      "confidence": "medium",
+      "section": ".rdata",
+      "source": "xor",
+      "value": "w.hogbkj.ha",
+      "xor_key": "0x0e"
+    },
+    {
+      "confidence": "medium",
+      "section": ".xdata",
+      "source": "xor",
+      "value": "xllehmlh.ll",
+      "xor_key": "0x6c"
+    },
+    {
+      "confidence": "medium",
+      "section": ".rdata",
+      "source": "xor",
+      "value": "cobb.za.lk",
+      "xor_key": "0x0e"
+    },
+    {
+      "confidence": "medium",
+      "section": ".rdata",
+      "source": "xor",
+      "value": "zkj5.bamob",
+      "xor_key": "0x0e"
+    },
+    {
+      "confidence": "medium",
+      "section": ".CRT",
+      "source": "xor",
+      "value": "n.onnn.xn",
+      "xor_key": "0x6e"
+    }
+  ]
+}

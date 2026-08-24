@@ -1,0 +1,46 @@
+{
+  "source": "cape",
+  "status": "completed",
+  "sample_sha256": "efb6050e10a8d548ae454034120a233283b33d5d679e6fc06147549441f82c38",
+  "tool_identity": {
+    "name": "CAPEv2",
+    "interface": "apiv2"
+  },
+  "profile_id": "42",
+  "coverage": {
+    "report_sha256": "6eeba20b7bb64bd6c66243d7f065fa350f3a567141824093f500bce0d43cba77",
+    "events_total": 2,
+    "events_retained": 2,
+    "truncated": false,
+    "external_network_observations": 0,
+    "local_real_network_requests": 0,
+    "host_pe_executions": 0
+  },
+  "events": [
+    {
+      "event": "api",
+      "api_name": "strcmp",
+      "process_name": "reverse_demo.exe",
+      "arguments": {
+        "left": "SECMIND-REVERSE-OK",
+        "right": "SECMIND-REVERSE-OK"
+      }
+    },
+    {
+      "event": "api",
+      "api_name": "fopen",
+      "process_name": "reverse_demo.exe",
+      "arguments": {
+        "filename": "reverse_demo_result.txt",
+        "mode": "w"
+      }
+    }
+  ],
+  "artifacts": {
+    "created_files": [
+      "reverse_demo_result.txt"
+    ]
+  },
+  "evidence_refs": [],
+  "error": null
+}

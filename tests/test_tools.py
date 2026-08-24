@@ -11,8 +11,8 @@ from secmind.tools import (
     BaseTool,
     JavaSemanticSastTool,
     ProjectInventoryTool,
-    ReversePeAnalysisTool,
     PythonDataflowTool,
+    ReversePeAnalysisTool,
     SecretPatternTool,
     ToolError,
     ToolRegistry,
@@ -334,7 +334,7 @@ async def test_python_dataflow_uses_second_argument_for_requests_request(tmp_pat
 
 @pytest.mark.asyncio
 async def test_reverse_pe_analysis_tool_parses_sample_pe(tmp_path: Path) -> None:
-    repo_root = Path(__file__).resolve().parents[1]
+    repo_root = Path(__file__).resolve().parents[1]  # noqa: ASYNC240 - test fixture setup is bounded
     sample = repo_root / "reverse_evaluation" / "fixtures" / "safe-demo-v1" / "build" / "reverse_demo.exe"
     copied = tmp_path / "sample.exe"
     copied.write_bytes(sample.read_bytes())

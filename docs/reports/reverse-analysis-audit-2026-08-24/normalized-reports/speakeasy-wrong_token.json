@@ -1,0 +1,166 @@
+{
+  "artifacts": {
+    "created_files": [],
+    "exit_code": 2,
+    "file_open_attempts": []
+  },
+  "coverage": {
+    "architecture": "x64",
+    "events_retained": 16,
+    "events_total": 16,
+    "host_pe_executions": 0,
+    "real_network_requests": 0,
+    "runtime_calls_observed": true,
+    "truncated": false
+  },
+  "error": null,
+  "events": [
+    {
+      "api_name": "kernel32.InitializeCriticalSection",
+      "args": [
+        "0x14000c120"
+      ],
+      "event": "api",
+      "ret_val": null
+    },
+    {
+      "api_name": "msvcrt._initterm",
+      "args": [
+        "0x14000e018",
+        "0x14000e030"
+      ],
+      "event": "api",
+      "ret_val": "0x0"
+    },
+    {
+      "api_name": "msvcrt._initterm",
+      "args": [
+        "0x14000e000",
+        "0x14000e010"
+      ],
+      "event": "api",
+      "ret_val": "0x0"
+    },
+    {
+      "api_name": "kernel32.SetUnhandledExceptionFilter",
+      "args": [
+        "0x140001d10"
+      ],
+      "event": "api",
+      "ret_val": "0x0"
+    },
+    {
+      "api_name": "msvcrt.malloc",
+      "args": [
+        "0x18"
+      ],
+      "event": "api",
+      "ret_val": "0x8a60"
+    },
+    {
+      "api_name": "msvcrt.strlen",
+      "args": [
+        "reverse_demo.exe"
+      ],
+      "event": "api",
+      "ret_val": "0x10"
+    },
+    {
+      "api_name": "msvcrt.malloc",
+      "args": [
+        "0x11"
+      ],
+      "event": "api",
+      "ret_val": "0x8a80"
+    },
+    {
+      "api_name": "msvcrt.memcpy",
+      "args": [
+        "0x8a80",
+        "0x1058",
+        "0x11"
+      ],
+      "event": "api",
+      "ret_val": "0x8a80"
+    },
+    {
+      "api_name": "msvcrt.strlen",
+      "args": [
+        "NOT-THE-TOKEN"
+      ],
+      "event": "api",
+      "ret_val": "0xd"
+    },
+    {
+      "api_name": "msvcrt.malloc",
+      "args": [
+        "0xe"
+      ],
+      "event": "api",
+      "ret_val": "0x8aa0"
+    },
+    {
+      "api_name": "msvcrt.memcpy",
+      "args": [
+        "0x8aa0",
+        "0x1069",
+        "0xe"
+      ],
+      "event": "api",
+      "ret_val": "0x8aa0"
+    },
+    {
+      "api_name": "msvcrt._onexit",
+      "args": [
+        "0x140001530"
+      ],
+      "event": "api",
+      "ret_val": "0x140001530"
+    },
+    {
+      "api_name": "msvcrt._onexit",
+      "args": [
+        "0x140001570"
+      ],
+      "event": "api",
+      "ret_val": "0x140001570"
+    },
+    {
+      "api_name": "msvcrt.strcmp",
+      "args": [
+        "NOT-THE-TOKEN",
+        "SECMIND-REVERSE-OK"
+      ],
+      "event": "api",
+      "ret_val": "0x1"
+    },
+    {
+      "api_name": "msvcrt.puts",
+      "args": [
+        "token rejected; no file was created"
+      ],
+      "event": "api",
+      "ret_val": "0x23"
+    },
+    {
+      "api_name": "msvcrt.exit",
+      "args": [
+        "0x2"
+      ],
+      "event": "api",
+      "ret_val": null
+    }
+  ],
+  "evidence_refs": [
+    "evidence-aeea3855b55bba0529a4eec7"
+  ],
+  "profile_id": "wrong_token",
+  "sample_sha256": "efb6050e10a8d548ae454034120a233283b33d5d679e6fc06147549441f82c38",
+  "source": "speakeasy",
+  "status": "completed",
+  "tool_identity": {
+    "commit": "b364d53ce9364e1f8aa898b9ed53597be39b23cb",
+    "name": "speakeasy",
+    "version": "2.0.0b6"
+  }
+}

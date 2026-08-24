@@ -10,7 +10,7 @@ src_path = repo_root / "src"
 if str(src_path) not in sys.path:
     sys.path.insert(0, str(src_path))
 
-from secmind.reverse_pe_analysis import build_report, render_markdown
+from secmind.reverse_pe_analysis import build_report, render_markdown  # noqa: E402
 
 
 def main() -> int:

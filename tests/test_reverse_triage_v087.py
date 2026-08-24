@@ -171,7 +171,9 @@ def test_reverse_triage_invokes_pe_reverse_tool_for_pe_samples(tmp_path: Path) -
     copied.write_bytes(sample.read_bytes())
     digest = hashlib.sha256(copied.read_bytes()).hexdigest()
     store = ContentAddressedArtifactStore(tmp_path / "cas-reverse-pe")
-    store.put(copied.read_bytes(), expected_sha256=digest, run_id="reverse-pe-call", media_type="application/x-msdownload")
+    store.put(
+        copied.read_bytes(), expected_sha256=digest, run_id="reverse-pe-call", media_type="application/x-msdownload"
+    )
     state = seal_execution_contract(
         AgentState(
             run_id="reverse-pe-call",

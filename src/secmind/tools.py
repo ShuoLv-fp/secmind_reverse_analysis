@@ -78,8 +78,9 @@ from secmind.tool_assurance import build_tool_assurance  # noqa: F401
 from secmind.tooling.broker import ToolBroker
 from secmind.tooling.builtin_inventory import ProjectInventoryTool
 from secmind.tooling.builtin_java import JavaSemanticSastTool
-from secmind.tooling.builtin_reverse_pe import ReversePeAnalysisTool
 from secmind.tooling.builtin_python import BanditTool, PythonDataflowTool
+from secmind.tooling.builtin_reverse_dynamic import SpeakeasyDynamicAnalysisTool
+from secmind.tooling.builtin_reverse_pe import ReversePeAnalysisTool
 from secmind.tooling.builtin_secret import SecretPatternTool
 from secmind.tooling.builtin_web import WebWorkflowAuditTool
 
@@ -136,6 +137,7 @@ __all__ = [
     "PYTHON_DATAFLOW_RULE_BUNDLE_DIGEST",
     "ProjectInventoryTool",
     "ReversePeAnalysisTool",
+    "SpeakeasyDynamicAnalysisTool",
     "PythonDataflowTool",
     "REMEDIATIONS",
     "SECRET_ASSIGNMENT",

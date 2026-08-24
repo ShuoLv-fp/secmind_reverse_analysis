@@ -145,6 +145,7 @@ class Settings(BaseSettings):
     prompt_artifact_cache_enabled: bool = True
     source_triage_mode: Literal["baseline", "rank", "rank_and_signed_skill"] = "rank_and_signed_skill"
     binary_log_parsers_enabled: bool = False
+    reverse_dynamic_mode: Literal["off", "speakeasy"] = "off"
     hybrid_knowledge_enabled: bool = False
     hybrid_knowledge_offline_fallback_enabled: bool = True
     semgrep_candidate_rules_enabled: bool = False
@@ -201,12 +202,7 @@ class Settings(BaseSettings):
         """Return the provider credential only at the outbound HTTP boundary."""
 
         if provider == "deepseek":
-            # Bridge 1.0/1.1 predates provider-specific credential fields and
-            # injects its already-scoped DeepSeek secret through QWEN_API_KEY.
-            # Keep that sealed execution path compatible while new adapters
-            # migrate to SECMIND_DEEPSEEK_API_KEY.  The base URL/model policy
-            # still proves the provider before this fallback is consulted.
-            return str(self.deepseek_api_key or self.qwen_api_key)
+            return str(self.deepseek_api_key)
         if provider == "openai-compatible":
             return str(self.openai_api_key)
         return str(self.qwen_api_key)

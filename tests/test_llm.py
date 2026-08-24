@@ -620,12 +620,55 @@ def test_model_api_key_is_masked_in_settings_representations(settings) -> None:
     assert sentinel not in settings.model_dump_json()
 
 
-def test_deepseek_key_supports_legacy_bridge_and_prefers_provider_secret(settings) -> None:
+def test_deepseek_key_never_falls_back_to_qwen_secret(settings) -> None:
     settings.qwen_api_key = "legacy-bridge-secret"
-    assert settings.model_api_key_value("deepseek") == "legacy-bridge-secret"
+    assert settings.model_api_key_value("deepseek") == ""
 
     settings.deepseek_api_key = "provider-specific-secret"
     assert settings.model_api_key_value("deepseek") == "provider-specific-secret"
+
+
+@pytest.mark.asyncio
+async def test_deepseek_request_uses_official_host_model_and_provider_specific_secret(settings) -> None:
+    settings.demo_mode = False
+    settings.model_mode = "mock"
+    settings.model_base_url_provider = "deepseek"
+    settings.qwen_base_url = "https://api.deepseek.com"
+    settings.trusted_model_base_urls = "https://api.deepseek.com"
+    settings.planner_model = "deepseek-v4-flash"
+    settings.worker_model = "deepseek-v4-flash"
+    settings.fallback_model = "deepseek-v4-flash"
+    settings.deepseek_api_key = "deepseek-request-secret"
+    settings.qwen_api_key = "qwen-must-not-be-used"
+    requests: list[httpx.Request] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        requests.append(request)
+        return httpx.Response(200, json={"choices": [{"message": {"content": '{"answer":"ok"}'}}]})
+
+    client = httpx.AsyncClient(transport=httpx.MockTransport(handler))
+    gateway = QwenGateway(settings, client)
+    try:
+        output, _ = await gateway.structured(
+            role="planner",
+            system_prompt="system",
+            user_prompt="user",
+            output_model=Output,
+            prompt_version="v1",
+        )
+    finally:
+        await client.aclose()
+
+    assert output.answer == "ok"
+    assert len(requests) == 1
+    assert requests[0].url.host == "api.deepseek.com"
+    payload = json.loads(requests[0].content)
+    assert payload["model"] == "deepseek-v4-flash"
+    assert payload["thinking"] == {"type": "enabled"}
+    assert payload["reasoning_effort"] == "high"
+    assert payload["response_format"] == {"type": "json_object"}
+    assert requests[0].headers["Authorization"] == "Bearer deepseek-request-secret"
+    assert b"qwen-must-not-be-used" not in requests[0].content
     assert "provider-specific-secret" not in repr(settings)
     assert "provider-specific-secret" not in settings.model_dump_json()
 
