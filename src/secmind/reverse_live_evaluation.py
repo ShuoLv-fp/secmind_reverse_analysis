@@ -17,8 +17,9 @@ from secmind.llm import QwenGateway
 from secmind.reverse_evaluation import verify_prediction_seal
 from secmind.schemas import ModelUsage
 
-DEEPSEEK_PRICING_SOURCE = "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/"
+DEEPSEEK_PRICING_SOURCE = "https://api-docs.deepseek.com/quick_start/pricing-details-cny/"
 DEEPSEEK_PRICING_SNAPSHOT: dict[str, Any] = {
+    "schema_version": "1.0",
     "currency": "CNY",
     "unit_tokens": 1_000_000,
     "model": "deepseek-v4-flash",
@@ -58,8 +59,12 @@ def estimate_deepseek_v4_flash_cny(
     rates = DEEPSEEK_PRICING_SNAPSHOT[band]
     cache_hit = usage.cache_hit_input_tokens
     cache_miss = usage.cache_miss_input_tokens
+    cache_accounting = "provider_reported"
     if cache_hit + cache_miss == 0:
+        # Older provider receipts can omit cache split.  Price conservatively
+        # as cache misses and make that fallback explicit in the sealed record.
         cache_miss = usage.input_tokens
+        cache_accounting = "conservative_cache_miss_fallback"
     estimated = (
         cache_hit * rates["cache_hit_input"]
         + cache_miss * rates["cache_miss_input"]
@@ -69,7 +74,14 @@ def estimate_deepseek_v4_flash_cny(
         "pricing_band": band,
         "priced_at": beijing.isoformat(),
         "estimated_cny": round(estimated, 8),
-        "snapshot": DEEPSEEK_PRICING_SNAPSHOT,
+        "snapshot": dict(DEEPSEEK_PRICING_SNAPSHOT),
+        "usage_components": {
+            "cache_hit_input_tokens": cache_hit,
+            "cache_miss_input_tokens": cache_miss,
+            "output_tokens": usage.output_tokens,
+            "cache_accounting": cache_accounting,
+        },
+        "formula": "(cache_hit_input*rate + cache_miss_input*rate + output*rate) / 1000000",
     }
 
 
@@ -90,7 +102,9 @@ def _ordered_case_ids(payload: dict[str, Any], *, label: str) -> list[str]:
     return values
 
 
-def _validate_deepseek_identity(settings: Settings) -> None:
+def validate_deepseek_identity(settings: Settings) -> None:
+    """Fail closed unless the reviewed DeepSeek evaluation identity is configured."""
+
     if settings.qwen_base_url.rstrip("/") != "https://api.deepseek.com":
         raise ValueError("paired Live requires the official https://api.deepseek.com base URL")
     if settings.model_base_url_provider != "deepseek":
@@ -111,7 +125,7 @@ def preflight_live_pair(
 ) -> dict[str, Any]:
     """Validate a canonical paired Live run without reading gold or making network requests."""
 
-    _validate_deepseek_identity(settings)
+    validate_deepseek_identity(settings)
     if set(arms) != {"current", "optimized"}:
         raise ValueError("paired Live preflight requires current and optimized arms")
     manifest = _load_object(manifest_path)
@@ -180,7 +194,7 @@ async def run_live_arm(
 ) -> dict[str, Any]:
     """Run one arm from public prompts and pre-gold sealed evidence only."""
 
-    _validate_deepseek_identity(settings)
+    validate_deepseek_identity(settings)
     seal = verify_prediction_seal(evidence_path, evidence_seal_path)
     manifest = _load_object(manifest_path)
     evidence = _load_object(evidence_path)
@@ -243,12 +257,8 @@ async def run_live_arm(
                     provider_requests=total_usage.provider_requests + meta.usage.provider_requests,
                     input_tokens=total_usage.input_tokens + meta.usage.input_tokens,
                     output_tokens=total_usage.output_tokens + meta.usage.output_tokens,
-                    cache_hit_input_tokens=(
-                        total_usage.cache_hit_input_tokens + meta.usage.cache_hit_input_tokens
-                    ),
-                    cache_miss_input_tokens=(
-                        total_usage.cache_miss_input_tokens + meta.usage.cache_miss_input_tokens
-                    ),
+                    cache_hit_input_tokens=(total_usage.cache_hit_input_tokens + meta.usage.cache_hit_input_tokens),
+                    cache_miss_input_tokens=(total_usage.cache_miss_input_tokens + meta.usage.cache_miss_input_tokens),
                     cost_units=total_usage.cost_units + meta.usage.cost_units,
                 )
                 receipt = {

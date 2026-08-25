@@ -4,7 +4,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Literal
 
-from pydantic import Field, model_validator
+from pydantic import Field, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -179,6 +179,15 @@ class Settings(BaseSettings):
     max_extracted_bytes: int = Field(default=200 * 1024 * 1024, ge=1024)
     max_files: int = Field(default=10_000, ge=1)
     max_zip_ratio: int = Field(default=100, ge=1)
+
+    @field_validator("model_provider_gate_directory", mode="before")
+    @classmethod
+    def normalize_empty_provider_gate_directory(cls, value: object) -> object:
+        """Keep an empty environment value on the safe system-temp default."""
+
+        if isinstance(value, str) and not value.strip():
+            return None
+        return value
 
     @model_validator(mode="after")
     def validate_model_deadline_envelope(self) -> Settings:

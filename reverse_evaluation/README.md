@@ -1,109 +1,36 @@
-# SecMind 安全逆向评测
+# SecMind DeepSeek API 逆向评测
 
-本目录提供 12 题固定、安全、可复现的逆向评测，以及 `predict → seal → score → render` 四阶段入口。题集只包含仓库自制 PE、合成源码和畸形文件，不下载或执行真实恶意软件。
+最终交付只接受 DeepSeek API 运行结果。Task 8 已完成 48 次独立运行、seal、评分、
+无网络验证与发布；交付目录为
+`docs/reports/reverse-analysis-deepseek-api-2026-08-24/`。
 
-## 题集与结果
+本地 PE 解析、Speakeasy 仿真和 CAPE fixture 只用于生成受限证据。它们不会在最终
+概览中成为与 DeepSeek 并列的结论或评分来源。
 
-- `cases/manifest.json`：12 题输入清单，不含答案。
-- `gold/expected.json`：评分阶段才读取的金标。
-- `fixtures/`：安全 PE、源码、CAPE fixture 和畸形 PE。
-- `results/audit-2026-08-24/`：旧版 `dfff9aa`、当前版 `2044c3a`、优化版三组已封存离线结果。
-- `tooling/speakeasy.lock.json`：Speakeasy commit 与归档 SHA256。
-- `../docs/reports/reverse-analysis-audit-2026-08-24/`：HTML、JSON、CSV、Markdown、运行清单、原始报告和归一化报告。
+## 运行边界
 
-## 能力边界
+- 仅分析仓库自制无害样本与合成 fixture；不下载或执行真实恶意软件。
+- 每个 API slot 只读取自己的题目和已 seal 的同臂证据，不读取 gold 或另一重复的输出。
+- 评分在 48 个 seal 均通过后才读取 `gold/expected.json`。
+- `unavailable` 也是一份完整的业务报告，不得被当作缺失或成功。
+- DeepSeek 控制面 API 流量（请求、Token、延迟、重试、费用）与样本/工具真实网络字段分开核算。
+- 单次报告明确证据边界；Speakeasy 不是宿主原生 PE 执行，CAPE 接口不是本机 Windows VM。
 
-主项目当前有两条静态链：纯 Python 的 PE 头/节区/导入/字符串/XOR 启发式分析，以及源码完整 API 链规则。它没有主项目级 Capstone 反汇编、函数识别、CFG、调用图、反编译、参数或数据流实现。
+## 交付结构
 
-动态增强是固定 profile 的 Speakeasy API 仿真，不是宿主原生 PE 执行，也不是 Windows VM。CAPE 只实现 JSON 归一化和受控 HTTP 契约；真实提交默认关闭，本机未部署 CAPE Windows 客体。
+`api_double_run.py` 的 `preflight`、`run`、`verify`、`score` 和 `render` 已用于该交付。
+交付目录包含：
 
-## 四阶段运行
+- `index.html` / `index.md`：仅 DeepSeek API 的总览、12×4 证据账本、失败、稳定性和人类决策建议。
+- `api-metrics.json` / `api-case-results.csv`：48 个 seal 绑定的 API 指标与逐运行得分。
+- `run-manifest.json` / `artifact-inventory.json`：题集身份和 336 个必需 artifact 的哈希清单。
+- `reports/{current,optimized}/run-{1,2}/{case}/`：每个逻辑运行的七件套。
+- `deletion-gate-receipt.json`：公开、工作区相对路径的删除门投影与绑定摘要。
+- `quarantine-finalization-receipt.json`：公开删除门、局部可恢复隔离回执、336 件清单和评分回执的最终绑定。
 
-以下示例运行优化版。预测阶段接口没有 `gold` 参数；评分前会核对预测文件 SHA256。
+最终概览不含历史臂或本地评分表。两处获准历史目录已同父目录可恢复隔离；局部
+`.secmind-quarantine-receipt.json` 保留原位置到隔离位置、设备/inode 和树摘要，工作流不提供自动清除。
 
-```bash
-.venv/bin/python reverse_evaluation/evaluate.py predict \
-  --manifest reverse_evaluation/cases/manifest.json \
-  --output /tmp/secmind-predictions.json \
-  --arm optimized \
-  --implementation-root . \
-  --suite-root .
+## 已实现与未实现能力
 
-.venv/bin/python reverse_evaluation/evaluate.py seal \
-  --predictions /tmp/secmind-predictions.json \
-  --output /tmp/secmind-predictions.seal.json
-
-.venv/bin/python reverse_evaluation/evaluate.py score \
-  --predictions /tmp/secmind-predictions.json \
-  --seal /tmp/secmind-predictions.seal.json \
-  --gold reverse_evaluation/gold/expected.json \
-  --metrics /tmp/secmind-metrics.json \
-  --cases /tmp/secmind-case-results.csv
-```
-
-重新生成展示报告：
-
-```bash
-.venv/bin/python reverse_evaluation/evaluate.py render \
-  --results-root reverse_evaluation/results/audit-2026-08-24 \
-  --output-dir docs/reports/reverse-analysis-audit-2026-08-24 \
-  --gold reverse_evaluation/gold/expected.json \
-  --live-status blocked_missing_deepseek_credential
-```
-
-导出两条固定 Speakeasy 路径的原始与归一化报告：
-
-```bash
-.venv/bin/python reverse_evaluation/tools/export_speakeasy_reports.py \
-  --raw-output-dir docs/reports/reverse-analysis-audit-2026-08-24/raw-reports \
-  --normalized-output-dir docs/reports/reverse-analysis-audit-2026-08-24/normalized-reports
-```
-
-## 结果解释
-
-离线结果用于验证确定性代码和证据链，只证明本题集。`static_presence` 不能被写成运行时调用；Speakeasy 事件只能写成 `observed_runtime`（仿真）；动态失败必须保留静态事实并降级为 `partial/unavailable`。
-
-DeepSeek 配对 Live 尚未执行：本机没有独立 `SECMIND_DEEPSEEK_API_KEY`，代码明确禁止借用 Qwen 凭据。配置独立密钥后再运行 Live，并把结果标记为探索性观察。
-
-## DeepSeek 配对 Live
-
-Live 入口只接受已经 seal 的当前版或优化版证据文件，调用前会再次验证 SHA256。它固定官方端点、`deepseek-v4-flash`、thinking enabled、reasoning effort high 和 JSON object 输出；保存可公开的请求/响应摘要、Token、延迟、重试次数和按运行时间估算的人民币费用，但不保存密钥或隐藏思维链。
-
-先运行不读取金标、不发网络请求的双臂预检。缺少密钥时它仍会写出脱敏的 `live-preflight.json`，并以退出码 2 明确表示尚未就绪：
-
-```bash
-.venv/bin/python reverse_evaluation/live_preflight.py \
-  --manifest reverse_evaluation/cases/manifest.json \
-  --current-evidence reverse_evaluation/results/audit-2026-08-24/current/predictions.json \
-  --current-seal reverse_evaluation/results/audit-2026-08-24/current/predictions.seal.json \
-  --optimized-evidence reverse_evaluation/results/audit-2026-08-24/optimized/predictions.json \
-  --optimized-seal reverse_evaluation/results/audit-2026-08-24/optimized/predictions.seal.json \
-  --output docs/reports/reverse-analysis-audit-2026-08-24/live-preflight.json
-```
-
-预检 `ready=true` 后，分别执行两组。请在本地安全地设置独立密钥，不要把它写入命令历史或提交到仓库：
-
-```bash
-SECMIND_MODEL_MODE=live SECMIND_ALLOW_LIVE_MODELS=true \
-  .venv/bin/python reverse_evaluation/live.py \
-  --manifest reverse_evaluation/cases/manifest.json \
-  --evidence reverse_evaluation/results/audit-2026-08-24/current/predictions.json \
-  --seal reverse_evaluation/results/audit-2026-08-24/current/predictions.seal.json \
-  --output reverse_evaluation/results/audit-2026-08-24/live-current.json
-
-SECMIND_MODEL_MODE=live SECMIND_ALLOW_LIVE_MODELS=true \
-  .venv/bin/python reverse_evaluation/live.py \
-  --manifest reverse_evaluation/cases/manifest.json \
-  --evidence reverse_evaluation/results/audit-2026-08-24/optimized/predictions.json \
-  --seal reverse_evaluation/results/audit-2026-08-24/optimized/predictions.seal.json \
-  --output reverse_evaluation/results/audit-2026-08-24/live-optimized.json
-```
-
-完成后分别对两个 Live 输出执行同样的 `seal` 和 `score`，形成以下严格命名的四件套：
-
-- `live-{current,optimized}.json`
-- `live-{current,optimized}.seal.json`
-- `live-{current,optimized}.metrics.json`
-- `live-{current,optimized}-case-results.csv`
-
-随后用 `--live-root reverse_evaluation/results/audit-2026-08-24 --live-status completed_exploratory_pair` 重渲染。Renderer 会重新验证两组 seal 与 metrics SHA，并展示配对得分、Token 和费用；缺任一产物时拒绝把状态标为完成。费用快照来源为 [DeepSeek 官方定价](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/)，实际账单以服务商回执为准。
+可作为证据的能力包括 PE 头/节区/导入、ASCII/XOR 启发式、限题集的源码 API 链规则、固定 profile 的 Speakeasy API 仿真，以及 CAPE JSON 归一化/受控 HTTP 契约。未实现或不得宣称的能力包括主项目 Capstone 反汇编、通用函数识别、CFG/调用图、参数/数据流、反编译、脱壳、ELF/Mach-O/APK 解析、完整 Windows VM、网络抓包和内存取证。

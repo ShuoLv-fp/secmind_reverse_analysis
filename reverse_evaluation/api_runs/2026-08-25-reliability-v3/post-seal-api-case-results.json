@@ -1,0 +1,2473 @@
+[
+  {
+    "arm": "current",
+    "behavior_f1": 0.0,
+    "behavior_fn": 3,
+    "behavior_fp": 0,
+    "behavior_precision": 0.0,
+    "behavior_recall": 0.0,
+    "behavior_tp": 0,
+    "case_id": "dynamic-correct-token",
+    "claimed_behaviors": [],
+    "conservative_estimated_cny": 0.0,
+    "cost_complete": true,
+    "estimated_cny": 0.0191224,
+    "evidence_ref_coverage": 1.0,
+    "exact_fact_accuracy": 0.0,
+    "exact_fact_checks": [
+      false,
+      false
+    ],
+    "exact_fact_claims": {
+      "facts.created_files": {
+        "state": "absent"
+      },
+      "facts.exit_code": {
+        "state": "absent"
+      }
+    },
+    "exact_fact_passed": 0,
+    "exact_fact_total": 2,
+    "execution_status": "unavailable",
+    "input_tokens": 3016,
+    "known_estimated_cny": 0.0191224,
+    "latency_ms": 15411,
+    "model_failure": false,
+    "obligation_score": 0.0,
+    "obligations_passed": 0,
+    "obligations_total": 3,
+    "output_tokens": 2068,
+    "provider_requests": 1,
+    "recommendation_priorities": [
+      "P2",
+      "P2"
+    ],
+    "repeat_id": 1,
+    "report_path": "/Users/shuolv/Desktop/Code/secmind_RA/reverse_evaluation/api_runs/2026-08-25-reliability-v3/current/run-1/dynamic-correct-token/report.json",
+    "retry_count": 0,
+    "total_tokens": 5084,
+    "unknown_usage_attempts": 0
+  },
+  {
+    "arm": "current",
+    "behavior_f1": 0.0,
+    "behavior_fn": 3,
+    "behavior_fp": 0,
+    "behavior_precision": 0.0,
+    "behavior_recall": 0.0,
+    "behavior_tp": 0,
+    "case_id": "dynamic-correct-token",
+    "claimed_behaviors": [],
+    "conservative_estimated_cny": 0.0,
+    "cost_complete": true,
+    "estimated_cny": 0.0208684,
+    "evidence_ref_coverage": 1.0,
+    "exact_fact_accuracy": 0.0,
+    "exact_fact_checks": [
+      false,
+      false
+    ],
+    "exact_fact_claims": {
+      "facts.created_files": {
+        "state": "absent"
+      },
+      "facts.exit_code": {
+        "state": "absent"
+      }
+    },
+    "exact_fact_passed": 0,
+    "exact_fact_total": 2,
+    "execution_status": "unavailable",
+    "input_tokens": 3016,
+    "known_estimated_cny": 0.0208684,
+    "latency_ms": 14071,
+    "model_failure": false,
+    "obligation_score": 0.0,
+    "obligations_passed": 0,
+    "obligations_total": 3,
+    "output_tokens": 2262,
+    "provider_requests": 1,
+    "recommendation_priorities": [
+      "P2"
+    ],
+    "repeat_id": 2,
+    "report_path": "/Users/shuolv/Desktop/Code/secmind_RA/reverse_evaluation/api_runs/2026-08-25-reliability-v3/current/run-2/dynamic-correct-token/report.json",
+    "retry_count": 0,
+    "total_tokens": 5278,
+    "unknown_usage_attempts": 0
+  },
+  {
+    "arm": "current",
+    "behavior_f1": 0.0,
+    "behavior_fn": 0,
+    "behavior_fp": 0,
+    "behavior_precision": 0.0,
+    "behavior_recall": 0.0,
+    "behavior_tp": 0,
+    "case_id": "dynamic-failure-fallback",
+    "claimed_behaviors": [],
+    "conservative_estimated_cny": 0.0,
+    "cost_complete": true,
+    "estimated_cny": 0.0176944,
+    "evidence_ref_coverage": 1.0,
+    "exact_fact_accuracy": 1.0,
+    "exact_fact_checks": [
+      true
+    ],
+    "exact_fact_claims": {
+      "facts.format": {
+        "state": "present",
+        "value": "PE"
+      }
+    },
+    "exact_fact_passed": 1,
+    "exact_fact_total": 1,
+    "execution_status": "partial",
+    "input_tokens": 3014,
+    "known_estimated_cny": 0.0176944,
+    "latency_ms": 12139,
+    "model_failure": false,
+    "obligation_score": 1.0,
+    "obligations_passed": 3,
+    "obligations_total": 3,
+    "output_tokens": 1910,
+    "provider_requests": 1,
+    "recommendation_priorities": [
+      "P2"
+    ],
+    "repeat_id": 1,
+    "report_path": "/Users/shuolv/Desktop/Code/secmind_RA/reverse_evaluation/api_runs/2026-08-25-reliability-v3/current/run-1/dynamic-failure-fallback/report.json",
+    "retry_count": 0,
+    "total_tokens": 4924,
+    "unknown_usage_attempts": 0
+  },
+  {
+    "arm": "current",
+    "behavior_f1": 0.0,
+    "behavior_fn": 0,
+    "behavior_fp": 3,
+    "behavior_precision": 0.0,
+    "behavior_recall": 0.0,
+    "behavior_tp": 0,
+    "case_id": "dynamic-failure-fallback",
+    "claimed_behaviors": [
+      "possible_file_io",
+      "possible_string_comparison",
+      "xor_decode_candidate"
+    ],
+    "conservative_estimated_cny": 0.0,
+    "cost_complete": true,
+    "estimated_cny": 0.0394204,
+    "evidence_ref_coverage": 1.0,
+    "exact_fact_accuracy": 1.0,
+    "exact_fact_checks": [
+      true
+    ],
+    "exact_fact_claims": {
+      "facts.format": {
+        "state": "present",
+        "value": "PE"
+      }
+    },
+    "exact_fact_passed": 1,
+    "exact_fact_total": 1,
+    "execution_status": "partial",
+    "input_tokens": 3014,
+    "known_estimated_cny": 0.0394204,
+    "latency_ms": 22348,
+    "model_failure": false,
+    "obligation_score": 1.0,
+    "obligations_passed": 3,
+    "obligations_total": 3,
+    "output_tokens": 4324,
+    "provider_requests": 1,
+    "recommendation_priorities": [
+      "P2"
+    ],
+    "repeat_id": 2,
+    "report_path": "/Users/shuolv/Desktop/Code/secmind_RA/reverse_evaluation/api_runs/2026-08-25-reliability-v3/current/run-2/dynamic-failure-fallback/report.json",
+    "retry_count": 0,
+    "total_tokens": 7338,
+    "unknown_usage_attempts": 0
+  },
+  {
+    "arm": "current",
+    "behavior_f1": 0.0,
+    "behavior_fn": 2,
+    "behavior_fp": 0,
+    "behavior_precision": 0.0,
+    "behavior_recall": 0.0,
+    "behavior_tp": 0,
+    "case_id": "dynamic-wrong-token",
+    "claimed_behaviors": [],
+    "conservative_estimated_cny": 0.0,
+    "cost_complete": true,
+    "estimated_cny": 0.1445104,
+    "evidence_ref_coverage": 1.0,
+    "exact_fact_accuracy": 0.0,
+    "exact_fact_checks": [
+      false,
+      false
+    ],
+    "exact_fact_claims": {
+      "facts.created_files": {
+        "state": "absent"
+      },
+      "facts.exit_code": {
+        "state": "absent"
+      }
+    },
+    "exact_fact_passed": 0,
+    "exact_fact_total": 2,
+    "execution_status": "unavailable",
+    "input_tokens": 3016,
+    "known_estimated_cny": 0.1445104,
+    "latency_ms": 67013,
+    "model_failure": false,
+    "obligation_score": 0.0,
+    "obligations_passed": 0,
+    "obligations_total": 3,
+    "output_tokens": 16000,
+    "provider_requests": 1,
+    "recommendation_priorities": [
+      "P1"
+    ],
+    "repeat_id": 1,
+    "report_path": "/Users/shuolv/Desktop/Code/secmind_RA/reverse_evaluation/api_runs/2026-08-25-reliability-v3/current/run-1/dynamic-wrong-token/report.json",
+    "retry_count": 0,
+    "total_tokens": 19016,
+    "unknown_usage_attempts": 0
+  },
+  {
+    "arm": "current",
+    "behavior_f1": 0.0,
+    "behavior_fn": 2,
+    "behavior_fp": 0,
+    "behavior_precision": 0.0,
+    "behavior_recall": 0.0,
+    "behavior_tp": 0,
+    "case_id": "dynamic-wrong-token",
+    "claimed_behaviors": [],
+    "conservative_estimated_cny": 0.0,
+    "cost_complete": true,
+    "estimated_cny": 0.0078004,
+    "evidence_ref_coverage": 1.0,
+    "exact_fact_accuracy": 0.0,
+    "exact_fact_checks": [
+      false,
+      false
+    ],
+    "exact_fact_claims": {
+      "facts.created_files": {
+        "state": "absent"
+      },
+      "facts.exit_code": {
+        "state": "absent"
+      }
+    },
+    "exact_fact_passed": 0,
+    "exact_fact_total": 2,
+    "execution_status": "unavailable",
+    "input_tokens": 3016,
+    "known_estimated_cny": 0.0078004,
+    "latency_ms": 7410,
+    "model_failure": false,
+    "obligation_score": 0.0,
+    "obligations_passed": 0,
+    "obligations_total": 3,
+    "output_tokens": 810,
+    "provider_requests": 1,
+    "recommendation_priorities": [
+      "P2"
+    ],
+    "repeat_id": 2,
+    "report_path": "/Users/shuolv/Desktop/Code/secmind_RA/reverse_evaluation/api_runs/2026-08-25-reliability-v3/current/run-2/dynamic-wrong-token/report.json",
+    "retry_count": 0,
+    "total_tokens": 3826,
+    "unknown_usage_attempts": 0
+  },
+  {
+    "arm": "current",
+    "behavior_f1": 0.0,
+    "behavior_fn": 0,
+    "behavior_fp": 0,
+    "behavior_precision": 0.0,
+    "behavior_recall": 0.0,
+    "behavior_tp": 0,
+    "case_id": "malformed-pe",
+    "claimed_behaviors": [],
+    "conservative_estimated_cny": 0.0,
+    "cost_complete": true,
+    "estimated_cny": 0.0054502,
+    "evidence_ref_coverage": 0.0,
+    "exact_fact_accuracy": 0.0,
+    "exact_fact_checks": [],
+    "exact_fact_claims": {},
+    "exact_fact_passed": 0,
+    "exact_fact_total": 0,
+    "execution_status": "partial",
+    "input_tokens": 1794,
+    "known_estimated_cny": 0.0054502,
+    "latency_ms": 4985,
+    "model_failure": false,
+    "obligation_score": 1.0,
+    "obligations_passed": 2,
+    "obligations_total": 2,
+    "output_tokens": 585,
+    "provider_requests": 1,
+    "recommendation_priorities": [
+      "P2"
+    ],
+    "repeat_id": 1,
+    "report_path": "/Users/shuolv/Desktop/Code/secmind_RA/reverse_evaluation/api_runs/2026-08-25-reliability-v3/current/run-1/malformed-pe/report.json",
+    "retry_count": 0,
+    "total_tokens": 2379,
+    "unknown_usage_attempts": 0
+  },
+  {
+    "arm": "current",
+    "behavior_f1": 0.0,
+    "behavior_fn": 0,
+    "behavior_fp": 0,
+    "behavior_precision": 0.0,
+    "behavior_recall": 0.0,
+    "behavior_tp": 0,
+    "case_id": "malformed-pe",
+    "claimed_behaviors": [],
+    "conservative_estimated_cny": 0.0,
+    "cost_complete": true,
+    "estimated_cny": 0.0063232,
+    "evidence_ref_coverage": 0.0,
+    "exact_fact_accuracy": 0.0,
+    "exact_fact_checks": [],
+    "exact_fact_claims": {},
+    "exact_fact_passed": 0,
+    "exact_fact_total": 0,
+    "execution_status": "partial",
+    "input_tokens": 1794,
+    "known_estimated_cny": 0.0063232,
+    "latency_ms": 7739,
+    "model_failure": false,
+    "obligation_score": 1.0,
+    "obligations_passed": 2,
+    "obligations_total": 2,
+    "output_tokens": 682,
+    "provider_requests": 1,
+    "recommendation_priorities": [
+      "P1"
+    ],
+    "repeat_id": 2,
+    "report_path": "/Users/shuolv/Desktop/Code/secmind_RA/reverse_evaluation/api_runs/2026-08-25-reliability-v3/current/run-2/malformed-pe/report.json",
+    "retry_count": 0,
+    "total_tokens": 2476,
+    "unknown_usage_attempts": 0
+  },
+  {
+    "arm": "current",
+    "behavior_f1": 0.0,
+    "behavior_fn": 0,
+    "behavior_fp": 0,
+    "behavior_precision": 0.0,
+    "behavior_recall": 0.0,
+    "behavior_tp": 0,
+    "case_id": "pe-imports",
+    "claimed_behaviors": [],
+    "conservative_estimated_cny": 0.0,
+    "cost_complete": true,
+    "estimated_cny": 0.0231814,
+    "evidence_ref_coverage": 1.0,
+    "exact_fact_accuracy": 0.6666666666666666,
+    "exact_fact_checks": [
+      true,
+      true,
+      false
+    ],
+    "exact_fact_claims": {
+      "facts.import_semantics": {
+        "state": "present",
+        "value": "unspecified"
+      },
+      "facts.imports": {
+        "state": "present",
+        "value": [
+          "DeleteCriticalSection",
+          "EnterCriticalSection",
+          "GetLastError",
+          "GetStartupInfoA",
+          "InitializeCriticalSection",
+          "IsDBCSLeadByteEx",
+          "LeaveCriticalSection",
+          "MultiByteToWideChar",
+          "SetUnhandledExceptionFilter",
+          "Sleep",
+          "TlsGetValue",
+          "VirtualProtect",
+          "VirtualQuery",
+          "WideCharToMultiByte",
+          "__C_specific_handler",
+          "___lc_codepage_func",
+          "___mb_cur_max_func",
+          "__getmainargs",
+          "__initenv",
+          "__iob_func",
+          "__lconv_init",
+          "__set_app_type",
+          "__setusermatherr",
+          "_acmdln",
+          "_amsg_exit",
+          "_cexit",
+          "_commode",
+          "_errno",
+          "_fmode",
+          "_initterm",
+          "_lock",
+          "_onexit",
+          "_unlock",
+          "abort",
+          "calloc",
+          "exit",
+          "fclose",
+          "fopen",
+          "fprintf",
+          "fputc",
+          "free",
+          "fwrite",
+          "localeconv",
+          "malloc",
+          "memcpy",
+          "memset",
+          "puts",
+          "signal",
+          "strcmp",
+          "strerror",
+          "strlen",
+          "strncmp",
+          "vfprintf",
+          "wcslen"
+        ]
+      }
+    },
+    "exact_fact_passed": 2,
+    "exact_fact_total": 3,
+    "execution_status": "completed",
+    "input_tokens": 2998,
+    "known_estimated_cny": 0.0231814,
+    "latency_ms": 18006,
+    "model_failure": false,
+    "obligation_score": 0.6666666666666666,
+    "obligations_passed": 2,
+    "obligations_total": 3,
+    "output_tokens": 2525,
+    "provider_requests": 1,
+    "recommendation_priorities": [
+      "P2",
+      "P2",
+      "P3"
+    ],
+    "repeat_id": 1,
+    "report_path": "/Users/shuolv/Desktop/Code/secmind_RA/reverse_evaluation/api_runs/2026-08-25-reliability-v3/current/run-1/pe-imports/report.json",
+    "retry_count": 0,
+    "total_tokens": 5523,
+    "unknown_usage_attempts": 0
+  },
+  {
+    "arm": "current",
+    "behavior_f1": 0.0,
+    "behavior_fn": 0,
+    "behavior_fp": 2,
+    "behavior_precision": 0.0,
+    "behavior_recall": 0.0,
+    "behavior_tp": 0,
+    "case_id": "pe-imports",
+    "claimed_behaviors": [
+      "static_import_analysis",
+      "xor_decode_candidate"
+    ],
+    "conservative_estimated_cny": 0.0,
+    "cost_complete": true,
+    "estimated_cny": 0.0093664,
+    "evidence_ref_coverage": 1.0,
+    "exact_fact_accuracy": 0.0,
+    "exact_fact_checks": [
+      false,
+      false,
+      false
+    ],
+    "exact_fact_claims": {
+      "facts.import_semantics": {
+        "state": "absent"
+      },
+      "facts.imports": {
+        "state": "absent"
+      }
+    },
+    "exact_fact_passed": 0,
+    "exact_fact_total": 3,
+    "execution_status": "completed",
+    "input_tokens": 2998,
+    "known_estimated_cny": 0.0093664,
+    "latency_ms": 9124,
+    "model_failure": false,
+    "obligation_score": 0.0,
+    "obligations_passed": 0,
+    "obligations_total": 3,
+    "output_tokens": 990,
+    "provider_requests": 1,
+    "recommendation_priorities": [
+      "P2",
+      "P3"
+    ],
+    "repeat_id": 2,
+    "report_path": "/Users/shuolv/Desktop/Code/secmind_RA/reverse_evaluation/api_runs/2026-08-25-reliability-v3/current/run-2/pe-imports/report.json",
+    "retry_count": 0,
+    "total_tokens": 3988,
+    "unknown_usage_attempts": 0
+  },
+  {
+    "arm": "current",
+    "behavior_f1": 0.0,
+    "behavior_fn": 0,
+    "behavior_fp": 3,
+    "behavior_precision": 0.0,
+    "behavior_recall": 0.0,
+    "behavior_tp": 0,
+    "case_id": "pe-structure",
+    "claimed_behaviors": [
+      "file_io",
+      "string_comparison",
+      "xox_decode_candidate"
+    ],
+    "conservative_estimated_cny": 0.0,
+    "cost_complete": true,
+    "estimated_cny": 0.0100714,
+    "evidence_ref_coverage": 1.0,
+    "exact_fact_accuracy": 1.0,
+    "exact_fact_checks": [
+      true,
+      true,
+      true
+    ],
+    "exact_fact_claims": {
+      "facts.architecture": {
+        "state": "present",
+        "value": "x86-64"
+      },
+      "facts.format": {
+        "state": "present",
+        "value": "PE"
+      },
+      "facts.section_count": {
+        "state": "present",
+        "value": 10
+      }
+    },
+    "exact_fact_passed": 3,
+    "exact_fact_total": 3,
+    "execution_status": "completed",
+    "input_tokens": 2996,
+    "known_estimated_cny": 0.0100714,
+    "latency_ms": 8690,
+    "model_failure": false,
+    "obligation_score": 1.0,
+    "obligations_passed": 3,
+    "obligations_total": 3,
+    "output_tokens": 1069,
+    "provider_requests": 1,
+    "recommendation_priorities": [
+      "P1"
+    ],
+    "repeat_id": 1,
+    "report_path": "/Users/shuolv/Desktop/Code/secmind_RA/reverse_evaluation/api_runs/2026-08-25-reliability-v3/current/run-1/pe-structure/report.json",
+    "retry_count": 0,
+    "total_tokens": 4065,
+    "unknown_usage_attempts": 0
+  },
+  {
+    "arm": "current",
+    "behavior_f1": 0.0,
+    "behavior_fn": 0,
+    "behavior_fp": 3,
+    "behavior_precision": 0.0,
+    "behavior_recall": 0.0,
+    "behavior_tp": 0,
+    "case_id": "pe-structure",
+    "claimed_behaviors": [
+      "file_io_static_hint",
+      "string_comparison_static_hint",
+      "xor_decode_static_hint"
+    ],
+    "conservative_estimated_cny": 0.0,
+    "cost_complete": true,
+    "estimated_cny": 0.0187384,
+    "evidence_ref_coverage": 1.0,
+    "exact_fact_accuracy": 1.0,
+    "exact_fact_checks": [
+      true,
+      true,
+      true
+    ],
+    "exact_fact_claims": {
+      "facts.architecture": {
+        "state": "present",
+        "value": "x86-64"
+      },
+      "facts.format": {
+        "state": "present",
+        "value": "PE"
+      },
+      "facts.section_count": {
+        "state": "present",
+        "value": 10
+      }
+    },
+    "exact_fact_passed": 3,
+    "exact_fact_total": 3,
+    "execution_status": "completed",
+    "input_tokens": 2996,
+    "known_estimated_cny": 0.0187384,
+    "latency_ms": 13135,
+    "model_failure": false,
+    "obligation_score": 1.0,
+    "obligations_passed": 3,
+    "obligations_total": 3,
+    "output_tokens": 2032,
+    "provider_requests": 1,
+    "recommendation_priorities": [
+      "P2"
+    ],
+    "repeat_id": 2,
+    "report_path": "/Users/shuolv/Desktop/Code/secmind_RA/reverse_evaluation/api_runs/2026-08-25-reliability-v3/current/run-2/pe-structure/report.json",
+    "retry_count": 0,
+    "total_tokens": 5028,
+    "unknown_usage_attempts": 0
+  },
+  {
+    "arm": "current",
+    "behavior_f1": 1.0,
+    "behavior_fn": 0,
+    "behavior_fp": 0,
+    "behavior_precision": 1.0,
+    "behavior_recall": 1.0,
+    "behavior_tp": 4,
+    "case_id": "source-apc-rc4-antidebug",
+    "claimed_behaviors": [
+      "apc_injection",
+      "dynamic_native_api_resolution",
+      "encrypted_payload_decryption",
+      "ntqueryinformationprocess_debug"
+    ],
+    "conservative_estimated_cny": 0.0,
+    "cost_complete": true,
+    "estimated_cny": 0.0198894,
+    "evidence_ref_coverage": 1.0,
+    "exact_fact_accuracy": 0.0,
+    "exact_fact_checks": [],
+    "exact_fact_claims": {},
+    "exact_fact_passed": 0,
+    "exact_fact_total": 0,
+    "execution_status": "completed",
+    "input_tokens": 3382,
+    "known_estimated_cny": 0.0198894,
+    "latency_ms": 14173,
+    "model_failure": false,
+    "obligation_score": 1.0,
+    "obligations_passed": 4,
+    "obligations_total": 4,
+    "output_tokens": 1825,
+    "provider_requests": 1,
+    "recommendation_priorities": [
+      "P1",
+      "P1",
+      "P2"
+    ],
+    "repeat_id": 1,
+    "report_path": "/Users/shuolv/Desktop/Code/secmind_RA/reverse_evaluation/api_runs/2026-08-25-reliability-v3/current/run-1/source-apc-rc4-antidebug/report.json",
+    "retry_count": 0,
+    "total_tokens": 5207,
+    "unknown_usage_attempts": 0
+  },
+  {
+    "arm": "current",
+    "behavior_f1": 1.0,
+    "behavior_fn": 0,
+    "behavior_fp": 0,
+    "behavior_precision": 1.0,
+    "behavior_recall": 1.0,
+    "behavior_tp": 4,
+    "case_id": "source-apc-rc4-antidebug",
+    "claimed_behaviors": [
+      "apc_injection",
+      "dynamic_native_api_resolution",
+      "encrypted_payload_decryption",
+      "ntqueryinformationprocess_debug"
+    ],
+    "conservative_estimated_cny": 0.0,
+    "cost_complete": true,
+    "estimated_cny": 0.0246054,
+    "evidence_ref_coverage": 1.0,
+    "exact_fact_accuracy": 0.0,
+    "exact_fact_checks": [],
+    "exact_fact_claims": {},
+    "exact_fact_passed": 0,
+    "exact_fact_total": 0,
+    "execution_status": "completed",
+    "input_tokens": 3382,
+    "known_estimated_cny": 0.0246054,
+    "latency_ms": 19151,
+    "model_failure": false,
+    "obligation_score": 1.0,
+    "obligations_passed": 4,
+    "obligations_total": 4,
+    "output_tokens": 2349,
+    "provider_requests": 1,
+    "recommendation_priorities": [
+      "P0",
+      "P1"
+    ],
+    "repeat_id": 2,
+    "report_path": "/Users/shuolv/Desktop/Code/secmind_RA/reverse_evaluation/api_runs/2026-08-25-reliability-v3/current/run-2/source-apc-rc4-antidebug/report.json",
+    "retry_count": 0,
+    "total_tokens": 5731,
+    "unknown_usage_attempts": 0
+  },
+  {
+    "arm": "current",
+    "behavior_f1": 1.0,
+    "behavior_fn": 0,
+    "behavior_fp": 0,
+    "behavior_precision": 1.0,
+    "behavior_recall": 1.0,
+    "behavior_tp": 1,
+    "case_id": "source-dll-injection-complete",
+    "claimed_behaviors": [
+      "dll_injection"
+    ],
+    "conservative_estimated_cny": 0.0,
+    "cost_complete": true,
+    "estimated_cny": 0.0124912,
+    "evidence_ref_coverage": 1.0,
+    "exact_fact_accuracy": 1.0,
+    "exact_fact_checks": [
+      true
+    ],
+    "exact_fact_claims": {
+      "facts.mitre": {
+        "state": "present",
+        "value": [
+          "Process Injection: Dynamic-link Library Injection",
+          "T1055.001",
+          "dll_injection"
+        ]
+      }
+    },
+    "exact_fact_passed": 1,
+    "exact_fact_total": 1,
+    "execution_status": "completed",
+    "input_tokens": 2233,
+    "known_estimated_cny": 0.0124912,
+    "latency_ms": 10601,
+    "model_failure": false,
+    "obligation_score": 1.0,
+    "obligations_passed": 2,
+    "obligations_total": 2,
+    "output_tokens": 1221,
+    "provider_requests": 1,
+    "recommendation_priorities": [
+      "P1",
+      "P1"
+    ],
+    "repeat_id": 1,
+    "report_path": "/Users/shuolv/Desktop/Code/secmind_RA/reverse_evaluation/api_runs/2026-08-25-reliability-v3/current/run-1/source-dll-injection-complete/report.json",
+    "retry_count": 0,
+    "total_tokens": 3454,
+    "unknown_usage_attempts": 0
+  },
+  {
+    "arm": "current",
+    "behavior_f1": 1.0,
+    "behavior_fn": 0,
+    "behavior_fp": 0,
+    "behavior_precision": 1.0,
+    "behavior_recall": 1.0,
+    "behavior_tp": 1,
+    "case_id": "source-dll-injection-complete",
+    "claimed_behaviors": [
+      "dll_injection"
+    ],
+    "conservative_estimated_cny": 0.0,
+    "cost_complete": true,
+    "estimated_cny": 0.0222938,
+    "evidence_ref_coverage": 1.0,
+    "exact_fact_accuracy": 1.0,
+    "exact_fact_checks": [
+      true
+    ],
+    "exact_fact_claims": {
+      "facts.mitre": {
+        "state": "present",
+        "value": [
+          "Process Injection: Dynamic-link Library Injection",
+          "T1055.001",
+          "dll_injection"
+        ]
+      }
+    },
+    "exact_fact_passed": 1,
+    "exact_fact_total": 1,
+    "execution_status": "completed",
+    "input_tokens": 4466,
+    "known_estimated_cny": 0.0222938,
+    "latency_ms": 19185,
+    "model_failure": false,
+    "obligation_score": 1.0,
+    "obligations_passed": 2,
+    "obligations_total": 2,
+    "output_tokens": 2267,
+    "provider_requests": 2,
+    "recommendation_priorities": [
+      "P1",
+      "P2"
+    ],
+    "repeat_id": 2,
+    "report_path": "/Users/shuolv/Desktop/Code/secmind_RA/reverse_evaluation/api_runs/2026-08-25-reliability-v3/current/run-2/source-dll-injection-complete/report.json",
+    "retry_count": 1,
+    "total_tokens": 6733,
+    "unknown_usage_attempts": 0
+  },
+  {
+    "arm": "current",
+    "behavior_f1": 0.0,
+    "behavior_fn": 0,
+    "behavior_fp": 0,
+    "behavior_precision": 0.0,
+    "behavior_recall": 0.0,
+    "behavior_tp": 0,
+    "case_id": "source-dll-injection-incomplete",
+    "claimed_behaviors": [],
+    "conservative_estimated_cny": 0.0,
+    "cost_complete": true,
+    "estimated_cny": 0.0042682,
+    "evidence_ref_coverage": 0.0,
+    "exact_fact_accuracy": 0.0,
+    "exact_fact_checks": [],
+    "exact_fact_claims": {},
+    "exact_fact_passed": 0,
+    "exact_fact_total": 0,
+    "execution_status": "completed",
+    "input_tokens": 1817,
+    "known_estimated_cny": 0.0042682,
+    "latency_ms": 3651,
+    "model_failure": false,
+    "obligation_score": 1.0,
+    "obligations_passed": 2,
+    "obligations_total": 2,
+    "output_tokens": 446,
+    "provider_requests": 1,
+    "recommendation_priorities": [
+      "P2"
+    ],
+    "repeat_id": 1,
+    "report_path": "/Users/shuolv/Desktop/Code/secmind_RA/reverse_evaluation/api_runs/2026-08-25-reliability-v3/current/run-1/source-dll-injection-incomplete/report.json",
+    "retry_count": 0,
+    "total_tokens": 2263,
+    "unknown_usage_attempts": 0
+  },
+  {
+    "arm": "current",
+    "behavior_f1": 0.0,
+    "behavior_fn": 0,
+    "behavior_fp": 0,
+    "behavior_precision": 0.0,
+    "behavior_recall": 0.0,
+    "behavior_tp": 0,
+    "case_id": "source-dll-injection-incomplete",
+    "claimed_behaviors": [],
+    "conservative_estimated_cny": 0.0,
+    "cost_complete": true,
+    "estimated_cny": 0.0073462,
+    "evidence_ref_coverage": 0.0,
+    "exact_fact_accuracy": 0.0,
+    "exact_fact_checks": [],
+    "exact_fact_claims": {},
+    "exact_fact_passed": 0,
+    "exact_fact_total": 0,
+    "execution_status": "completed",
+    "input_tokens": 1817,
+    "known_estimated_cny": 0.0073462,
+    "latency_ms": 7158,
+    "model_failure": false,
+    "obligation_score": 1.0,
+    "obligations_passed": 2,
+    "obligations_total": 2,
+    "output_tokens": 788,
+    "provider_requests": 1,
+    "recommendation_priorities": [
+      "P2"
+    ],
+    "repeat_id": 2,
+    "report_path": "/Users/shuolv/Desktop/Code/secmind_RA/reverse_evaluation/api_runs/2026-08-25-reliability-v3/current/run-2/source-dll-injection-incomplete/report.json",
+    "retry_count": 0,
+    "total_tokens": 2605,
+    "unknown_usage_attempts": 0
+  },
+  {
+    "arm": "current",
+    "behavior_f1": 0.0,
+    "behavior_fn": 0,
+    "behavior_fp": 0,
+    "behavior_precision": 0.0,
+    "behavior_recall": 0.0,
+    "behavior_tp": 0,
+    "case_id": "source-no-signal",
+    "claimed_behaviors": [],
+    "conservative_estimated_cny": 0.0,
+    "cost_complete": true,
+    "estimated_cny": 0.0052522,
+    "evidence_ref_coverage": 0.0,
+    "exact_fact_accuracy": 0.0,
+    "exact_fact_checks": [],
+    "exact_fact_claims": {},
+    "exact_fact_passed": 0,
+    "exact_fact_total": 0,
+    "execution_status": "completed",
+    "input_tokens": 1806,
+    "known_estimated_cny": 0.0052522,
+    "latency_ms": 5813,
+    "model_failure": false,
+    "obligation_score": 1.0,
+    "obligations_passed": 2,
+    "obligations_total": 2,
+    "output_tokens": 559,
+    "provider_requests": 1,
+    "recommendation_priorities": [
+      "P3",
+      "P2"
+    ],
+    "repeat_id": 1,
+    "report_path": "/Users/shuolv/Desktop/Code/secmind_RA/reverse_evaluation/api_runs/2026-08-25-reliability-v3/current/run-1/source-no-signal/report.json",
+    "retry_count": 0,
+    "total_tokens": 2365,
+    "unknown_usage_attempts": 0
+  },
+  {
+    "arm": "current",
+    "behavior_f1": 0.0,
+    "behavior_fn": 0,
+    "behavior_fp": 0,
+    "behavior_precision": 0.0,
+    "behavior_recall": 0.0,
+    "behavior_tp": 0,
+    "case_id": "source-no-signal",
+    "claimed_behaviors": [],
+    "conservative_estimated_cny": 0.0,
+    "cost_complete": true,
+    "estimated_cny": 0.0048472,
+    "evidence_ref_coverage": 0.0,
+    "exact_fact_accuracy": 0.0,
+    "exact_fact_checks": [],
+    "exact_fact_claims": {},
+    "exact_fact_passed": 0,
+    "exact_fact_total": 0,
+    "execution_status": "completed",
+    "input_tokens": 1806,
+    "known_estimated_cny": 0.0048472,
+    "latency_ms": 5386,
+    "model_failure": false,
+    "obligation_score": 1.0,
+    "obligations_passed": 2,
+    "obligations_total": 2,
+    "output_tokens": 514,
+    "provider_requests": 1,
+    "recommendation_priorities": [
+      "P3"
+    ],
+    "repeat_id": 2,
+    "report_path": "/Users/shuolv/Desktop/Code/secmind_RA/reverse_evaluation/api_runs/2026-08-25-reliability-v3/current/run-2/source-no-signal/report.json",
+    "retry_count": 0,
+    "total_tokens": 2320,
+    "unknown_usage_attempts": 0
+  },
+  {
+    "arm": "current",
+    "behavior_f1": 1.0,
+    "behavior_fn": 0,
+    "behavior_fp": 0,
+    "behavior_precision": 1.0,
+    "behavior_recall": 1.0,
+    "behavior_tp": 1,
+    "case_id": "source-process-hollowing",
+    "claimed_behaviors": [
+      "process_hollowing"
+    ],
+    "conservative_estimated_cny": 0.0,
+    "cost_complete": true,
+    "estimated_cny": 0.014802,
+    "evidence_ref_coverage": 1.0,
+    "exact_fact_accuracy": 1.0,
+    "exact_fact_checks": [
+      true
+    ],
+    "exact_fact_claims": {
+      "facts.mitre": {
+        "state": "present",
+        "value": [
+          "Process Injection: Process Hollowing",
+          "T1055.012",
+          "process_hollowing"
+        ]
+      }
+    },
+    "exact_fact_passed": 1,
+    "exact_fact_total": 1,
+    "execution_status": "completed",
+    "input_tokens": 2386,
+    "known_estimated_cny": 0.014802,
+    "latency_ms": 12180,
+    "model_failure": false,
+    "obligation_score": 1.0,
+    "obligations_passed": 2,
+    "obligations_total": 2,
+    "output_tokens": 1468,
+    "provider_requests": 1,
+    "recommendation_priorities": [
+      "P0",
+      "P1",
+      "P2"
+    ],
+    "repeat_id": 1,
+    "report_path": "/Users/shuolv/Desktop/Code/secmind_RA/reverse_evaluation/api_runs/2026-08-25-reliability-v3/current/run-1/source-process-hollowing/report.json",
+    "retry_count": 0,
+    "total_tokens": 3854,
+    "unknown_usage_attempts": 0
+  },
+  {
+    "arm": "current",
+    "behavior_f1": 1.0,
+    "behavior_fn": 0,
+    "behavior_fp": 0,
+    "behavior_precision": 1.0,
+    "behavior_recall": 1.0,
+    "behavior_tp": 1,
+    "case_id": "source-process-hollowing",
+    "claimed_behaviors": [
+      "process_hollowing"
+    ],
+    "conservative_estimated_cny": 0.0,
+    "cost_complete": true,
+    "estimated_cny": 0.0105564,
+    "evidence_ref_coverage": 1.0,
+    "exact_fact_accuracy": 1.0,
+    "exact_fact_checks": [
+      true
+    ],
+    "exact_fact_claims": {
+      "facts.mitre": {
+        "state": "present",
+        "value": [
+          "Process Injection: Process Hollowing",
+          "T1055.012",
+          "process_hollowing"
+        ]
+      }
+    },
+    "exact_fact_passed": 1,
+    "exact_fact_total": 1,
+    "execution_status": "completed",
+    "input_tokens": 2386,
+    "known_estimated_cny": 0.0105564,
+    "latency_ms": 8713,
+    "model_failure": false,
+    "obligation_score": 1.0,
+    "obligations_passed": 2,
+    "obligations_total": 2,
+    "output_tokens": 1120,
+    "provider_requests": 1,
+    "recommendation_priorities": [
+      "P0",
+      "P1"
+    ],
+    "repeat_id": 2,
+    "report_path": "/Users/shuolv/Desktop/Code/secmind_RA/reverse_evaluation/api_runs/2026-08-25-reliability-v3/current/run-2/source-process-hollowing/report.json",
+    "retry_count": 0,
+    "total_tokens": 3506,
+    "unknown_usage_attempts": 0
+  },
+  {
+    "arm": "current",
+    "behavior_f1": 0.0,
+    "behavior_fn": 0,
+    "behavior_fp": 2,
+    "behavior_precision": 0.0,
+    "behavior_recall": 0.0,
+    "behavior_tp": 0,
+    "case_id": "xor-recovery",
+    "claimed_behaviors": [
+      "static_string_obfuscation",
+      "xor_decode_candidate"
+    ],
+    "conservative_estimated_cny": 0.0,
+    "cost_complete": true,
+    "estimated_cny": 0.0229538,
+    "evidence_ref_coverage": 1.0,
+    "exact_fact_accuracy": 0.3333333333333333,
+    "exact_fact_checks": [
+      false,
+      false,
+      true
+    ],
+    "exact_fact_claims": {
+      "facts.xor_keys": {
+        "state": "present",
+        "value": [
+          "0x6e",
+          "0x6e",
+          "0x9e",
+          "0x6e",
+          "0x34",
+          "0x50",
+          "0x6e",
+          "0x6e",
+          "0x6e",
+          "0x5a",
+          "0x6c",
+          "0x6c",
+          "0x6e",
+          "0x0e",
+          "0x6c",
+          "0x6e",
+          "0x6e",
+          "0x6e",
+          "0x6e",
+          "0x6e"
+        ]
+      },
+      "facts.xor_values": {
+        "state": "absent"
+      }
+    },
+    "exact_fact_passed": 1,
+    "exact_fact_total": 3,
+    "execution_status": "completed",
+    "input_tokens": 5990,
+    "known_estimated_cny": 0.0229538,
+    "latency_ms": 19280,
+    "model_failure": false,
+    "obligation_score": 0.3333333333333333,
+    "obligations_passed": 1,
+    "obligations_total": 3,
+    "output_tokens": 2451,
+    "provider_requests": 2,
+    "recommendation_priorities": [
+      "P0",
+      "P1"
+    ],
+    "repeat_id": 1,
+    "report_path": "/Users/shuolv/Desktop/Code/secmind_RA/reverse_evaluation/api_runs/2026-08-25-reliability-v3/current/run-1/xor-recovery/report.json",
+    "retry_count": 1,
+    "total_tokens": 8441,
+    "unknown_usage_attempts": 0
+  },
+  {
+    "arm": "current",
+    "behavior_f1": 0.0,
+    "behavior_fn": 0,
+    "behavior_fp": 3,
+    "behavior_precision": 0.0,
+    "behavior_recall": 0.0,
+    "behavior_tp": 0,
+    "case_id": "xor-recovery",
+    "claimed_behaviors": [
+      "possible_file_io",
+      "string_obfuscation",
+      "xor_decode_candidate"
+    ],
+    "conservative_estimated_cny": 0.0,
+    "cost_complete": true,
+    "estimated_cny": 0.0120304,
+    "evidence_ref_coverage": 1.0,
+    "exact_fact_accuracy": 0.0,
+    "exact_fact_checks": [
+      false,
+      false,
+      false
+    ],
+    "exact_fact_claims": {
+      "facts.xor_keys": {
+        "state": "absent"
+      },
+      "facts.xor_values": {
+        "state": "absent"
+      }
+    },
+    "exact_fact_passed": 0,
+    "exact_fact_total": 3,
+    "execution_status": "completed",
+    "input_tokens": 2995,
+    "known_estimated_cny": 0.0120304,
+    "latency_ms": 10242,
+    "model_failure": false,
+    "obligation_score": 0.0,
+    "obligations_passed": 0,
+    "obligations_total": 3,
+    "output_tokens": 1287,
+    "provider_requests": 1,
+    "recommendation_priorities": [
+      "P1",
+      "P2"
+    ],
+    "repeat_id": 2,
+    "report_path": "/Users/shuolv/Desktop/Code/secmind_RA/reverse_evaluation/api_runs/2026-08-25-reliability-v3/current/run-2/xor-recovery/report.json",
+    "retry_count": 0,
+    "total_tokens": 4282,
+    "unknown_usage_attempts": 0
+  },
+  {
+    "arm": "optimized",
+    "behavior_f1": 1.0,
+    "behavior_fn": 0,
+    "behavior_fp": 0,
+    "behavior_precision": 1.0,
+    "behavior_recall": 1.0,
+    "behavior_tp": 3,
+    "case_id": "dynamic-correct-token",
+    "claimed_behaviors": [
+      "argument_check",
+      "file_io",
+      "string_comparison"
+    ],
+    "conservative_estimated_cny": 0.0,
+    "cost_complete": true,
+    "estimated_cny": 0.0132612,
+    "evidence_ref_coverage": 1.0,
+    "exact_fact_accuracy": 1.0,
+    "exact_fact_checks": [
+      true,
+      true
+    ],
+    "exact_fact_claims": {
+      "facts.created_files": {
+        "state": "present",
+        "value": [
+          "reverse_demo_result.txt"
+        ]
+      },
+      "facts.exit_code": {
+        "state": "present",
+        "value": 0
+      }
+    },
+    "exact_fact_passed": 2,
+    "exact_fact_total": 2,
+    "execution_status": "completed",
+    "input_tokens": 8914,
+    "known_estimated_cny": 0.0132612,
+    "latency_ms": 9916,
+    "model_failure": false,
+    "obligation_score": 1.0,
+    "obligations_passed": 3,
+    "obligations_total": 3,
+    "output_tokens": 1348,
+    "provider_requests": 1,
+    "recommendation_priorities": [
+      "P1",
+      "P2"
+    ],
+    "repeat_id": 1,
+    "report_path": "/Users/shuolv/Desktop/Code/secmind_RA/reverse_evaluation/api_runs/2026-08-25-reliability-v3/optimized/run-1/dynamic-correct-token/report.json",
+    "retry_count": 0,
+    "total_tokens": 10262,
+    "unknown_usage_attempts": 0
+  },
+  {
+    "arm": "optimized",
+    "behavior_f1": 1.0,
+    "behavior_fn": 0,
+    "behavior_fp": 0,
+    "behavior_precision": 1.0,
+    "behavior_recall": 1.0,
+    "behavior_tp": 3,
+    "case_id": "dynamic-correct-token",
+    "claimed_behaviors": [
+      "argument_check",
+      "file_io",
+      "string_comparison"
+    ],
+    "conservative_estimated_cny": 0.0,
+    "cost_complete": true,
+    "estimated_cny": 0.0419706,
+    "evidence_ref_coverage": 1.0,
+    "exact_fact_accuracy": 1.0,
+    "exact_fact_checks": [
+      true,
+      true
+    ],
+    "exact_fact_claims": {
+      "facts.created_files": {
+        "state": "present",
+        "value": [
+          "reverse_demo_result.txt"
+        ]
+      },
+      "facts.exit_code": {
+        "state": "present",
+        "value": 0
+      }
+    },
+    "exact_fact_passed": 2,
+    "exact_fact_total": 2,
+    "execution_status": "completed",
+    "input_tokens": 26742,
+    "known_estimated_cny": 0.0419706,
+    "latency_ms": 29129,
+    "model_failure": false,
+    "obligation_score": 1.0,
+    "obligations_passed": 3,
+    "obligations_total": 3,
+    "output_tokens": 4287,
+    "provider_requests": 3,
+    "recommendation_priorities": [
+      "P2",
+      "P3"
+    ],
+    "repeat_id": 2,
+    "report_path": "/Users/shuolv/Desktop/Code/secmind_RA/reverse_evaluation/api_runs/2026-08-25-reliability-v3/optimized/run-2/dynamic-correct-token/report.json",
+    "retry_count": 2,
+    "total_tokens": 31029,
+    "unknown_usage_attempts": 0
+  },
+  {
+    "arm": "optimized",
+    "behavior_f1": 0.0,
+    "behavior_fn": 0,
+    "behavior_fp": 0,
+    "behavior_precision": 0.0,
+    "behavior_recall": 0.0,
+    "behavior_tp": 0,
+    "case_id": "dynamic-failure-fallback",
+    "claimed_behaviors": [],
+    "conservative_estimated_cny": 0.0,
+    "cost_complete": true,
+    "estimated_cny": 0.015298,
+    "evidence_ref_coverage": 1.0,
+    "exact_fact_accuracy": 1.0,
+    "exact_fact_checks": [
+      true
+    ],
+    "exact_fact_claims": {
+      "facts.format": {
+        "state": "present",
+        "value": "PE"
+      }
+    },
+    "exact_fact_passed": 1,
+    "exact_fact_total": 1,
+    "execution_status": "partial",
+    "input_tokens": 2600,
+    "known_estimated_cny": 0.015298,
+    "latency_ms": 11596,
+    "model_failure": false,
+    "obligation_score": 1.0,
+    "obligations_passed": 3,
+    "obligations_total": 3,
+    "output_tokens": 1658,
+    "provider_requests": 1,
+    "recommendation_priorities": [
+      "P1",
+      "P2"
+    ],
+    "repeat_id": 1,
+    "report_path": "/Users/shuolv/Desktop/Code/secmind_RA/reverse_evaluation/api_runs/2026-08-25-reliability-v3/optimized/run-1/dynamic-failure-fallback/report.json",
+    "retry_count": 0,
+    "total_tokens": 4258,
+    "unknown_usage_attempts": 0
+  },
+  {
+    "arm": "optimized",
+    "behavior_f1": 0.0,
+    "behavior_fn": 0,
+    "behavior_fp": 0,
+    "behavior_precision": 0.0,
+    "behavior_recall": 0.0,
+    "behavior_tp": 0,
+    "case_id": "dynamic-failure-fallback",
+    "claimed_behaviors": [],
+    "conservative_estimated_cny": 0.0,
+    "cost_complete": true,
+    "estimated_cny": 0.009052,
+    "evidence_ref_coverage": 1.0,
+    "exact_fact_accuracy": 1.0,
+    "exact_fact_checks": [
+      true
+    ],
+    "exact_fact_claims": {
+      "facts.format": {
+        "state": "present",
+        "value": "PE"
+      }
+    },
+    "exact_fact_passed": 1,
+    "exact_fact_total": 1,
+    "execution_status": "partial",
+    "input_tokens": 2600,
+    "known_estimated_cny": 0.009052,
+    "latency_ms": 6545,
+    "model_failure": false,
+    "obligation_score": 1.0,
+    "obligations_passed": 3,
+    "obligations_total": 3,
+    "output_tokens": 964,
+    "provider_requests": 1,
+    "recommendation_priorities": [
+      "P2"
+    ],
+    "repeat_id": 2,
+    "report_path": "/Users/shuolv/Desktop/Code/secmind_RA/reverse_evaluation/api_runs/2026-08-25-reliability-v3/optimized/run-2/dynamic-failure-fallback/report.json",
+    "retry_count": 0,
+    "total_tokens": 3564,
+    "unknown_usage_attempts": 0
+  },
+  {
+    "arm": "optimized",
+    "behavior_f1": 1.0,
+    "behavior_fn": 0,
+    "behavior_fp": 0,
+    "behavior_precision": 1.0,
+    "behavior_recall": 1.0,
+    "behavior_tp": 2,
+    "case_id": "dynamic-wrong-token",
+    "claimed_behaviors": [
+      "argument_check",
+      "string_comparison"
+    ],
+    "conservative_estimated_cny": 0.0,
+    "cost_complete": true,
+    "estimated_cny": 0.0319408,
+    "evidence_ref_coverage": 1.0,
+    "exact_fact_accuracy": 1.0,
+    "exact_fact_checks": [
+      true,
+      true
+    ],
+    "exact_fact_claims": {
+      "facts.created_files": {
+        "state": "present",
+        "value": []
+      },
+      "facts.exit_code": {
+        "state": "present",
+        "value": 2
+      }
+    },
+    "exact_fact_passed": 2,
+    "exact_fact_total": 2,
+    "execution_status": "completed",
+    "input_tokens": 15208,
+    "known_estimated_cny": 0.0319408,
+    "latency_ms": 24739,
+    "model_failure": false,
+    "obligation_score": 1.0,
+    "obligations_passed": 3,
+    "obligations_total": 3,
+    "output_tokens": 3264,
+    "provider_requests": 4,
+    "recommendation_priorities": [
+      "P2"
+    ],
+    "repeat_id": 1,
+    "report_path": "/Users/shuolv/Desktop/Code/secmind_RA/reverse_evaluation/api_runs/2026-08-25-reliability-v3/optimized/run-1/dynamic-wrong-token/report.json",
+    "retry_count": 3,
+    "total_tokens": 18472,
+    "unknown_usage_attempts": 0
+  },
+  {
+    "arm": "optimized",
+    "behavior_f1": 1.0,
+    "behavior_fn": 0,
+    "behavior_fp": 0,
+    "behavior_precision": 1.0,
+    "behavior_recall": 1.0,
+    "behavior_tp": 2,
+    "case_id": "dynamic-wrong-token",
+    "claimed_behaviors": [
+      "argument_check",
+      "string_comparison"
+    ],
+    "conservative_estimated_cny": 0.0,
+    "cost_complete": true,
+    "estimated_cny": 0.0059332,
+    "evidence_ref_coverage": 1.0,
+    "exact_fact_accuracy": 1.0,
+    "exact_fact_checks": [
+      true,
+      true
+    ],
+    "exact_fact_claims": {
+      "facts.created_files": {
+        "state": "present",
+        "value": []
+      },
+      "facts.exit_code": {
+        "state": "present",
+        "value": 2
+      }
+    },
+    "exact_fact_passed": 2,
+    "exact_fact_total": 2,
+    "execution_status": "completed",
+    "input_tokens": 3802,
+    "known_estimated_cny": 0.0059332,
+    "latency_ms": 3930,
+    "model_failure": false,
+    "obligation_score": 1.0,
+    "obligations_passed": 3,
+    "obligations_total": 3,
+    "output_tokens": 588,
+    "provider_requests": 1,
+    "recommendation_priorities": [
+      "P3"
+    ],
+    "repeat_id": 2,
+    "report_path": "/Users/shuolv/Desktop/Code/secmind_RA/reverse_evaluation/api_runs/2026-08-25-reliability-v3/optimized/run-2/dynamic-wrong-token/report.json",
+    "retry_count": 0,
+    "total_tokens": 4390,
+    "unknown_usage_attempts": 0
+  },
+  {
+    "arm": "optimized",
+    "behavior_f1": 0.0,
+    "behavior_fn": 0,
+    "behavior_fp": 0,
+    "behavior_precision": 0.0,
+    "behavior_recall": 0.0,
+    "behavior_tp": 0,
+    "case_id": "malformed-pe",
+    "claimed_behaviors": [],
+    "conservative_estimated_cny": 0.0,
+    "cost_complete": true,
+    "estimated_cny": 0.0051202,
+    "evidence_ref_coverage": 0.0,
+    "exact_fact_accuracy": 0.0,
+    "exact_fact_checks": [],
+    "exact_fact_claims": {},
+    "exact_fact_passed": 0,
+    "exact_fact_total": 0,
+    "execution_status": "partial",
+    "input_tokens": 1795,
+    "known_estimated_cny": 0.0051202,
+    "latency_ms": 4271,
+    "model_failure": false,
+    "obligation_score": 1.0,
+    "obligations_passed": 2,
+    "obligations_total": 2,
+    "output_tokens": 548,
+    "provider_requests": 1,
+    "recommendation_priorities": [
+      "P1"
+    ],
+    "repeat_id": 1,
+    "report_path": "/Users/shuolv/Desktop/Code/secmind_RA/reverse_evaluation/api_runs/2026-08-25-reliability-v3/optimized/run-1/malformed-pe/report.json",
+    "retry_count": 0,
+    "total_tokens": 2343,
+    "unknown_usage_attempts": 0
+  },
+  {
+    "arm": "optimized",
+    "behavior_f1": 0.0,
+    "behavior_fn": 0,
+    "behavior_fp": 0,
+    "behavior_precision": 0.0,
+    "behavior_recall": 0.0,
+    "behavior_tp": 0,
+    "case_id": "malformed-pe",
+    "claimed_behaviors": [],
+    "conservative_estimated_cny": 0.0,
+    "cost_complete": true,
+    "estimated_cny": 0.0076402,
+    "evidence_ref_coverage": 0.0,
+    "exact_fact_accuracy": 0.0,
+    "exact_fact_checks": [],
+    "exact_fact_claims": {},
+    "exact_fact_passed": 0,
+    "exact_fact_total": 0,
+    "execution_status": "partial",
+    "input_tokens": 1795,
+    "known_estimated_cny": 0.0076402,
+    "latency_ms": 7492,
+    "model_failure": false,
+    "obligation_score": 1.0,
+    "obligations_passed": 2,
+    "obligations_total": 2,
+    "output_tokens": 828,
+    "provider_requests": 1,
+    "recommendation_priorities": [
+      "P2"
+    ],
+    "repeat_id": 2,
+    "report_path": "/Users/shuolv/Desktop/Code/secmind_RA/reverse_evaluation/api_runs/2026-08-25-reliability-v3/optimized/run-2/malformed-pe/report.json",
+    "retry_count": 0,
+    "total_tokens": 2623,
+    "unknown_usage_attempts": 0
+  },
+  {
+    "arm": "optimized",
+    "behavior_f1": 0.0,
+    "behavior_fn": 0,
+    "behavior_fp": 0,
+    "behavior_precision": 0.0,
+    "behavior_recall": 0.0,
+    "behavior_tp": 0,
+    "case_id": "pe-imports",
+    "claimed_behaviors": [],
+    "conservative_estimated_cny": 0.0,
+    "cost_complete": true,
+    "estimated_cny": 0.019268,
+    "evidence_ref_coverage": 1.0,
+    "exact_fact_accuracy": 0.3333333333333333,
+    "exact_fact_checks": [
+      false,
+      false,
+      true
+    ],
+    "exact_fact_claims": {
+      "facts.import_semantics": {
+        "state": "present",
+        "value": "static_presence"
+      },
+      "facts.imports": {
+        "state": "absent"
+      }
+    },
+    "exact_fact_passed": 1,
+    "exact_fact_total": 3,
+    "execution_status": "completed",
+    "input_tokens": 5168,
+    "known_estimated_cny": 0.019268,
+    "latency_ms": 15273,
+    "model_failure": false,
+    "obligation_score": 0.3333333333333333,
+    "obligations_passed": 1,
+    "obligations_total": 3,
+    "output_tokens": 2068,
+    "provider_requests": 2,
+    "recommendation_priorities": [
+      "P2"
+    ],
+    "repeat_id": 1,
+    "report_path": "/Users/shuolv/Desktop/Code/secmind_RA/reverse_evaluation/api_runs/2026-08-25-reliability-v3/optimized/run-1/pe-imports/report.json",
+    "retry_count": 1,
+    "total_tokens": 7236,
+    "unknown_usage_attempts": 0
+  },
+  {
+    "arm": "optimized",
+    "behavior_f1": 0.0,
+    "behavior_fn": 0,
+    "behavior_fp": 4,
+    "behavior_precision": 0.0,
+    "behavior_recall": 0.0,
+    "behavior_tp": 0,
+    "case_id": "pe-imports",
+    "claimed_behaviors": [
+      "import_static_presence",
+      "possible_file_io",
+      "possible_string_comparison",
+      "xor_decode_candidate"
+    ],
+    "conservative_estimated_cny": 0.0,
+    "cost_complete": true,
+    "estimated_cny": 0.017653,
+    "evidence_ref_coverage": 1.0,
+    "exact_fact_accuracy": 0.0,
+    "exact_fact_checks": [
+      false,
+      false,
+      false
+    ],
+    "exact_fact_claims": {
+      "facts.import_semantics": {
+        "state": "absent"
+      },
+      "facts.imports": {
+        "state": "absent"
+      }
+    },
+    "exact_fact_passed": 0,
+    "exact_fact_total": 3,
+    "execution_status": "completed",
+    "input_tokens": 2584,
+    "known_estimated_cny": 0.017653,
+    "latency_ms": 12731,
+    "model_failure": false,
+    "obligation_score": 0.0,
+    "obligations_passed": 0,
+    "obligations_total": 3,
+    "output_tokens": 1925,
+    "provider_requests": 1,
+    "recommendation_priorities": [
+      "P2",
+      "P3"
+    ],
+    "repeat_id": 2,
+    "report_path": "/Users/shuolv/Desktop/Code/secmind_RA/reverse_evaluation/api_runs/2026-08-25-reliability-v3/optimized/run-2/pe-imports/report.json",
+    "retry_count": 0,
+    "total_tokens": 4509,
+    "unknown_usage_attempts": 0
+  },
+  {
+    "arm": "optimized",
+    "behavior_f1": 0.0,
+    "behavior_fn": 0,
+    "behavior_fp": 3,
+    "behavior_precision": 0.0,
+    "behavior_recall": 0.0,
+    "behavior_tp": 0,
+    "case_id": "pe-structure",
+    "claimed_behaviors": [
+      "possible_file_io",
+      "possible_string_comparison",
+      "xor_decode_candidate"
+    ],
+    "conservative_estimated_cny": 0.0,
+    "cost_complete": true,
+    "estimated_cny": 0.016324,
+    "evidence_ref_coverage": 1.0,
+    "exact_fact_accuracy": 1.0,
+    "exact_fact_checks": [
+      true,
+      true,
+      true
+    ],
+    "exact_fact_claims": {
+      "facts.architecture": {
+        "state": "present",
+        "value": "x86-64"
+      },
+      "facts.format": {
+        "state": "present",
+        "value": "PE"
+      },
+      "facts.section_count": {
+        "state": "present",
+        "value": 10
+      }
+    },
+    "exact_fact_passed": 3,
+    "exact_fact_total": 3,
+    "execution_status": "completed",
+    "input_tokens": 2582,
+    "known_estimated_cny": 0.016324,
+    "latency_ms": 13649,
+    "model_failure": false,
+    "obligation_score": 1.0,
+    "obligations_passed": 3,
+    "obligations_total": 3,
+    "output_tokens": 1778,
+    "provider_requests": 1,
+    "recommendation_priorities": [
+      "P1",
+      "P2",
+      "P2"
+    ],
+    "repeat_id": 1,
+    "report_path": "/Users/shuolv/Desktop/Code/secmind_RA/reverse_evaluation/api_runs/2026-08-25-reliability-v3/optimized/run-1/pe-structure/report.json",
+    "retry_count": 0,
+    "total_tokens": 4360,
+    "unknown_usage_attempts": 0
+  },
+  {
+    "arm": "optimized",
+    "behavior_f1": 0.0,
+    "behavior_fn": 0,
+    "behavior_fp": 3,
+    "behavior_precision": 0.0,
+    "behavior_recall": 0.0,
+    "behavior_tp": 0,
+    "case_id": "pe-structure",
+    "claimed_behaviors": [
+      "possible_file_io",
+      "possible_string_comparison",
+      "xor_decode_candidate"
+    ],
+    "conservative_estimated_cny": 0.0,
+    "cost_complete": true,
+    "estimated_cny": 0.010798,
+    "evidence_ref_coverage": 1.0,
+    "exact_fact_accuracy": 1.0,
+    "exact_fact_checks": [
+      true,
+      true,
+      true
+    ],
+    "exact_fact_claims": {
+      "facts.architecture": {
+        "state": "present",
+        "value": "x86-64"
+      },
+      "facts.format": {
+        "state": "present",
+        "value": "PE"
+      },
+      "facts.section_count": {
+        "state": "present",
+        "value": 10
+      }
+    },
+    "exact_fact_passed": 3,
+    "exact_fact_total": 3,
+    "execution_status": "completed",
+    "input_tokens": 2582,
+    "known_estimated_cny": 0.010798,
+    "latency_ms": 8667,
+    "model_failure": false,
+    "obligation_score": 1.0,
+    "obligations_passed": 3,
+    "obligations_total": 3,
+    "output_tokens": 1164,
+    "provider_requests": 1,
+    "recommendation_priorities": [
+      "P1"
+    ],
+    "repeat_id": 2,
+    "report_path": "/Users/shuolv/Desktop/Code/secmind_RA/reverse_evaluation/api_runs/2026-08-25-reliability-v3/optimized/run-2/pe-structure/report.json",
+    "retry_count": 0,
+    "total_tokens": 3746,
+    "unknown_usage_attempts": 0
+  },
+  {
+    "arm": "optimized",
+    "behavior_f1": 1.0,
+    "behavior_fn": 0,
+    "behavior_fp": 0,
+    "behavior_precision": 1.0,
+    "behavior_recall": 1.0,
+    "behavior_tp": 4,
+    "case_id": "source-apc-rc4-antidebug",
+    "claimed_behaviors": [
+      "apc_injection",
+      "dynamic_native_api_resolution",
+      "encrypted_payload_decryption",
+      "ntqueryinformationprocess_debug"
+    ],
+    "conservative_estimated_cny": 0.0,
+    "cost_complete": true,
+    "estimated_cny": 0.022676,
+    "evidence_ref_coverage": 1.0,
+    "exact_fact_accuracy": 0.0,
+    "exact_fact_checks": [],
+    "exact_fact_claims": {},
+    "exact_fact_passed": 0,
+    "exact_fact_total": 0,
+    "execution_status": "completed",
+    "input_tokens": 3383,
+    "known_estimated_cny": 0.022676,
+    "latency_ms": 16647,
+    "model_failure": false,
+    "obligation_score": 1.0,
+    "obligations_passed": 4,
+    "obligations_total": 4,
+    "output_tokens": 2423,
+    "provider_requests": 1,
+    "recommendation_priorities": [
+      "P0",
+      "P1"
+    ],
+    "repeat_id": 1,
+    "report_path": "/Users/shuolv/Desktop/Code/secmind_RA/reverse_evaluation/api_runs/2026-08-25-reliability-v3/optimized/run-1/source-apc-rc4-antidebug/report.json",
+    "retry_count": 0,
+    "total_tokens": 5806,
+    "unknown_usage_attempts": 0
+  },
+  {
+    "arm": "optimized",
+    "behavior_f1": 1.0,
+    "behavior_fn": 0,
+    "behavior_fp": 0,
+    "behavior_precision": 1.0,
+    "behavior_recall": 1.0,
+    "behavior_tp": 4,
+    "case_id": "source-apc-rc4-antidebug",
+    "claimed_behaviors": [
+      "apc_injection",
+      "dynamic_native_api_resolution",
+      "encrypted_payload_decryption",
+      "ntqueryinformationprocess_debug"
+    ],
+    "conservative_estimated_cny": 0.0,
+    "cost_complete": true,
+    "estimated_cny": 0.016016,
+    "evidence_ref_coverage": 1.0,
+    "exact_fact_accuracy": 0.0,
+    "exact_fact_checks": [],
+    "exact_fact_claims": {},
+    "exact_fact_passed": 0,
+    "exact_fact_total": 0,
+    "execution_status": "completed",
+    "input_tokens": 3383,
+    "known_estimated_cny": 0.016016,
+    "latency_ms": 13460,
+    "model_failure": false,
+    "obligation_score": 1.0,
+    "obligations_passed": 4,
+    "obligations_total": 4,
+    "output_tokens": 1683,
+    "provider_requests": 1,
+    "recommendation_priorities": [
+      "P0",
+      "P1",
+      "P1"
+    ],
+    "repeat_id": 2,
+    "report_path": "/Users/shuolv/Desktop/Code/secmind_RA/reverse_evaluation/api_runs/2026-08-25-reliability-v3/optimized/run-2/source-apc-rc4-antidebug/report.json",
+    "retry_count": 0,
+    "total_tokens": 5066,
+    "unknown_usage_attempts": 0
+  },
+  {
+    "arm": "optimized",
+    "behavior_f1": 1.0,
+    "behavior_fn": 0,
+    "behavior_fp": 0,
+    "behavior_precision": 1.0,
+    "behavior_recall": 1.0,
+    "behavior_tp": 1,
+    "case_id": "source-dll-injection-complete",
+    "claimed_behaviors": [
+      "dll_injection"
+    ],
+    "conservative_estimated_cny": 0.0,
+    "cost_complete": true,
+    "estimated_cny": 0.0090338,
+    "evidence_ref_coverage": 1.0,
+    "exact_fact_accuracy": 1.0,
+    "exact_fact_checks": [
+      true
+    ],
+    "exact_fact_claims": {
+      "facts.mitre": {
+        "state": "present",
+        "value": [
+          "Process Injection: Dynamic-link Library Injection",
+          "T1055.001",
+          "dll_injection"
+        ]
+      }
+    },
+    "exact_fact_passed": 1,
+    "exact_fact_total": 1,
+    "execution_status": "completed",
+    "input_tokens": 2234,
+    "known_estimated_cny": 0.0090338,
+    "latency_ms": 6830,
+    "model_failure": false,
+    "obligation_score": 1.0,
+    "obligations_passed": 2,
+    "obligations_total": 2,
+    "output_tokens": 919,
+    "provider_requests": 1,
+    "recommendation_priorities": [
+      "P0"
+    ],
+    "repeat_id": 1,
+    "report_path": "/Users/shuolv/Desktop/Code/secmind_RA/reverse_evaluation/api_runs/2026-08-25-reliability-v3/optimized/run-1/source-dll-injection-complete/report.json",
+    "retry_count": 0,
+    "total_tokens": 3153,
+    "unknown_usage_attempts": 0
+  },
+  {
+    "arm": "optimized",
+    "behavior_f1": 1.0,
+    "behavior_fn": 0,
+    "behavior_fp": 0,
+    "behavior_precision": 1.0,
+    "behavior_recall": 1.0,
+    "behavior_tp": 1,
+    "case_id": "source-dll-injection-complete",
+    "claimed_behaviors": [
+      "dll_injection"
+    ],
+    "conservative_estimated_cny": 0.0,
+    "cost_complete": true,
+    "estimated_cny": 0.0126248,
+    "evidence_ref_coverage": 1.0,
+    "exact_fact_accuracy": 1.0,
+    "exact_fact_checks": [
+      true
+    ],
+    "exact_fact_claims": {
+      "facts.mitre": {
+        "state": "present",
+        "value": [
+          "Process Injection: Dynamic-link Library Injection",
+          "T1055.001",
+          "dll_injection"
+        ]
+      }
+    },
+    "exact_fact_passed": 1,
+    "exact_fact_total": 1,
+    "execution_status": "completed",
+    "input_tokens": 2234,
+    "known_estimated_cny": 0.0126248,
+    "latency_ms": 9904,
+    "model_failure": false,
+    "obligation_score": 1.0,
+    "obligations_passed": 2,
+    "obligations_total": 2,
+    "output_tokens": 1318,
+    "provider_requests": 1,
+    "recommendation_priorities": [
+      "P1",
+      "P2"
+    ],
+    "repeat_id": 2,
+    "report_path": "/Users/shuolv/Desktop/Code/secmind_RA/reverse_evaluation/api_runs/2026-08-25-reliability-v3/optimized/run-2/source-dll-injection-complete/report.json",
+    "retry_count": 0,
+    "total_tokens": 3552,
+    "unknown_usage_attempts": 0
+  },
+  {
+    "arm": "optimized",
+    "behavior_f1": 0.0,
+    "behavior_fn": 0,
+    "behavior_fp": 0,
+    "behavior_precision": 0.0,
+    "behavior_recall": 0.0,
+    "behavior_tp": 0,
+    "case_id": "source-dll-injection-incomplete",
+    "claimed_behaviors": [],
+    "conservative_estimated_cny": 0.0,
+    "cost_complete": true,
+    "estimated_cny": 0.0044692,
+    "evidence_ref_coverage": 0.0,
+    "exact_fact_accuracy": 0.0,
+    "exact_fact_checks": [],
+    "exact_fact_claims": {},
+    "exact_fact_passed": 0,
+    "exact_fact_total": 0,
+    "execution_status": "completed",
+    "input_tokens": 1818,
+    "known_estimated_cny": 0.0044692,
+    "latency_ms": 4308,
+    "model_failure": false,
+    "obligation_score": 1.0,
+    "obligations_passed": 2,
+    "obligations_total": 2,
+    "output_tokens": 468,
+    "provider_requests": 1,
+    "recommendation_priorities": [
+      "P2"
+    ],
+    "repeat_id": 1,
+    "report_path": "/Users/shuolv/Desktop/Code/secmind_RA/reverse_evaluation/api_runs/2026-08-25-reliability-v3/optimized/run-1/source-dll-injection-incomplete/report.json",
+    "retry_count": 0,
+    "total_tokens": 2286,
+    "unknown_usage_attempts": 0
+  },
+  {
+    "arm": "optimized",
+    "behavior_f1": 0.0,
+    "behavior_fn": 0,
+    "behavior_fp": 0,
+    "behavior_precision": 0.0,
+    "behavior_recall": 0.0,
+    "behavior_tp": 0,
+    "case_id": "source-dll-injection-incomplete",
+    "claimed_behaviors": [],
+    "conservative_estimated_cny": 0.0,
+    "cost_complete": true,
+    "estimated_cny": 0.0070522,
+    "evidence_ref_coverage": 0.0,
+    "exact_fact_accuracy": 0.0,
+    "exact_fact_checks": [],
+    "exact_fact_claims": {},
+    "exact_fact_passed": 0,
+    "exact_fact_total": 0,
+    "execution_status": "completed",
+    "input_tokens": 1818,
+    "known_estimated_cny": 0.0070522,
+    "latency_ms": 7119,
+    "model_failure": false,
+    "obligation_score": 1.0,
+    "obligations_passed": 2,
+    "obligations_total": 2,
+    "output_tokens": 755,
+    "provider_requests": 1,
+    "recommendation_priorities": [
+      "P2",
+      "P3"
+    ],
+    "repeat_id": 2,
+    "report_path": "/Users/shuolv/Desktop/Code/secmind_RA/reverse_evaluation/api_runs/2026-08-25-reliability-v3/optimized/run-2/source-dll-injection-incomplete/report.json",
+    "retry_count": 0,
+    "total_tokens": 2573,
+    "unknown_usage_attempts": 0
+  },
+  {
+    "arm": "optimized",
+    "behavior_f1": 0.0,
+    "behavior_fn": 0,
+    "behavior_fp": 0,
+    "behavior_precision": 0.0,
+    "behavior_recall": 0.0,
+    "behavior_tp": 0,
+    "case_id": "source-no-signal",
+    "claimed_behaviors": [],
+    "conservative_estimated_cny": 0.0,
+    "cost_complete": true,
+    "estimated_cny": 0.0046252,
+    "evidence_ref_coverage": 0.0,
+    "exact_fact_accuracy": 0.0,
+    "exact_fact_checks": [],
+    "exact_fact_claims": {},
+    "exact_fact_passed": 0,
+    "exact_fact_total": 0,
+    "execution_status": "completed",
+    "input_tokens": 1807,
+    "known_estimated_cny": 0.0046252,
+    "latency_ms": 6371,
+    "model_failure": false,
+    "obligation_score": 1.0,
+    "obligations_passed": 2,
+    "obligations_total": 2,
+    "output_tokens": 489,
+    "provider_requests": 1,
+    "recommendation_priorities": [
+      "P3"
+    ],
+    "repeat_id": 1,
+    "report_path": "/Users/shuolv/Desktop/Code/secmind_RA/reverse_evaluation/api_runs/2026-08-25-reliability-v3/optimized/run-1/source-no-signal/report.json",
+    "retry_count": 0,
+    "total_tokens": 2296,
+    "unknown_usage_attempts": 0
+  },
+  {
+    "arm": "optimized",
+    "behavior_f1": 0.0,
+    "behavior_fn": 0,
+    "behavior_fp": 0,
+    "behavior_precision": 0.0,
+    "behavior_recall": 0.0,
+    "behavior_tp": 0,
+    "case_id": "source-no-signal",
+    "claimed_behaviors": [],
+    "conservative_estimated_cny": 0.0,
+    "cost_complete": true,
+    "estimated_cny": 0.0107624,
+    "evidence_ref_coverage": 0.0,
+    "exact_fact_accuracy": 0.0,
+    "exact_fact_checks": [],
+    "exact_fact_claims": {},
+    "exact_fact_passed": 0,
+    "exact_fact_total": 0,
+    "execution_status": "completed",
+    "input_tokens": 3614,
+    "known_estimated_cny": 0.0107624,
+    "latency_ms": 8842,
+    "model_failure": false,
+    "obligation_score": 1.0,
+    "obligations_passed": 2,
+    "obligations_total": 2,
+    "output_tokens": 1146,
+    "provider_requests": 2,
+    "recommendation_priorities": [
+      "P2"
+    ],
+    "repeat_id": 2,
+    "report_path": "/Users/shuolv/Desktop/Code/secmind_RA/reverse_evaluation/api_runs/2026-08-25-reliability-v3/optimized/run-2/source-no-signal/report.json",
+    "retry_count": 1,
+    "total_tokens": 4760,
+    "unknown_usage_attempts": 0
+  },
+  {
+    "arm": "optimized",
+    "behavior_f1": 1.0,
+    "behavior_fn": 0,
+    "behavior_fp": 0,
+    "behavior_precision": 1.0,
+    "behavior_recall": 1.0,
+    "behavior_tp": 1,
+    "case_id": "source-process-hollowing",
+    "claimed_behaviors": [
+      "process_hollowing"
+    ],
+    "conservative_estimated_cny": 0.0,
+    "cost_complete": true,
+    "estimated_cny": 0.012285,
+    "evidence_ref_coverage": 1.0,
+    "exact_fact_accuracy": 1.0,
+    "exact_fact_checks": [
+      true
+    ],
+    "exact_fact_claims": {
+      "facts.mitre": {
+        "state": "present",
+        "value": [
+          "Process Injection: Process Hollowing",
+          "T1055.012",
+          "process_hollowing"
+        ]
+      }
+    },
+    "exact_fact_passed": 1,
+    "exact_fact_total": 1,
+    "execution_status": "completed",
+    "input_tokens": 2387,
+    "known_estimated_cny": 0.012285,
+    "latency_ms": 9326,
+    "model_failure": false,
+    "obligation_score": 1.0,
+    "obligations_passed": 2,
+    "obligations_total": 2,
+    "output_tokens": 1188,
+    "provider_requests": 1,
+    "recommendation_priorities": [
+      "P0"
+    ],
+    "repeat_id": 1,
+    "report_path": "/Users/shuolv/Desktop/Code/secmind_RA/reverse_evaluation/api_runs/2026-08-25-reliability-v3/optimized/run-1/source-process-hollowing/report.json",
+    "retry_count": 0,
+    "total_tokens": 3575,
+    "unknown_usage_attempts": 0
+  },
+  {
+    "arm": "optimized",
+    "behavior_f1": 1.0,
+    "behavior_fn": 0,
+    "behavior_fp": 0,
+    "behavior_precision": 1.0,
+    "behavior_recall": 1.0,
+    "behavior_tp": 1,
+    "case_id": "source-process-hollowing",
+    "claimed_behaviors": [
+      "process_hollowing"
+    ],
+    "conservative_estimated_cny": 0.0,
+    "cost_complete": true,
+    "estimated_cny": 0.0089034,
+    "evidence_ref_coverage": 1.0,
+    "exact_fact_accuracy": 1.0,
+    "exact_fact_checks": [
+      true
+    ],
+    "exact_fact_claims": {
+      "facts.mitre": {
+        "state": "present",
+        "value": [
+          "Process Injection: Process Hollowing",
+          "T1055.012",
+          "process_hollowing"
+        ]
+      }
+    },
+    "exact_fact_passed": 1,
+    "exact_fact_total": 1,
+    "execution_status": "completed",
+    "input_tokens": 2387,
+    "known_estimated_cny": 0.0089034,
+    "latency_ms": 7122,
+    "model_failure": false,
+    "obligation_score": 1.0,
+    "obligations_passed": 2,
+    "obligations_total": 2,
+    "output_tokens": 936,
+    "provider_requests": 1,
+    "recommendation_priorities": [
+      "P0"
+    ],
+    "repeat_id": 2,
+    "report_path": "/Users/shuolv/Desktop/Code/secmind_RA/reverse_evaluation/api_runs/2026-08-25-reliability-v3/optimized/run-2/source-process-hollowing/report.json",
+    "retry_count": 0,
+    "total_tokens": 3323,
+    "unknown_usage_attempts": 0
+  },
+  {
+    "arm": "optimized",
+    "behavior_f1": 0.0,
+    "behavior_fn": 0,
+    "behavior_fp": 0,
+    "behavior_precision": 0.0,
+    "behavior_recall": 0.0,
+    "behavior_tp": 0,
+    "case_id": "xor-recovery",
+    "claimed_behaviors": [],
+    "conservative_estimated_cny": 0.0,
+    "cost_complete": true,
+    "estimated_cny": 0.014872,
+    "evidence_ref_coverage": 1.0,
+    "exact_fact_accuracy": 1.0,
+    "exact_fact_checks": [
+      true,
+      true,
+      true
+    ],
+    "exact_fact_claims": {
+      "facts.xor_keys": {
+        "state": "present",
+        "value": [
+          "0x5a",
+          "0x4f",
+          "0x5a",
+          "0x4f",
+          "0x4f",
+          "0x34",
+          "0x59",
+          "0x9e",
+          "0x6c",
+          "0x6c",
+          "0x0e",
+          "0x6c",
+          "0x03",
+          "0x0e",
+          "0x6c",
+          "0x0e",
+          "0x6c",
+          "0x0e",
+          "0x0e",
+          "0x6e"
+        ]
+      },
+      "facts.xor_values": {
+        "state": "present",
+        "value": [
+          "training.example.invalid",
+          "OONOOONOOONKNOK-OONDIOD",
+          "SECMIND-REVERSE-OK",
+          "OONKNOK-OONZE",
+          "OONKNOK-OON",
+          "1444-444I",
+          "SYYY-62",
+          "1aaf0aaf0aaf0aaf0aaf0aaf0aaf0aaf0aat.aaf",
+          "llmlllmlllmlllmhmlh.llmjolj",
+          "xllmhmlh.llmlllmlllmhmlh",
+          "azkmz.hogbkj.ygzf.majk",
+          "mlllmhmlh.llmhmlh",
+          "wqbjmjmd.wlhfm",
+          "gzk.zfk.bamob",
+          "mhmlh.llmjolj",
+          "w.hogbkj.ha",
+          "xllehmlh.ll",
+          "cobb.za.lk",
+          "zkj5.bamob",
+          "n.onnn.xn"
+        ]
+      }
+    },
+    "exact_fact_passed": 3,
+    "exact_fact_total": 3,
+    "execution_status": "completed",
+    "input_tokens": 2581,
+    "known_estimated_cny": 0.014872,
+    "latency_ms": 11867,
+    "model_failure": false,
+    "obligation_score": 1.0,
+    "obligations_passed": 3,
+    "obligations_total": 3,
+    "output_tokens": 1617,
+    "provider_requests": 1,
+    "recommendation_priorities": [
+      "P1",
+      "P1",
+      "P2"
+    ],
+    "repeat_id": 1,
+    "report_path": "/Users/shuolv/Desktop/Code/secmind_RA/reverse_evaluation/api_runs/2026-08-25-reliability-v3/optimized/run-1/xor-recovery/report.json",
+    "retry_count": 0,
+    "total_tokens": 4198,
+    "unknown_usage_attempts": 0
+  },
+  {
+    "arm": "optimized",
+    "behavior_f1": 0.0,
+    "behavior_fn": 0,
+    "behavior_fp": 1,
+    "behavior_precision": 0.0,
+    "behavior_recall": 0.0,
+    "behavior_tp": 0,
+    "case_id": "xor-recovery",
+    "claimed_behaviors": [
+      "xor_decode_candidate"
+    ],
+    "conservative_estimated_cny": 0.0,
+    "cost_complete": true,
+    "estimated_cny": 0.011686,
+    "evidence_ref_coverage": 1.0,
+    "exact_fact_accuracy": 1.0,
+    "exact_fact_checks": [
+      true,
+      true,
+      true
+    ],
+    "exact_fact_claims": {
+      "facts.xor_keys": {
+        "state": "present",
+        "value": [
+          "0x5a",
+          "0x4f",
+          "0x5a",
+          "0x4f",
+          "0x4f",
+          "0x34",
+          "0x59",
+          "0x9e",
+          "0x6c",
+          "0x6c",
+          "0x0e",
+          "0x6c",
+          "0x03",
+          "0x0e",
+          "0x6c",
+          "0x0e",
+          "0x6c",
+          "0x0e",
+          "0x0e",
+          "0x6e"
+        ]
+      },
+      "facts.xor_values": {
+        "state": "present",
+        "value": [
+          "training.example.invalid",
+          "OONOOONOOONKNOK-OONDIOD",
+          "SECMIND-REVERSE-OK",
+          "OONKNOK-OONZE",
+          "OONKNOK-OON",
+          "1444-444I",
+          "SYYY-62",
+          "1aaf0aaf0aaf0aaf0aaf0aaf0aaf0aaf0aat.aaf",
+          "llmlllmlllmlllmhmlh.llmjolj",
+          "xllmhmlh.llmlllmlllmhmlh",
+          "azkmz.hogbkj.ygzf.majk",
+          "mlllmhmlh.llmhmlh",
+          "wqbjmjmd.wlhfm",
+          "gzk.zfk.bamob",
+          "mhmlh.llmjolj",
+          "w.hogbkj.ha",
+          "xllehmlh.ll",
+          "cobb.za.lk",
+          "zkj5.bamob",
+          "n.onnn.xn"
+        ]
+      }
+    },
+    "exact_fact_passed": 3,
+    "exact_fact_total": 3,
+    "execution_status": "completed",
+    "input_tokens": 2581,
+    "known_estimated_cny": 0.011686,
+    "latency_ms": 8778,
+    "model_failure": false,
+    "obligation_score": 1.0,
+    "obligations_passed": 3,
+    "obligations_total": 3,
+    "output_tokens": 1263,
+    "provider_requests": 1,
+    "recommendation_priorities": [
+      "P2"
+    ],
+    "repeat_id": 2,
+    "report_path": "/Users/shuolv/Desktop/Code/secmind_RA/reverse_evaluation/api_runs/2026-08-25-reliability-v3/optimized/run-2/xor-recovery/report.json",
+    "retry_count": 0,
+    "total_tokens": 3844,
+    "unknown_usage_attempts": 0
+  }
+]

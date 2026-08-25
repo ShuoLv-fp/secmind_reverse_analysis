@@ -1,5 +1,77 @@
 # Changelog
 
+## Reverse-analysis API reliability optimization - 2026-08-25 (v3)
+
+### Added
+
+- `MODEL_GATEWAY_ERROR` (provider transport failure) added to the retryable
+  output-integrity set in `run_api_slot`, with a bounded exponential backoff
+  (5s -> 30s) between runner attempts so a short provider outage window can
+  pass instead of hammering the API with back-to-back calls.
+- `max_output_attempts` raised 3 -> 4 in the 48-slot double-run entrypoint
+  (`api_double_run.py`), giving each slot up to 4 runner attempts, each with
+  up to 3 HTTP-level retries in the gateway transport.
+- Two new gateway-retry tests covering the "retry until success" and
+  "attempts exhausted -> merged unavailable receipt" paths.
+- Sealed v3 48-slot delivery at
+  `docs/reports/reverse-analysis-deepseek-api-2026-08-25-v3/index.html`,
+  finalized through the full deletion-gate lifecycle (public gate, quarantine
+  rebind, finalization receipt, 336-artifact verify, exact-secret scan).
+
+### Fixed
+
+- Root cause of the v2 MODEL_GATEWAY_ERROR cluster diagnosed as a transient
+  DeepSeek API outage window (all 5s fixed-timeout attempts, timeline-confirmed
+  failure cluster, 7/7 slot replays and 5/5 single-slot replays succeeding
+  afterwards); transport failures are now retried with backoff instead of
+  failing the slot.
+- Three v2 ORCHESTRATION_SLOT_FAILURE cases confirmed transient via replay
+  (all re-ran normally); no special handling required beyond the stronger
+  attempt budget.
+
+### Validation
+
+- v3 run: 48/48 slots produced real output (40 completed + 8 partial),
+  0 unavailable from transport/orchestration failures, 0 model failures,
+  48 paid model calls, no retries needed on a healthy API.
+- The only 4 unavailable slots are `current`-arm dynamic-token cases where the
+  model honestly declares the dynamic behavior unprovable from static-only
+  evidence (persistent across v1/v2/v3); `optimized` arm succeeded on all 24
+  dynamic slots, and every score metric improved (behavior F1 0.487 -> 0.807,
+  exact-fact accuracy 0.469 -> 0.844, macro obligation 0.708 -> 0.931).
+- Full test suite green (PostgreSQL integration tests require
+  `SECMIND_TEST_DATABASE_URL` and are skipped without it).
+
+## Reverse-analysis API delivery - 2026-08-25
+
+### Added
+
+- Sealed 48-slot DeepSeek API double-repeat run (current/optimized × 12 cases ×
+  2 repeats) with per-slot `request/response/receipt/report/seal` seven-artifact
+  sets, plus a post-seal `deepseek_api_score` publication.
+- Self-contained Chinese overview HTML at
+  `docs/reports/reverse-analysis-deepseek-api-2026-08-25/index.html`: summary
+  cards, optimized-minus-current comparison bars, four-lane metric table,
+  repeat-stability table, filterable 12-case × 4-lane evidence ledger, failure
+  list and cross-slot human-decision recommendations.
+- Delivery completed through the full deletion-gate lifecycle: private/public
+  gate receipts bound to the new delivery tree, workspace quarantine receipt
+  rebound to the new gate, and a `quarantine-finalization-receipt.json` written
+  after full `_verify_delivery` (336 artifacts, HTML policy, exact-secret scan).
+
+### Fixed
+
+- Second-generation delivery now correctly handles a persistent workspace
+  quarantine locator by rebinding it to its own gate instead of re-verifying
+  against the previous gate's private binding.
+- Removed the render-time deadlock where a new delivery could not carry a
+  finalization receipt before its own gate existed.
+
+### Validation
+
+- 48/48 slots sealed, 336 artifacts, 48 seals, 0 exact-secret matches, 0
+  sibling references; scoring receipt and full delivery verification pass.
+
 ## 0.8.7 - 2026-08-18
 
 ### Added

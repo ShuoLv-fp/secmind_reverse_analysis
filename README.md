@@ -162,7 +162,8 @@ REST/OpenAPI 仍保持 `/api/v1` 路径；新生成对象的 `schema_version` �
 
 - [版本变更记录](CHANGELOG.md)
 - [v0.8：基于 clean v0.7.1 实测的可信增益架构定稿](docs/v0.8-v071-live-refined-design.md)
-- [v0.7.1 DeepSeek 实测诊断与 v0.8 可视化报告](docs/reports/v0.8-v071-live-diagnosis/report.html)
+- [逆向分析环节状态表](reverse_analysis_process_status_table.md)
+- [DeepSeek API 可靠性优化后测评交付（2026-08-25-v3，48 槽位全产出）](docs/reports/reverse-analysis-deepseek-api-2026-08-25-v3/index.html)
 - [维护者指南：代码地图、常见修改与验证](docs/maintainer-guide.md)
 - [渐进式可维护性重构方案](docs/codebase-refactoring-plan.md)
 - [v0.7 Direct-first 架构](docs/v0.7-architecture.md)

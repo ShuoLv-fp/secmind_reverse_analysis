@@ -8,7 +8,14 @@ from pathlib import Path
 
 import pytest
 
+from secmind.config import Settings
 from secmind.model_gateway.provider_gate import ProviderGateTimeout, ProviderHostGate
+
+
+def test_empty_optional_provider_gate_path_uses_system_temp() -> None:
+    settings = Settings(_env_file=None, model_provider_gate_directory="")
+
+    assert settings.model_provider_gate_directory is None
 
 
 @pytest.mark.asyncio

@@ -600,6 +600,7 @@ class QwenGateway:
         prompt_lineage_reason: str | None = None,
         parent_logical_call_id: str | None = None,
         lineage_stage: str = "primary",
+        thinking_enabled: bool | None = None,
     ) -> tuple[T, ModelCallMeta]:
         setup = self._prepare_structured_call(
             role=role,
@@ -746,6 +747,7 @@ class QwenGateway:
                     route_profile=route_profile,
                     task_kind=route.task_kind,
                     max_output_tokens=fallback_output_cap,
+                    thinking_enabled=thinking_enabled,
                 )
                 provider_request_sha256 = _canonical_sha256(
                     {
@@ -1092,6 +1094,7 @@ class QwenGateway:
         route_profile: str = PRIMARY_ROUTE_PROFILE,
         task_kind: ModelTaskKind | str | None = None,
         max_output_tokens: int | None = None,
+        thinking_enabled: bool | None = None,
     ) -> dict[str, Any]:
         is_fallback = route_profile == FALLBACK_ROUTE_PROFILE
         max_output_tokens = (
@@ -1115,16 +1118,22 @@ class QwenGateway:
             # Pydantic is still the final fail-closed validation boundary.
             payload["response_format"] = {"type": "json_object"}
             if provider == "deepseek":
+                primary_thinking = (
+                    self.settings.model_thinking_enabled
+                    if thinking_enabled is None
+                    else thinking_enabled
+                )
+                fallback_thinking = (
+                    self.settings.model_fallback_thinking_enabled
+                    if thinking_enabled is None
+                    else thinking_enabled
+                )
                 payload.update(
                     {
                         "thinking": {
                             "type": (
                                 "enabled"
-                                if (
-                                    self.settings.model_thinking_enabled
-                                    if not is_fallback
-                                    else self.settings.model_fallback_thinking_enabled
-                                )
+                                if (fallback_thinking if is_fallback else primary_thinking)
                                 else "disabled"
                             )
                         },

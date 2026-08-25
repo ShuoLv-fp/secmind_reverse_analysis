@@ -1,0 +1,21 @@
+{
+  "binding_sha256": "efb3d2e831313903aa83a677be9130f25790af6cd56247a0270c33cd5c9af3e0",
+  "gate_binding_sha256": "781317484cdd5791dcb4ef19a26cbff85b53561081ddbf8bf3711a3d99fd67aa",
+  "schema_version": "2.0",
+  "targets": [
+    {
+      "device": 16777231,
+      "inode": 28591322,
+      "original_path": "docs/reports/reverse-analysis-audit-2026-08-24",
+      "quarantine_path": "docs/reports/.secmind-quarantine-5b14d958f130e90720fd056ce5f4f56d",
+      "tree_sha256": "4abcc0eacc9f5c93d18d238767b6686abfb335524021e8fdff188da8734362f1"
+    },
+    {
+      "device": 16777231,
+      "inode": 28590717,
+      "original_path": "reverse_evaluation/results/audit-2026-08-24",
+      "quarantine_path": "reverse_evaluation/results/.secmind-quarantine-378a48a4faef61096f4082b544b2822b",
+      "tree_sha256": "c8692371d9232e59e27a426de85107207f3bfa18dba55f37da2dcc565def0da4"
+    }
+  ]
+}

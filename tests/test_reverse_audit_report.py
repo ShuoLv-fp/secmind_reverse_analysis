@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 
 from secmind.reverse_evaluation import seal_predictions
-from secmind.reverse_report import _load_live_pair, render_audit_report
+from secmind.reverse_report import _copy_live_artifacts, _load_live_pair, render_audit_report
 
 
 def test_audit_report_is_self_contained_and_uses_metrics_truth(tmp_path: Path) -> None:
@@ -89,6 +89,7 @@ def test_audit_report_is_self_contained_and_uses_metrics_truth(tmp_path: Path) -
     assert manifest["planned_live_model"]["cost_status"] == "not_run"
     assert manifest["planned_live_model"]["preflight"]["reason"] == "missing_deepseek_credential"
     assert len(manifest["planned_live_model"]["preflight_sha256"]) == 64
+    assert manifest["safety"]["network_scope"] == "sample_and_reverse_tools_only"
     assert manifest["gold"]["sha256"]
 
 
@@ -105,7 +106,13 @@ def test_report_loads_only_sealed_live_pair_with_metrics_tokens_and_cost(tmp_pat
                 {
                     "suite_id": "suite",
                     "arm": arm,
-                    "cases": [{"id": "case", "status": "completed"}],
+                    "cases": [
+                        {
+                            "id": "case",
+                            "status": "completed",
+                            "model_receipt": {"model_receipt_id": f"receipt-{arm}"},
+                        }
+                    ],
                     "aggregate_receipt": {"total_tokens": 123},
                     "pricing": {"estimated_cny": 0.01},
                 }
@@ -114,7 +121,13 @@ def test_report_loads_only_sealed_live_pair_with_metrics_tokens_and_cost(tmp_pat
         )
         sealed = seal_predictions(prediction, tmp_path / f"live-{arm}.seal.json")
         (tmp_path / f"live-{arm}.metrics.json").write_text(
-            json.dumps({"prediction_sha256": sealed["prediction_sha256"], "macro_obligation_score": 0.8}),
+            json.dumps(
+                {
+                    "prediction_sha256": sealed["prediction_sha256"],
+                    "macro_obligation_score": 0.8,
+                    "completion_rate": 1.0,
+                }
+            ),
             encoding="utf-8",
         )
         (tmp_path / f"live-{arm}-case-results.csv").write_text("case_id\ncase\n", encoding="utf-8")
@@ -123,3 +136,22 @@ def test_report_loads_only_sealed_live_pair_with_metrics_tokens_and_cost(tmp_pat
 
     assert payload["arms"]["current"]["aggregate_receipt"]["total_tokens"] == 123
     assert payload["arms"]["optimized"]["pricing"]["estimated_cny"] == 0.01
+    assert payload["arms"]["current"]["model_receipt_count"] == 1
+    assert payload["arms"]["current"]["model_failure_count"] == 0
+
+
+def test_report_copies_live_raw_and_normalized_artifacts(tmp_path: Path) -> None:
+    live_root = tmp_path / "live"
+    output = tmp_path / "report"
+    live_root.mkdir()
+    for arm in ("current", "optimized"):
+        for suffix in (".json", ".seal.json", ".metrics.json", "-case-results.csv"):
+            (live_root / f"live-{arm}{suffix}").write_text(f"{arm}:{suffix}\n", encoding="utf-8")
+
+    _copy_live_artifacts(live_root, output)
+
+    for arm in ("current", "optimized"):
+        assert (output / "raw-reports" / f"live-{arm}.json").is_file()
+        assert (output / "raw-reports" / f"live-{arm}.seal.json").is_file()
+        assert (output / "normalized-reports" / f"live-{arm}.metrics.json").is_file()
+        assert (output / "normalized-reports" / f"live-{arm}-case-results.csv").is_file()

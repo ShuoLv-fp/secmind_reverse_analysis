@@ -1,0 +1,17 @@
+{
+  "files": {
+    "metrics": {
+      "name": "post-seal-api-metrics.json",
+      "sha256": "09d324d5790cfb2831bf96766da6ec2a8cc1340d6713480a1a6cbdc59a0bcb30"
+    },
+    "rows": {
+      "name": "post-seal-api-case-results.json",
+      "sha256": "496cdb034e1c571bb8900799cf83d04a7e06f6917ccce97290394f18e50c33ea"
+    }
+  },
+  "gold_sha256": "dc92bb93f3ba68d3f8d6887b512a4f51011549b7276a624f60b72406eeea0a32",
+  "publication": "deepseek_api_score",
+  "schema_version": "1.0",
+  "slot_count": 48,
+  "suite_id": "secmind-reverse-safe-12-v1"
+}

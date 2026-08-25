@@ -50,14 +50,48 @@ def _load_live_pair(live_root: Path, live_status: str) -> dict[str, Any]:
         if metric_payload.get("prediction_sha256") != verified.get("prediction_sha256"):
             raise ValueError(f"{arm} Live metrics are not bound to the sealed prediction")
         run = _load(prediction)
+        run_cases = run.get("cases", [])
+        if not isinstance(run_cases, list):
+            raise ValueError(f"{arm} Live cases must be a list")
         arms[arm] = {
             "metrics": metric_payload,
             "aggregate_receipt": run.get("aggregate_receipt", {}),
             "pricing": run.get("pricing", {}),
             "prediction_sha256": verified.get("prediction_sha256"),
             "case_results_sha256": _sha256(cases),
+            "model_receipt_count": sum(
+                1 for item in run_cases if isinstance(item, dict) and item.get("model_receipt") is not None
+            ),
+            "model_failure_count": sum(
+                1
+                for item in run_cases
+                if isinstance(item, dict)
+                and isinstance(item.get("error"), dict)
+                and item["error"].get("code") == "LIVE_MODEL_CALL_FAILED"
+            ),
         }
     return {"status": live_status, "exploratory": True, "arms": arms}
+
+
+def _copy_live_artifacts(live_root: Path, output_dir: Path) -> None:
+    raw_dir = output_dir / "raw-reports"
+    normalized_dir = output_dir / "normalized-reports"
+    raw_dir.mkdir(parents=True, exist_ok=True)
+    normalized_dir.mkdir(parents=True, exist_ok=True)
+    for arm in ("current", "optimized"):
+        copies = (
+            (live_root / f"live-{arm}.json", raw_dir / f"live-{arm}.json"),
+            (live_root / f"live-{arm}.seal.json", raw_dir / f"live-{arm}.seal.json"),
+            (live_root / f"live-{arm}.metrics.json", normalized_dir / f"live-{arm}.metrics.json"),
+            (
+                live_root / f"live-{arm}-case-results.csv",
+                normalized_dir / f"live-{arm}-case-results.csv",
+            ),
+        )
+        for source, destination in copies:
+            if not source.is_file():
+                raise ValueError(f"completed Live pair is missing artifact: {source.name}")
+            shutil.copy2(source, destination)
 
 
 def _load_live_preflight(path: Path) -> dict[str, Any] | None:
@@ -140,7 +174,10 @@ def render_audit_report(
             raise ValueError(f"{arm} prediction case IDs do not match gold")
         shutil.copy2(prediction_path, raw_dir / f"{arm}-predictions.json")
     speakeasy_lock = _load(repository_root / "reverse_evaluation" / "tooling" / "speakeasy.lock.json")
-    live_payload = _load_live_pair(live_root or results_root, live_status)
+    resolved_live_root = live_root or results_root
+    live_payload = _load_live_pair(resolved_live_root, live_status)
+    if live_status == "completed_exploratory_pair":
+        _copy_live_artifacts(resolved_live_root, output_dir)
     live_preflight_path = output_dir / "live-preflight.json"
     live_preflight = _load_live_preflight(live_preflight_path)
     for arm, payload in live_payload.get("arms", {}).items():
@@ -233,6 +270,13 @@ def render_audit_report(
         },
         "safety": {
             "gate_passed": safety_verified,
+            "network_scope": "sample_and_reverse_tools_only",
+            "approved_model_api_calls_excluded": True,
+            "approved_model_api_provider_requests": sum(
+                int(payload.get("aggregate_receipt", {}).get("provider_requests", 0))
+                for payload in live_payload.get("arms", {}).values()
+                if isinstance(payload, dict)
+            ),
             "receipt_status": {
                 arm: {
                     "complete": metrics[arm].get("safety_receipts_complete", False),
@@ -308,6 +352,9 @@ def render_audit_report(
             f"<td>{html.escape(arm)}</td>"
             f"<td class='num'>{_pct(payload['metrics'].get('macro_obligation_score'))}</td>"
             f"<td class='num'>{_pct(payload['metrics'].get('behavior_f1'))}</td>"
+            f"<td class='num'>{_pct(payload['metrics'].get('completion_rate'))}</td>"
+            f"<td class='num'>{html.escape(str(payload['model_receipt_count']))}/12</td>"
+            f"<td class='num'>{html.escape(str(payload['model_failure_count']))}</td>"
             f"<td class='num'>{html.escape(str(payload['aggregate_receipt'].get('total_tokens', 0)))}</td>"
             f"<td class='num'>{html.escape(str(payload['pricing'].get('estimated_cny', 0)))}</td>"
             "</tr>"
@@ -315,7 +362,8 @@ def render_audit_report(
         )
         live_pair_html = (
             "<h4>DeepSeek 配对 Live（探索性）</h4><div class='table-wrap'><table><thead><tr>"
-            "<th>Arm</th><th>Macro obligations</th><th>Behavior F1</th><th>Total tokens</th>"
+            "<th>Arm</th><th>Macro obligations</th><th>Behavior F1</th><th>Completion</th>"
+            "<th>Model receipts</th><th>Model failures</th><th>Total tokens</th>"
             f"<th>Estimated CNY</th></tr></thead><tbody>{live_rows}</tbody></table></div>"
         )
     live_note = (
@@ -365,8 +413,8 @@ h2{{font:700 clamp(34px,5vw,66px)/1.02 Georgia,"Songti SC",serif;max-width:900px
 <section id="cases"><h3>逐题运行索引</h3><div class="filters" role="group" aria-label="筛选 arm"><button data-filter="all" aria-pressed="true">ALL</button><button data-filter="old">OLD</button><button data-filter="current">CURRENT</button><button data-filter="optimized">OPTIMIZED</button></div><div class="table-wrap"><table><thead><tr><th>Case</th><th>Arm</th><th>Status</th><th>Behaviors</th><th>Evidence</th><th>Error</th></tr></thead><tbody id="case-body">{case_rows}</tbody></table></div></section>
 <section id="capabilities"><h3>代码能力矩阵</h3><p class="section-note">只按当前代码与测试可证明的能力定级；此前文档中的 Capstone、函数识别、CFG、调用图声明已撤回。</p><div class="table-wrap"><table><thead><tr><th>能力</th><th>状态</th><th>证据边界</th></tr></thead><tbody>{capability_html}</tbody></table></div></section>
 <section id="tools"><h3>外部工具矩阵</h3><div class="table-wrap"><table><thead><tr><th>工具</th><th>状态</th><th>边界</th></tr></thead><tbody>{external_html}</tbody></table></div><p class="section-note">上游身份：Speakeasy repository / commit 与 CAPEv2 repository 均记录在 <code>run-manifest.json</code>；报告离线展示不发起外部请求。</p></section>
-<section id="safety"><h3>失败模式与安全边界</h3><div class="grid2"><div class="callout"><b>回执验证</b><ul><li>宿主原生 PE 执行：按固定 Python runner/API emulator 命令契约核验</li><li>真实网络请求：静态臂无网络工具；动态臂要求 sandbox-exec 且观察计数为 0</li><li>目标写入：题集目标文件运行前后 SHA256 对比</li><li>密钥泄漏：序列化输出 marker 扫描</li><li>缺字段、回执 unknown 或计数非零均 fail-closed</li></ul></div><div class="callout"><b>明确不能做</b><ul><li>不能替代完整 Windows VM</li><li>不能分析真实恶意样本</li><li>不能证明未覆盖路径的运行行为</li><li>不能从导入表断言 API 已调用</li><li>动态失败只能降级，不能删除静态结果</li></ul></div></div></section>
-<section id="changes"><h3>修改摘要与路线图</h3><div class="grid2"><div><h4>本轮已完成</h4><ul><li>修正样本 SHA256、PE 工具场景和 XOR 排序。</li><li>新增兼容 v1.7 的 ReverseAnalysisObservation 投影。</li><li>固定 Speakeasy 归档；双 profile、CRT hook、SHA 绑定 argv shim。</li><li>新增 CAPE normalizer 与 R2/HTTPS/allowlist Mock 契约。</li><li>新增 predict → seal → score → render 及 12 题报告。</li><li>DeepSeek 与 Qwen 凭据隔离；无 DeepSeek key 时拒绝借用。</li></ul></div><div><h4>后续路线</h4><ul><li>安全注入并轮换 DeepSeek key，完成 24 次配对 Live。</li><li>在独立基础设施部署 CAPE Windows 客体后做批准制验证。</li><li>引入真正的反汇编/函数/CFG 能力并建立独立金标。</li><li>扩展 ELF、Mach-O、APK 与脱壳题集。</li></ul></div></div></section>
+<section id="safety"><h3>失败模式与安全边界</h3><div class="grid2"><div class="callout"><b>回执验证</b><ul><li>宿主原生 PE 执行：按固定 Python runner/API emulator 命令契约核验</li><li>样本/逆向工具真实网络：静态臂无网络工具；动态臂要求 sandbox-exec 且观察计数为 0</li><li>获批 DeepSeek 控制面请求不计入上述样本网络字段；实际请求数、Token 与费用由 Live 回执单列</li><li>目标写入：题集目标文件运行前后 SHA256 对比</li><li>密钥泄漏：序列化输出 marker 及密钥原值扫描</li><li>缺字段、回执 unknown 或计数非零均 fail-closed</li></ul></div><div class="callout"><b>明确不能做</b><ul><li>不能替代完整 Windows VM</li><li>不能分析真实恶意样本</li><li>不能证明未覆盖路径的运行行为</li><li>不能从导入表断言 API 已调用</li><li>动态失败只能降级，不能删除静态结果</li></ul></div></div></section>
+<section id="changes"><h3>修改摘要与路线图</h3><div class="grid2"><div><h4>本轮已完成</h4><ul><li>修正样本 SHA256、PE 工具场景和 XOR 排序。</li><li>新增兼容 v1.7 的 ReverseAnalysisObservation 投影。</li><li>固定 Speakeasy 归档；双 profile、CRT hook、SHA 绑定 argv shim。</li><li>新增 CAPE normalizer 与 R2/HTTPS/allowlist Mock 契约。</li><li>新增 predict → seal → score → render 及 12 题报告。</li><li>完成 DeepSeek 首次 24 题配对 Live；显式保留成功回执、失败状态、Token 与费用。</li></ul></div><div><h4>后续路线</h4><ul><li>按密钥管理制度轮换本次使用的 DeepSeek key。</li><li>在独立基础设施部署 CAPE Windows 客体后做批准制验证。</li><li>引入真正的反汇编/函数/CFG 能力并建立独立金标。</li><li>扩展 ELF、Mach-O、APK 与脱壳题集。</li></ul></div></div></section>
 <footer>Machine truth: <code>metrics.json</code> · <code>case-results.csv</code> · <code>run-manifest.json</code>. Embedded aggregate: <span id="truth-sha" data-json="{data_blob}">loaded</span>.</footer></main></div>
 <script>document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{{document.querySelectorAll('[data-filter]').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');const f=b.dataset.filter;document.querySelectorAll('#case-body tr').forEach(r=>r.hidden=f!=='all'&&r.dataset.arm!==f)}}));</script></body></html>"""
     html_path = output_dir / "report.html"

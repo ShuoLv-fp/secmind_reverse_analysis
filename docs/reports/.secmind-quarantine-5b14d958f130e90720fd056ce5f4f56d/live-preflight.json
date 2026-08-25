@@ -1,0 +1,29 @@
+{
+  "arms": {
+    "current": {
+      "case_count": 12,
+      "prediction_sha256": "045c204a755be389669490800a570299b2c7a8c36e86f748796aa3cd7cb0a5d9",
+      "seal_verified": true
+    },
+    "optimized": {
+      "case_count": 12,
+      "prediction_sha256": "fd03ca7fcbddc6a65e0130cbee6a869727799487b153839bcaffb67275e398d6",
+      "seal_verified": true
+    }
+  },
+  "case_count": 12,
+  "configuration": {
+    "base_url": "https://api.deepseek.com",
+    "credential_present": true,
+    "model": "deepseek-v4-flash",
+    "provider": "deepseek",
+    "reasoning_effort": "high",
+    "structured_output": "json_object",
+    "thinking_enabled": true
+  },
+  "gold_read": false,
+  "network_requests_made": 0,
+  "ready": true,
+  "reason": "ready",
+  "schema_version": "1.0"
+}
